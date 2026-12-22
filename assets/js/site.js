@@ -11,6 +11,7 @@
      --------------------------------------------------------------------- */
   var I18N = window.CELINE_I18N || {};
   var currentLang = "en";
+  var PAGE = (document.body && document.body.getAttribute("data-page")) || "home";
   var SUPPORTED_LANGS = ["en", "zh-CN", "es", "de"];
   var INTL_LOCALES = { "en": "en-US", "zh-CN": "zh-CN", "es": "es-ES", "de": "de-DE" };
   var EN_UI = {
@@ -88,6 +89,9 @@
       desc: card.getAttribute("data-desc") || ""
     });
   });
+  var linkRecords = $$("a[href]").map(function (link) {
+    return { node: link, original: link.getAttribute("href") };
+  });
 
   /* ---------------------------------------------------------------------
      Header state + mobile navigation
@@ -147,29 +151,6 @@
       });
     }, { threshold: 0.12, rootMargin: "0px 0px -7% 0px" });
     revealItems.forEach(function (el) { revealObserver.observe(el); });
-  }
-
-  /* ---------------------------------------------------------------------
-     Active navigation link
-     --------------------------------------------------------------------- */
-  var navLinks = $$(".primary-nav .nav-link");
-  var trackedSections = navLinks.map(function (link) { return $(link.getAttribute("href")); }).filter(Boolean);
-  var heroTracked = $("#top");
-  if (heroTracked && trackedSections.indexOf(heroTracked) === -1) trackedSections.unshift(heroTracked);
-  if ("IntersectionObserver" in window && trackedSections.length) {
-    var sectionObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        if (entry.target === heroTracked) {
-          navLinks.forEach(function (link) { link.classList.remove("is-active"); });
-          return;
-        }
-        navLinks.forEach(function (link) {
-          link.classList.toggle("is-active", link.getAttribute("href") === "#" + entry.target.id);
-        });
-      });
-    }, { rootMargin: "-38% 0px -56% 0px", threshold: 0 });
-    trackedSections.forEach(function (section) { sectionObserver.observe(section); });
   }
 
   /* ---------------------------------------------------------------------
@@ -366,7 +347,6 @@
      Project brief builder (front-end only, no network request)
      --------------------------------------------------------------------- */
   var form = $("#project-form");
-  if (!form) return;
   var nameInput = $("#name");
   var companyInput = $("#company");
   var emailInput = $("#email");
@@ -415,6 +395,7 @@
   }
 
   function hideResult() {
+    if (!resultBox) return;
     if (!resultBox.hidden) resultBox.hidden = true;
     if (copyStatus) copyStatus.textContent = "";
     summaryText = "";
@@ -452,23 +433,25 @@
     }
     hideResult();
   }
-  form.addEventListener("input", handleFormUpdate);
-  form.addEventListener("change", handleFormUpdate);
+  if (form) {
+    form.addEventListener("input", handleFormUpdate);
+    form.addEventListener("change", handleFormUpdate);
 
-  form.addEventListener("submit", function (event) {
-    event.preventDefault();
-    var firstInvalid = validateForm();
-    if (firstInvalid) {
-      firstInvalid.focus();
-      return;
-    }
-    summaryText = buildSummary();
-    summaryOutput.textContent = summaryText;
-    resultBox.hidden = false;
-    if (copyStatus) copyStatus.textContent = "";
-    resultBox.focus({ preventScroll: true });
-    resultBox.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
-  });
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var firstInvalid = validateForm();
+      if (firstInvalid) {
+        firstInvalid.focus();
+        return;
+      }
+      summaryText = buildSummary();
+      summaryOutput.textContent = summaryText;
+      resultBox.hidden = false;
+      if (copyStatus) copyStatus.textContent = "";
+      resultBox.focus({ preventScroll: true });
+      resultBox.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
+    });
+  }
 
   function fallbackCopy(text) {
     var helper = document.createElement("textarea");
@@ -527,12 +510,14 @@
   }
 
   // Keep Ctrl / Cmd + Enter as a convenient submit shortcut from the textarea.
-  messageInput.addEventListener("keydown", function (event) {
-    if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
-      event.preventDefault();
-      form.requestSubmit();
-    }
-  });
+  if (form && messageInput) {
+    messageInput.addEventListener("keydown", function (event) {
+      if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+        event.preventDefault();
+        form.requestSubmit();
+      }
+    });
+  }
 
   /* ---------------------------------------------------------------------
      Apply a language to the whole page, including dynamic components
@@ -542,6 +527,20 @@
       if (input) setFieldError(input, "");
     });
     hideResult();
+  }
+
+  function localizedHref(href, language) {
+    if (!href || href.charAt(0) === "#" || /^[a-z][a-z0-9+.-]*:/i.test(href)) return href;
+    var hash = "";
+    var hashIndex = href.indexOf("#");
+    var beforeHash = href;
+    if (hashIndex !== -1) {
+      hash = href.slice(hashIndex);
+      beforeHash = href.slice(0, hashIndex);
+    }
+    var path = beforeHash.split("?")[0];
+    if (!path || !/\.html$/i.test(path)) return href;
+    return path + (language === "en" ? "" : "?lang=" + encodeURIComponent(language)) + hash;
   }
 
   function applyLanguage(language) {
@@ -558,10 +557,20 @@
       if (value != null) entry.node.setAttribute(entry.attribute, value);
     });
 
-    document.title = dictionary && dictionary["meta.title"] ? dictionary["meta.title"] : originalPageTitle;
-    if (metaDescription) metaDescription.setAttribute("content", dictionary && dictionary["meta.desc"] ? dictionary["meta.desc"] : originalMeta.description);
-    if (metaOgTitle) metaOgTitle.setAttribute("content", dictionary && dictionary["meta.ogTitle"] ? dictionary["meta.ogTitle"] : originalMeta.ogTitle);
-    if (metaOgDescription) metaOgDescription.setAttribute("content", dictionary && dictionary["meta.ogDesc"] ? dictionary["meta.ogDesc"] : originalMeta.ogDescription);
+    var titleKey = PAGE === "home" ? "meta.title" : "meta." + PAGE + ".title";
+    var descKey = PAGE === "home" ? "meta.desc" : "meta." + PAGE + ".desc";
+    var ogTitleKey = PAGE === "home" ? "meta.ogTitle" : titleKey;
+    var ogDescKey = PAGE === "home" ? "meta.ogDesc" : descKey;
+    var translatedTitle = dictionary && dictionary[titleKey];
+    var translatedDesc = dictionary && dictionary[descKey];
+    document.title = translatedTitle || originalPageTitle;
+    if (metaDescription) metaDescription.setAttribute("content", translatedDesc || originalMeta.description);
+    if (metaOgTitle) metaOgTitle.setAttribute("content", (dictionary && dictionary[ogTitleKey]) || translatedTitle || originalMeta.ogTitle);
+    if (metaOgDescription) metaOgDescription.setAttribute("content", (dictionary && dictionary[ogDescKey]) || translatedDesc || originalMeta.ogDescription);
+
+    linkRecords.forEach(function (record) {
+      record.node.setAttribute("href", localizedHref(record.original, currentLang));
+    });
 
     galleryCards.forEach(function (card) {
       var workKey = card.getAttribute("data-work");
@@ -619,6 +628,25 @@
       if (saved) return normalizeLang(saved);
     } catch (error) { /* ignore unavailable storage */ }
     return "en";
+  }
+
+  // Gracefully forward old single-page anchor links to their new dedicated pages.
+  if (PAGE === "home" && window.location.hash) {
+    var legacyDestinations = {
+      "#capabilities": "capabilities.html",
+      "#process": "process.html",
+      "#quality": "quality.html",
+      "#industries": "industries.html",
+      "#work": "gallery.html",
+      "#gallery": "gallery.html",
+      "#about": "about.html",
+      "#contact": "contact.html"
+    };
+    var destination = legacyDestinations[window.location.hash];
+    if (destination) {
+      window.location.replace(destination + window.location.search);
+      return;
+    }
   }
 
   applyLanguage(initialLanguage());
