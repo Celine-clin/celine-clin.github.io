@@ -5,6 +5,7 @@
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var $ = function (selector, scope) { return (scope || document).querySelector(selector); };
   var $$ = function (selector, scope) { return Array.prototype.slice.call((scope || document).querySelectorAll(selector)); };
+  var listify = function (nodes) { return Array.prototype.slice.call(nodes); };
 
   /* ---------------------------------------------------------------------
      Language / internationalisation
@@ -34,7 +35,12 @@
     "ui.summaryName": "Contact: ",
     "ui.summaryEmail": "Email: ",
     "ui.summaryType": "Project type: ",
-    "ui.summaryQty": "Timeline / volume: ",
+    "ui.summaryQty": "Estimated quantity: ",
+    "ui.summaryLayers": "Layers: ",
+    "ui.summaryTimeline": "Target delivery: ",
+    "ui.summarySourcing": "Component sourcing: ",
+    "ui.summaryTesting": "Testing requirements: ",
+    "ui.summaryFiles": "Attachment names: ",
     "ui.summaryDesc": "Project details:",
     "ui.summaryTime": "Generated: ",
     "ui.summaryNote": "(This brief was generated locally on this page and has not been sent.)",
@@ -178,41 +184,10 @@
   }
 
   /* ---------------------------------------------------------------------
-     Stats count-up
+     Scale stats stay server-rendered as final values. No count-up zero state:
+     values must remain readable even if an observer never fires (print, bots,
+     reduced motion, or unusual embed heights).
      --------------------------------------------------------------------- */
-  var statNumbers = $$(".stat-number[data-count]");
-  function formatStat(value) { return Math.round(value).toLocaleString("en-US"); }
-  function animateStat(el) {
-    var target = parseInt(el.getAttribute("data-count"), 10);
-    if (!Number.isFinite(target)) return;
-    var duration = 1150;
-    var start = 0;
-    function step(now) {
-      if (!start) start = now;
-      var progress = Math.min((now - start) / duration, 1);
-      var eased = 1 - Math.pow(1 - progress, 3);
-      el.textContent = formatStat(target * eased);
-      if (progress < 1) window.requestAnimationFrame(step);
-      else el.textContent = formatStat(target);
-    }
-    window.requestAnimationFrame(step);
-  }
-  if (statNumbers.length) {
-    if (reduceMotion || !("IntersectionObserver" in window)) {
-      statNumbers.forEach(function (el) { el.textContent = formatStat(parseInt(el.getAttribute("data-count"), 10)); });
-    } else {
-      statNumbers.forEach(function (el) { el.textContent = "0"; });
-      var statObserver = new IntersectionObserver(function (entries, observer) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            animateStat(entry.target);
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.38 });
-      statNumbers.forEach(function (el) { statObserver.observe(el); });
-    }
-  }
 
   /* ---------------------------------------------------------------------
      Process tabs (WAI-ARIA pattern with arrow keys)
@@ -351,15 +326,20 @@
   var companyInput = $("#company");
   var emailInput = $("#email");
   var typeInput = $("#project-type");
+  var layersInput = $("#layers");
   var quantityInput = $("#quantity");
+  var timelineInput = $("#timeline");
+  var sourcingInput = $("#sourcing");
+  var testingInput = $("#testing");
   var messageInput = $("#message");
+  var filesInput = $("#files");
+  var fileList = $("#file-list");
   var resultBox = $("#form-result");
   var summaryOutput = $("#summary-text");
   var copyButton = $("#copy-summary");
   var resetButton = $("#reset-form");
   var copyStatus = $("#copy-status");
   var summaryText = "";
-  var requiredFields = [nameInput, emailInput, typeInput, messageInput];
   var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   function setFieldError(input, message) {
@@ -401,6 +381,17 @@
     summaryText = "";
   }
 
+  function selectedLabel(input) {
+    if (!input || !input.options || input.selectedIndex < 0) return "";
+    var option = input.options[input.selectedIndex];
+    return option ? option.textContent.trim() : "";
+  }
+
+  function selectedFileNames() {
+    if (!filesInput || !filesInput.files) return [];
+    return listify(filesInput.files).map(function (file) { return file.name; });
+  }
+
   function buildSummary() {
     var now = new Date();
     var stamp = new Intl.DateTimeFormat(INTL_LOCALES[currentLang] || "en-US", {
@@ -409,14 +400,24 @@
     }).format(now);
     var company = companyInput.value.trim();
     var quantity = quantityInput.value.trim();
-    var typeLabel = typeInput.options[typeInput.selectedIndex] ? typeInput.options[typeInput.selectedIndex].textContent : typeInput.value;
+    var timeline = timelineInput ? timelineInput.value.trim() : "";
+    var testing = testingInput ? testingInput.value.trim() : "";
+    var layersLabel = layersInput && layersInput.value ? selectedLabel(layersInput) : "";
+    var sourcingLabel = sourcingInput && sourcingInput.value ? selectedLabel(sourcingInput) : "";
+    var fileNames = selectedFileNames();
+    var typeLabel = selectedLabel(typeInput) || typeInput.value;
     var lines = [
       t("ui.summaryTitle"),
       "────────────────────────",
       t("ui.summaryName") + nameInput.value.trim() + (company ? " / " + company : ""),
       t("ui.summaryEmail") + emailInput.value.trim(),
       t("ui.summaryType") + typeLabel,
+      layersLabel ? t("ui.summaryLayers") + layersLabel : null,
       quantity ? t("ui.summaryQty") + quantity : null,
+      timeline ? t("ui.summaryTimeline") + timeline : null,
+      sourcingLabel ? t("ui.summarySourcing") + sourcingLabel : null,
+      testing ? t("ui.summaryTesting") + testing : null,
+      fileNames.length ? t("ui.summaryFiles") + fileNames.join(", ") : null,
       "",
       t("ui.summaryDesc"),
       messageInput.value.trim(),
@@ -451,6 +452,12 @@
       resultBox.focus({ preventScroll: true });
       resultBox.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
     });
+
+    if (filesInput) {
+      filesInput.addEventListener("change", function () {
+        if (fileList) fileList.textContent = selectedFileNames().join(" · ");
+      });
+    }
   }
 
   function fallbackCopy(text) {
@@ -501,9 +508,10 @@
   if (resetButton) {
     resetButton.addEventListener("click", function () {
       form.reset();
-      [nameInput, companyInput, emailInput, typeInput, quantityInput, messageInput].forEach(function (input) {
+      [nameInput, companyInput, emailInput, typeInput, layersInput, quantityInput, timelineInput, sourcingInput, testingInput, messageInput].forEach(function (input) {
         if (input) setFieldError(input, "");
       });
+      if (fileList) fileList.textContent = "";
       hideResult();
       nameInput.focus();
     });
@@ -523,7 +531,7 @@
      Apply a language to the whole page, including dynamic components
      --------------------------------------------------------------------- */
   function clearFormFeedback() {
-    [nameInput, companyInput, emailInput, typeInput, quantityInput, messageInput].forEach(function (input) {
+    [nameInput, companyInput, emailInput, typeInput, layersInput, quantityInput, timelineInput, sourcingInput, testingInput, messageInput].forEach(function (input) {
       if (input) setFieldError(input, "");
     });
     hideResult();
@@ -640,7 +648,8 @@
       "#work": "gallery.html",
       "#gallery": "gallery.html",
       "#about": "about.html",
-      "#contact": "contact.html"
+      "#contact": "quote.html",
+      "#quote": "quote.html"
     };
     var destination = legacyDestinations[window.location.hash];
     if (destination) {

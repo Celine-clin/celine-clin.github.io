@@ -16,6 +16,22 @@
   <link rel="stylesheet" href="assets/css/site.css">
   <script src="assets/js/i18n.js" defer></script>
   <script src="assets/js/site.js" defer></script>
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://celine-clin.github.io/process.html">
+  <meta property="og:url" content="https://celine-clin.github.io/process.html">
+  <meta property="og:site_name" content="Celine">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://celine-clin.github.io/assets/img/og-celine.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Celine — Made to be inspected. Integrated PCB and PCBA manufacturing.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Process | PCB &amp; PCBA Manufacturing | Celine">
+  <meta name="twitter:description" content="Five traceable stages: engineering review, PCB fabrication, sourcing, SMT, DIP, box build, testing and delivery.">
+  <meta name="twitter:image" content="https://celine-clin.github.io/assets/img/og-celine.jpg">
+  <meta name="twitter:image:alt" content="Celine — Made to be inspected. Integrated PCB and PCBA manufacturing.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","@id":"https://celine-clin.github.io/process.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://celine-clin.github.io/"},{"@type":"ListItem","position":2,"name":"Process","item":"https://celine-clin.github.io/process.html"}]}</script>
 </head>
 <body data-page="process">
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -47,7 +63,7 @@
         <a class="nav-link" href="industries.html"><span class="num">04</span><span data-i18n="nav.industries">Industries</span></a>
         <a class="nav-link" href="gallery.html"><span class="num">05</span><span data-i18n="nav.gallery">Gallery</span></a>
         <a class="nav-link" href="about.html"><span class="num">06</span><span data-i18n="nav.about">About</span></a>
-        <a class="btn btn-primary btn-sm nav-cta" href="contact.html"><span data-i18n="nav.quote">Get a Quote</span> <svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+        <a class="btn btn-primary btn-sm nav-cta" href="quote.html"><span data-i18n="nav.quote">Get a Quote</span> <svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
       </nav>
       <div class="header-actions">
         <div class="language-switcher">
@@ -60,7 +76,7 @@
           </select>
           <svg class="lang-chevron" viewbox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
         </div>
-        <a class="btn btn-primary btn-sm header-quote" href="contact.html"><span data-i18n="nav.quote">Get a Quote</span> <svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+        <a class="btn btn-primary btn-sm header-quote" href="quote.html"><span data-i18n="nav.quote">Get a Quote</span> <svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
         <button class="menu-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="Open navigation menu" data-i18n-attr="aria-label:ui.menuOpen">
           <span></span><span></span><span></span>
         </button>
@@ -209,6 +225,40 @@
     </section>
 
     
+    <section class="section detail-section" aria-labelledby="process-detail-title">
+      <div class="container">
+        <div class="section-head">
+          <div data-reveal>
+            <p class="eyebrow" data-i18n="process.detail.eyebrow">PROJECT PLAYBOOK</p>
+            <h2 class="section-title" id="process-detail-title" data-i18n="process.detail.title">Inputs, outputs<br><span class="text-signal">and what to prepare.</span></h2>
+          </div>
+          <p class="section-lead" data-reveal style="--delay:90ms" data-i18n="process.detail.lead">The hand-offs that keep a project moving. Durations and staffing vary by board complexity, material availability and volume, so timing is confirmed in your quotation.</p>
+        </div>
+        <div class="detail-block" data-reveal>
+          <div data-i18n="process.flows">
+            <div class="table-scroll"><table class="spec-table"><thead><tr><th>Stage</th><th>Typical inputs</th><th>Outputs / records</th><th>Typical owner</th></tr></thead><tbody>
+              <tr><td>01 Engineering &amp; fabrication</td><td>Gerber, BOM, stackup, drilling and assembly notes</td><td>DFM questions, fabrication data and build plan</td><td>Engineering / CAM</td></tr>
+              <tr><td>02 Sourcing &amp; incoming QC</td><td>Approved BOM, approved vendor list, samples if required</td><td>Kitted materials, IQC records, material certificates</td><td>Purchasing &amp; Quality</td></tr>
+              <tr><td>03 SMT assembly</td><td>Released BOM, stencil / machine programs, kitted materials</td><td>Reflowed boards, SPI and AOI records</td><td>SMT process engineering</td></tr>
+              <tr><td>04 DIP &amp; box build</td><td>Boards, through-hole BOM, work instructions, coating / potting spec</td><td>Soldered or assembled units, build records</td><td>DIP &amp; assembly team</td></tr>
+              <tr><td>05 Testing &amp; delivery</td><td>Test specification, fixtures or firmware, finished units</td><td>Test reports, serial / trace records, CoC and release documents</td><td>Test engineering &amp; QA</td></tr>
+            </tbody></table></div>
+          </div>
+        </div>
+        <div class="detail-two">
+          <div class="detail-block" data-reveal><div data-i18n="process.prep">
+            <h3 class="detail-title">What to prepare before you send</h3>
+            <ul class="check-list"><li><b>Gerber + drill + stackup</b> — one frozen revision, with impedance table if controlled.</li><li><b>BOM</b> — MPNs, approved alternates, DNP lines and quantities per board.</li><li><b>Pick-and-place</b> — centroid data with rotation and top / bottom side.</li><li><b>Test requirements</b> — test plan, fixtures, firmware and pass / fail criteria.</li><li><b>Special instructions</b> — conformal coating, potting, labelling, serialization and packaging.</li></ul>
+          </div></div>
+          <div class="detail-block" data-reveal><div data-i18n="process.rework">
+            <h3 class="detail-title">Three problems the gates are built to catch</h3>
+            <ul class="risk-list"><li><b>Poor paste print</b> — insufficient volume, edge slump or misalignment is caught by 3D SPI before reflow.</li><li><b>Placement defects</b> — missing or wrong parts, polarity, offset and tombstoning are caught by AOI after reflow.</li><li><b>Hidden-joint risk</b> — voids, bridges or irregular BGA / QFN joints are investigated by X-ray.</li></ul>
+          </div></div>
+        </div>
+        <p class="detail-footnote" data-reveal data-i18n="process.note">No universal stage durations are published here. The supplied profile only cites fast-turn examples for selected consumer-electronics NPI programs; your quotation will state the milestones for your files and volume.</p>
+      </div>
+    </section>
+
     <section class="home-cta" aria-labelledby="cta-title">
       <div class="container">
         <div class="home-cta-inner" data-reveal>
@@ -218,13 +268,41 @@
             <p data-i18n="contact.copy">Tell us what you're building, the volumes you're planning, and when you need it. Let's clarify the requirements first, then choose the right manufacturing path together.</p>
           </div>
           <div class="home-cta-actions">
-            <a class="btn btn-primary" href="contact.html"><span data-i18n="hero.cta.primary">Start a Project</span> <svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a class="btn btn-primary" href="quote.html"><span data-i18n="hero.cta.primary">Start a Project</span> <svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
           </div>
         </div>
       </div>
     </section>
 
   </main>
+    <section class="global-rail" aria-label="Capability quick reference and project toolkit">
+      <div class="container">
+        <div class="rail-top">
+          <p class="eyebrow" data-i18n="rail.eyebrow">CAPABILITY QUICK REFERENCE</p>
+          <p class="rail-note" data-i18n="rail.note">From the supplied capability profile. Final build details are confirmed at DFM and quotation.</p>
+        </div>
+        <div class="rail-grid">
+          <div class="rail-item"><strong>2–32</strong><span data-i18n="rail.layers">Layers</span></div>
+          <div class="rail-item"><strong>3/3 mil</strong><span data-i18n="rail.trace">Fine-pitch HDI trace / space</span></div>
+          <div class="rail-item"><strong>0.3 mm</strong><span data-i18n="rail.thickness">Min board thickness (HDI)</span></div>
+          <div class="rail-item"><strong>80,000 CPH</strong><span data-i18n="rail.cph">High-speed placement (ASM X4iS)</span></div>
+          <div class="rail-item"><strong>6+</strong><span data-i18n="rail.finishes">Surface finishes: ENIG, HASL, OSP, ImAg, ImSn, gold</span></div>
+          <div class="rail-item"><strong>100%</strong><span data-i18n="rail.aoi">AOI on SMT lines</span></div>
+        </div>
+        <div class="rail-links">
+          <div class="rail-link-group">
+            <span class="rail-label" data-i18n="rail.toolkit">Project toolkit</span>
+            <a href="downloads/celine-capability-statement.pdf" download><span data-i18n="resources.dl1.title">Capability Statement</span> <b>PDF</b></a>
+            <a href="downloads/celine-dfm-checklist.pdf" download><span data-i18n="resources.dl2.title">DFM Checklist</span> <b>PDF</b></a>
+            <a href="downloads/celine-bom-template.xlsx" download><span data-i18n="resources.dl3.title">BOM Template</span> <b>XLSX</b></a>
+            <a href="downloads/celine-standards-compliance-overview.pdf" download><span data-i18n="resources.dl4.title">Standards &amp; Compliance Overview</span> <b>PDF</b></a>
+            <a href="resources.html#faq"><span data-i18n="nav.faq">FAQ</span></a>
+          </div>
+          <a class="rail-response" href="quote.html"><span data-i18n="rail.response">Have Gerber + BOM? Ask for a complimentary DFM review.</span> <svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+        </div>
+      </div>
+    </section>
+
   <footer class="site-footer">
     <div class="footer-mark" aria-hidden="true">CELINE</div>
     <div class="container">
@@ -248,7 +326,9 @@
           <ul>
             <li><a href="gallery.html" data-i18n="footer.galleryLink">Board Gallery</a></li>
             <li><a href="about.html" data-i18n="footer.aboutLink">About Celine</a></li>
-            <li><a href="contact.html" data-i18n="footer.startLink">Start a Project</a></li>
+            <li><a href="resources.html" data-i18n="nav.resources">Resources</a></li>
+            <li><a href="certifications.html" data-i18n="nav.certifications">Certifications</a></li>
+            <li><a href="quote.html" data-i18n="footer.startLink">Start a Project</a></li>
           </ul>
         </div>
         <div class="footer-col">

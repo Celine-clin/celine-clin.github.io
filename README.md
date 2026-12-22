@@ -1,34 +1,43 @@
-# Celine.
+# Celine. — PCB & PCBA Manufacturing
 
-Official multipage website for **Celine** — an integrated PCB and PCBA manufacturing partner.
+Official multipage website for **Celine** — an integrated PCB and PCBA manufacturing partner in Fuyong, Shenzhen.
 
 **Live site:** https://celine-clin.github.io/
 
 ## Pages
 
-| Nav | Page |
-|---|---|
-| Home | [index.html](index.html) |
-| 01 Capabilities | [capabilities.html](capabilities.html) |
-| 02 Process | [process.html](process.html) |
-| 03 Quality | [quality.html](quality.html) |
-| 04 Industries | [industries.html](industries.html) |
-| 05 Gallery | [gallery.html](gallery.html) |
-| 06 About | [about.html](about.html) |
-| Contact | [contact.html](contact.html) |
+| Page | Path | Focus |
+|---|---|---|
+| Home | `/` | Hero, scale metrics, six-section portal, quote flow, board wall |
+| Capabilities | `/capabilities.html` | PCB/PCBA capability tables, equipment platforms, surface finish comparison |
+| Process | `/process.html` | Five interactive stages, inputs/outputs, send-ready checklist |
+| Quality | `/quality.html` | Inspection matrix, 8D/CAPA path, reported performance scope |
+| Industries | `/industries.html` | Six industries with manufacturing risks and standards focus |
+| Gallery | `/gallery.html` | Twelve real boards, filters, keyboard-accessible lightbox |
+| About | `/about.html` | Company story, factory photos, milestone path, visit invitation |
+| Resources | `/resources.html` | Four downloads, five engineering guides, FAQ, glossary |
+| Certifications | `/certifications.html` | Standards explained and certificate verification guidance |
+| Quote | `/quote.html` | Extended RFQ form and copyable project brief |
 
-Each navigation item is a separate, directly linkable page with its own title, description, breadcrumb, H1 and current-page highlight in the header. The homepage links to all six areas and the quote CTA opens the dedicated contact page.
+`contact.html` is retained as a noindex compatibility redirect to `quote.html`. `404.html` is a branded not-found page with root-relative navigation.
 
 ## Features
 
-- English-first copy with a built-in language selector: English, 简体中文, Español, Deutsch.
-- The chosen language persists in localStorage and is carried across every page link (including shareable links such as `?lang=es`).
-- Interior pages, process tabs, board gallery filters and lightbox, mobile navigation, validation and project-brief generator all continue to work in every language.
-- Static HTML/CSS/JS, local WOFF2 font subsets and optimized WebP imagery. No build step is needed to host it.
+- English-first with English / 简体中文 / Español / Deutsch; language is carried in links and remembered in localStorage. All new modules are translated.
+- Every page has a capability quick-reference strip and direct access to four downloadable resources (two PDFs, a DFM checklist PDF, an Excel BOM template, and a standards overview PDF).
+- FAQ and glossary live on Resources; FAQ content is user-facing and no obsolete FAQPage rich-result markup is added.
+- SEO: self-canonical URLs, complete Open Graph and Twitter cards, 1200×630 share image, robots.txt, XML sitemap, Organization/WebSite/BreadcrumbList JSON-LD, branded 404, optimized WebP hero.
+- Static HTML/CSS/JS with locally subsetted WOFF2 fonts and optimized WebP imagery. No build step is required to host it.
+
+## Data integrity
+
+- No MOQ, blanket lead time, 24-hour SLA, AQL 0.65, per-model machine counts, department headcounts, founding year or per-board parameters were invented; the supplied material does not support them or conflicts internally.
+- The certificate scans in the supplied archive are historical (ISO 9001:2008 with validity ended 1 June 2018; CE/RoHS dated 2014 and tied to specific tested models). They are not presented as current certification; current documents should be requested from Celine and verified for entity, site, scope and validity.
+- No public email, phone, street address or personal engineer details were invented. The RFQ form is local-only: it builds a copyable brief and lists attachment names; it does not upload or send files.
 
 ## Local preview
 
-Open `index.html` directly, or serve this folder:
+Open `index.html`, or serve the repository root:
 
 ```powershell
 python -m http.server 4173 --bind 127.0.0.1
@@ -36,6 +45,4 @@ python -m http.server 4173 --bind 127.0.0.1
 
 ## Notes
 
-- The project-brief form generates a copyable summary locally in the browser only. It does not send or upload data; connect it to your preferred backend before using it for live inquiries.
-- Production figures and certification claims are taken from the supplied company profile and should be verified before formal publication. Contact details were not supplied in the source material.
-- The site is deployed with GitHub Pages from the `main` branch.
+Production figures and standards claims come from the supplied company profile and should be re-verified before formal publication. Connect the brief form to a real mailbox/CRM before using it to receive inquiries.
