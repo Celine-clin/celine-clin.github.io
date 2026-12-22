@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#050b0f">
+  <title>Celine | Integrated PCB &amp; PCBA Manufacturing</title>
+  <meta name="description" content="Celine is an integrated PCB and PCBA manufacturer in Fuyong, Shenzhen. From PCB fabrication and component sourcing to SMT, DIP, testing and box build — engineered to be inspected.">
+  <meta property="og:title" content="Celine | Made to be inspected.">
+  <meta property="og:description" content="From PCB fabrication to PCBA delivery, Celine brings complex processes into one controlled, traceable chain.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preload" href="assets/fonts/NotoSansSC.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/img/hero-board.png" as="image" type="image/png">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/i18n.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- SVG symbol library -->
+  <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-arrow-ne" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M21 16v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v6M12 7.5h.01" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+      <symbol id="i-star4" viewBox="0 0 24 24"><path d="M12 0c.88 7.12 4.88 11.12 12 12-7.12.88-11.12 4.88-12 12C11.12 16.88 7.12 12.88 0 12 7.12 11.12 11.12 7.12 12 0Z" fill="currentColor"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- ======================================================================
+       Header
+       ====================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Celine — home" data-i18n-attr="aria-label:ui.brandHome">
+        <span class="brand-word">Celine<span class="brand-dot">.</span></span>
+      </a>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation" data-i18n-attr="aria-label:ui.mainNav">
+        <a class="nav-link" href="#capabilities"><span class="num">01</span><span data-i18n="nav.capabilities">Capabilities</span></a>
+        <a class="nav-link" href="#process"><span class="num">02</span><span data-i18n="nav.process">Process</span></a>
+        <a class="nav-link" href="#quality"><span class="num">03</span><span data-i18n="nav.quality">Quality</span></a>
+        <a class="nav-link" href="#industries"><span class="num">04</span><span data-i18n="nav.industries">Industries</span></a>
+        <a class="nav-link" href="#work"><span class="num">05</span><span data-i18n="nav.gallery">Gallery</span></a>
+        <a class="nav-link" href="#about"><span class="num">06</span><span data-i18n="nav.about">About</span></a>
+        <a class="btn btn-primary btn-sm nav-cta" href="#contact"><span data-i18n="nav.quote">Get a Quote</span> <svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+      </nav>
+      <div class="header-actions">
+        <div class="language-switcher">
+          <svg class="lang-globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 4.5 6 4.5 9s-1.5 6-4.5 9c-3-3-4.5-6-4.5-9s1.5-6 4.5-9Z"/></svg>
+          <select id="language-select" aria-label="Interface language" data-i18n-attr="aria-label:ui.language">
+            <option value="en" lang="en">English</option>
+            <option value="zh-CN" lang="zh-CN">简体中文</option>
+            <option value="es" lang="es">Español</option>
+            <option value="de" lang="de">Deutsch</option>
+          </select>
+          <svg class="lang-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <a class="btn btn-primary btn-sm header-quote" href="#contact"><span data-i18n="nav.quote">Get a Quote</span> <svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+        <button class="menu-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="Open navigation menu" data-i18n-attr="aria-label:ui.menuOpen">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ====================================================================
+         Hero
+         ==================================================================== -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow" data-reveal><span>CELINE / SHENZHEN · FUYONG</span></p>
+          <h1 id="hero-title" data-reveal style="--delay:70ms" data-i18n="hero.title">Made to be<br><span class="hero-accent">inspected.</span></h1>
+          <p class="hero-lead" data-reveal style="--delay:140ms" data-i18n="hero.lead">From PCB fabrication and component sourcing to SMT, DIP, testing, and box build, Celine brings complex processes into one controlled, traceable chain — so your design lands exactly as intended.</p>
+          <div class="hero-actions" data-reveal style="--delay:210ms">
+            <a class="btn btn-primary" href="#contact"><span data-i18n="hero.cta.primary">Start a Project</span> <svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a class="btn btn-ghost" href="#capabilities"><span data-i18n="hero.cta.secondary">Explore Capabilities</span> <svg aria-hidden="true"><use href="#i-arrow-down"></use></svg></a>
+          </div>
+          <ul class="hero-proof" aria-label="Certifications and standards" data-reveal style="--delay:280ms">
+            <li>IATF 16949</li><li>ISO 9001</li><li>UL 796</li><li>IPC CLASS 2/3</li>
+          </ul>
+        </div>
+
+        <div class="hero-stage" data-reveal style="--delay:150ms" aria-label="High-density assembled PCB with optical inspection callouts" data-i18n-attr="aria-label:hero.stageAria">
+          <div class="stage-orbit" aria-hidden="true"></div>
+          <div class="stage-orbit-inner" aria-hidden="true"></div>
+          <div class="stage-cross" aria-hidden="true"></div>
+          <div class="stage-id" aria-hidden="true"><strong>SAMPLE / 01</strong>HIGH-DENSITY PCB<br>FUYONG · SHENZHEN</div>
+          <img class="stage-board" src="assets/img/hero-board.png" width="545" height="565" alt="High-density assembled green PCB with chips, surface-mount components and fine traces" fetchpriority="high" decoding="async">
+          <div class="stage-beam" aria-hidden="true"></div>
+          <div class="stage-tag stage-tag-a"><i></i>AOI · OPTICAL SCAN</div>
+          <div class="stage-tag stage-tag-b"><svg aria-hidden="true"><use href="#i-star4"></use></svg><span data-i18n="hero.sampleTag">HIGH-DENSITY PCB / SAMPLE PHOTO</span></div>
+          <div class="stage-ruler" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="container hero-foot" aria-hidden="true">
+        <div class="hero-foot-left"><i></i><span>FROM FILE TO FINISHED BOARD</span></div>
+        <div class="hero-foot-right"><span>PCB FABRICATION</span><i></i><span>SMT</span><i></i><span>DIP</span><i></i><span>TESTING</span><i></i><span>BOX BUILD</span></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Scale stats
+         ==================================================================== -->
+    <section class="stats" aria-label="Celine manufacturing scale" data-i18n-attr="aria-label:stats.aria">
+      <div class="container stats-grid">
+        <div class="stat">
+          <div class="stat-code"><span>S.01 / BASE</span><i></i></div>
+          <div class="stat-value"><span class="stat-number" data-count="45000">45,000</span><span class="stat-unit">m²</span></div>
+          <div class="stat-label" data-i18n="stats.base">Fuyong manufacturing base</div>
+        </div>
+        <div class="stat">
+          <div class="stat-code"><span>S.02 / SMT</span><i></i></div>
+          <div class="stat-value"><span class="stat-number" data-count="9">9</span><span class="stat-unit"></span></div>
+          <div class="stat-label" data-i18n="stats.smt">SMT lines</div>
+        </div>
+        <div class="stat">
+          <div class="stat-code"><span>S.03 / DIP</span><i></i></div>
+          <div class="stat-value"><span class="stat-number" data-count="4">4</span><span class="stat-unit"></span></div>
+          <div class="stat-label" data-i18n="stats.dip">DIP lines</div>
+        </div>
+        <div class="stat">
+          <div class="stat-code"><span>S.04 / TEAM</span><i></i></div>
+          <div class="stat-value"><span class="stat-number" data-count="600">600</span><span class="stat-unit">+</span></div>
+          <div class="stat-label" data-i18n="stats.team">Team members</div>
+        </div>
+        <div class="stat">
+          <div class="stat-code"><span>S.05 / GLOBAL</span><i></i></div>
+          <div class="stat-value"><span class="stat-number" data-count="60">60</span><span class="stat-unit">+</span></div>
+          <div class="stat-label" data-i18n="stats.countries">Countries &amp; regions served</div>
+        </div>
+        <div class="stat">
+          <div class="stat-code"><span>S.06 / DELIVERED</span><i></i></div>
+          <div class="stat-value"><span class="stat-number" data-count="500000">500,000</span><span class="stat-unit">+</span></div>
+          <div class="stat-label" data-i18n="stats.delivered">Products delivered</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         01 Capabilities
+         ==================================================================== -->
+    <section class="section capabilities" id="capabilities" aria-labelledby="cap-title">
+      <div class="container">
+        <div class="section-head">
+          <div data-reveal>
+            <p class="eyebrow" data-i18n="cap.eyebrow"><span class="idx">01</span> / CAPABILITIES</p>
+            <h2 class="section-title" id="cap-title" data-i18n="cap.title">Complex processes.<br><span class="text-signal">One controlled chain.</span></h2>
+          </div>
+          <p class="section-lead" data-reveal style="--delay:90ms" data-i18n="cap.lead">From a bare board to a finished assembly, from a single component to a fully traceable product. We don't just complete one step — we make every step answer to the next.</p>
+        </div>
+
+        <div class="cap-grid">
+          <article class="cap-card cap-pcb" data-reveal>
+            <div class="cap-body">
+              <div class="cap-pcb-copy">
+                <div class="cap-head"><span class="cap-index">01 / PCB FABRICATION</span></div>
+                <h3 data-i18n="cap.pcb.title">PCB Fabrication</h3>
+                <p data-i18n="cap.pcb.desc">From double-sided and multilayer boards to HDI, rigid-flex, heavy copper, and high-frequency designs — we match each build to the right process.</p>
+                <ul class="cap-tags" aria-label="PCB process range">
+                  <li data-i18n="cap.pcb.tag1">Multilayer</li><li>HDI</li><li data-i18n="cap.pcb.tag3">Rigid-Flex</li><li data-i18n="cap.pcb.tag4">Heavy Copper</li><li data-i18n="cap.pcb.tag5">Impedance Control</li><li>ENIG / HASL</li>
+                </ul>
+              </div>
+              <div class="layer-stack" aria-hidden="true">
+                <div class="stack-head"><span>STACKUP / SCHEMATIC</span><span data-i18n="cap.pcb.stackNote">REFERENCE</span></div>
+                <div class="stack-plate"><span>L1 / SIGNAL</span></div>
+                <div class="stack-plate"><span>L2 / GND</span></div>
+                <div class="stack-plate"><span>CORE / FR-4</span></div>
+                <div class="stack-plate"><span>L3 / POWER</span></div>
+                <div class="stack-plate"><span>L4 / SIGNAL</span></div>
+                <div class="stack-foot"><span>2–32 LAYERS</span><span>RIGID / HDI / FLEX</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="cap-card cap-smt cap-photo" data-reveal style="--delay:80ms">
+            <img src="assets/img/factory-smt.webp" width="1600" height="1067" alt="GKG solder-paste printing and SMT placement line on the factory floor" loading="lazy" decoding="async">
+            <div class="cap-content">
+              <div class="cap-head">
+                <span class="cap-index">02 / SMT ASSEMBLY</span>
+                <span class="cap-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/><rect x="10.4" y="10.4" width="3.2" height="3.2"/></svg></span>
+              </div>
+              <h3 data-i18n="cap.smt.title">SMT Assembly</h3>
+              <p data-i18n="cap.smt.desc">Nine SMT lines for high-speed placement and reflow — prototype, low volume, and mass production moving through the same quality logic.</p>
+              <ul class="cap-tags" aria-label="SMT equipment and capacity"><li>ASM SIPLACE</li><li>Yamaha YSM20R</li><li data-i18n="cap.smt.tag3">9 lines</li></ul>
+            </div>
+          </article>
+
+          <article class="cap-card cap-small" data-reveal>
+            <div class="cap-head">
+              <span class="cap-index">03 / COMPONENT SOURCING</span>
+              <span class="cap-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></svg></span>
+            </div>
+            <h3 data-i18n="cap.sourcing.title">Component Sourcing</h3>
+            <p data-i18n="cap.sourcing.desc">From BOM kitting and component sourcing to incoming inspection — verifying part numbers, date codes, quantities, and solderability.</p>
+            <ul class="cap-tags" aria-label="Sourcing services"><li>Turnkey</li><li data-i18n="cap.sourcing.tag2">BOM Kitting</li><li>IQC</li></ul>
+          </article>
+
+          <article class="cap-card cap-small" data-reveal style="--delay:80ms">
+            <div class="cap-head">
+              <span class="cap-index">04 / THROUGH-HOLE</span>
+              <span class="cap-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13c2.4-4.4 5.4-4.4 7.8 0s5.4 4.4 7.8 0 3.2-3.3 4.4-2.3M2 18c2.4-4.4 5.4-4.4 7.8 0s5.4 4.4 7.8 0"/><path d="M7 5h10M12 2v4"/></svg></span>
+            </div>
+            <h3 data-i18n="cap.dip.title">DIP &amp; Through-Hole</h3>
+            <p data-i18n="cap.dip.desc">Four DIP lines covering wave soldering, selective soldering, hand soldering, and rework — mixed-technology assemblies stay organized.</p>
+            <ul class="cap-tags" aria-label="DIP and soldering processes"><li data-i18n="cap.dip.tag1">Wave Soldering</li><li data-i18n="cap.dip.tag2">Selective Soldering</li><li data-i18n="cap.dip.tag3">Hand Rework</li></ul>
+          </article>
+
+          <article class="cap-card cap-small" data-reveal style="--delay:160ms">
+            <div class="cap-head">
+              <span class="cap-index">05 / TEST &amp; BOX BUILD</span>
+              <span class="cap-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><circle cx="12" cy="12" r="3.2"/><path d="M12 6.8v1.8M12 15.4v1.8M6.8 12h1.8M15.4 12h1.8"/></svg></span>
+            </div>
+            <h3 data-i18n="cap.test.title">Testing &amp; Box Build</h3>
+            <p data-i18n="cap.test.desc">From 3D SPI, AOI, X-Ray, ICT, and FCT through final assembly — quality becomes verifiable data before it reaches you.</p>
+            <ul class="cap-tags" aria-label="Testing and assembly capabilities"><li>ICT</li><li>FCT</li><li>Box Build</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         02 Process
+         ==================================================================== -->
+    <section class="section process" id="process" aria-labelledby="process-title">
+      <div class="container">
+        <div class="section-head">
+          <div data-reveal>
+            <p class="eyebrow" data-i18n="process.eyebrow"><span class="idx">02</span> / PROCESS</p>
+            <h2 class="section-title" id="process-title" data-i18n="process.title">How many gates<br><span class="text-signal">does one board pass?</span></h2>
+          </div>
+          <p class="section-lead" data-reveal style="--delay:90ms" data-i18n="process.lead">From engineering review to final delivery — five stages on one traceable chain. Select a stage to see how a board is built, step by step.</p>
+        </div>
+
+        <div class="process-shell" data-reveal>
+          <div class="process-tabs" role="tablist" aria-label="Manufacturing process stages" aria-orientation="vertical" data-i18n-attr="aria-label:process.tabsAria">
+            <button class="process-tab" id="step-tab-1" type="button" role="tab" aria-selected="true" aria-controls="step-panel-1" tabindex="0">
+              <span class="tab-num">01</span><span class="tab-text"><strong data-i18n="process.tab1">Engineering &amp; Fabrication</strong><small>DFM → PCB FABRICATION</small></span><svg class="tab-arrow" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+            </button>
+            <button class="process-tab" id="step-tab-2" type="button" role="tab" aria-selected="false" aria-controls="step-panel-2" tabindex="-1">
+              <span class="tab-num">02</span><span class="tab-text"><strong data-i18n="process.tab2">Sourcing &amp; Incoming QC</strong><small>BOM → IQC</small></span><svg class="tab-arrow" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+            </button>
+            <button class="process-tab" id="step-tab-3" type="button" role="tab" aria-selected="false" aria-controls="step-panel-3" tabindex="-1">
+              <span class="tab-num">03</span><span class="tab-text"><strong data-i18n="process.tab3">SMT Assembly</strong><small>PRINT → REFLOW → AOI</small></span><svg class="tab-arrow" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+            </button>
+            <button class="process-tab" id="step-tab-4" type="button" role="tab" aria-selected="false" aria-controls="step-panel-4" tabindex="-1">
+              <span class="tab-num">04</span><span class="tab-text"><strong data-i18n="process.tab4">DIP &amp; Box Build</strong><small>THROUGH-HOLE → BOX BUILD</small></span><svg class="tab-arrow" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+            </button>
+            <button class="process-tab" id="step-tab-5" type="button" role="tab" aria-selected="false" aria-controls="step-panel-5" tabindex="-1">
+              <span class="tab-num">05</span><span class="tab-text"><strong data-i18n="process.tab5">Testing &amp; Delivery</strong><small>TEST → FINAL QC</small></span><svg class="tab-arrow" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+            </button>
+          </div>
+
+          <div class="process-panels">
+            <article class="process-panel" id="step-panel-1" role="tabpanel" aria-labelledby="step-tab-1" tabindex="0">
+              <div class="panel-media">
+                <img src="assets/img/factory-pcb.webp" width="1200" height="800" alt="Inner-layer vacuum etching line inside a PCB fabrication facility" decoding="async">
+                <span class="media-corners" aria-hidden="true"></span>
+                <span class="media-label"><i></i><span data-i18n="process.p1.media">FAB FLOOR / INNER-LAYER ETCH LINE</span></span>
+              </div>
+              <div class="panel-copy">
+                <span class="panel-step">STAGE 01 / 05 · ENGINEERING &amp; FABRICATION</span>
+                <h3 data-i18n="process.p1.title">Understand the design<br>before making the board.</h3>
+                <p data-i18n="process.p1.body">Engineering review starts with your Gerber, BOM, and assembly requirements. We clarify manufacturability, cost, and lead time first, then match the right fabrication process.</p>
+                <ul class="panel-points">
+                  <li data-i18n="process.p1.b1">Complimentary DFM review that surfaces process risks early</li>
+                  <li data-i18n="process.p1.b2">Process matching for double-sided, multilayer, HDI, and rigid-flex builds</li>
+                  <li data-i18n="process.p1.b3">Direct feedback from our engineers, with fewer back-and-forth cycles</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="process-panel" id="step-panel-2" role="tabpanel" aria-labelledby="step-tab-2" tabindex="0" hidden>
+              <div class="panel-media">
+                <img src="assets/img/factory-iqc.webp" width="801" height="565" alt="IQC incoming inspection workstation and inspection-area sign" loading="lazy" decoding="async">
+                <span class="media-corners" aria-hidden="true"></span>
+                <span class="media-label"><i></i><span data-i18n="process.p2.media">IQC / INCOMING INSPECTION</span></span>
+              </div>
+              <div class="panel-copy">
+                <span class="panel-step">STAGE 02 / 05 · SOURCING &amp; INCOMING QC</span>
+                <h3 data-i18n="process.p2.title">Good manufacturing<br>starts with the right parts.</h3>
+                <p data-i18n="process.p2.body">From BOM kitting to incoming quality control, we check part numbers, date codes, quantities, and solderability before materials reach the line.</p>
+                <ul class="panel-points">
+                  <li data-i18n="process.p2.b1">BOM kitting and component sourcing that reduce supplier coordination</li>
+                  <li data-i18n="process.p2.b2">IQC checks covering part numbers, date codes, quantity, and solderability</li>
+                  <li data-i18n="process.p2.b3">Material and inspection records available when required</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="process-panel" id="step-panel-3" role="tabpanel" aria-labelledby="step-tab-3" tabindex="0" hidden>
+              <div class="panel-media">
+                <img src="assets/img/factory-smt.webp" width="1600" height="1067" alt="GKG solder-paste printing and SMT placement line in the workshop" loading="lazy" decoding="async">
+                <span class="media-corners" aria-hidden="true"></span>
+                <span class="media-label"><i></i><span data-i18n="process.p3.media">SMT LINE / FLOOR PHOTO</span></span>
+              </div>
+              <div class="panel-copy">
+                <span class="panel-step">STAGE 03 / 05 · SMT ASSEMBLY</span>
+                <h3 data-i18n="process.p3.title">Precision placed<br>on every pad.</h3>
+                <p data-i18n="process.p3.body">Solder paste printing, high-speed placement, reflow, and 3D SPI / AOI work together so every placement has process parameters and inspection data behind it.</p>
+                <ul class="panel-points">
+                  <li data-i18n="process.p3.b1">Placement equipment including ASM SIPLACE and Yamaha YSM20R</li>
+                  <li data-i18n="process.p3.b2">Nine SMT lines supporting prototype through volume production</li>
+                  <li data-i18n="process.p3.b3">Post-print SPI and post-reflow AOI catch issues early</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="process-panel" id="step-panel-4" role="tabpanel" aria-labelledby="step-tab-4" tabindex="0" hidden>
+              <div class="panel-media">
+                <img src="assets/img/factory-dip.webp" width="1200" height="800" alt="Workers on a DIP and wave-soldering production line" loading="lazy" decoding="async">
+                <span class="media-corners" aria-hidden="true"></span>
+                <span class="media-label"><i></i><span data-i18n="process.p4.media">DIP LINE / SOLDERING &amp; ASSEMBLY</span></span>
+              </div>
+              <div class="panel-copy">
+                <span class="panel-step">STAGE 04 / 05 · THROUGH-HOLE &amp; BOX BUILD</span>
+                <h3 data-i18n="process.p4.title">Through-hole and box build,<br>just as disciplined.</h3>
+                <p data-i18n="process.p4.body">Four DIP lines cover wave soldering, selective soldering, and hand soldering. When needed, we add conformal coating, potting, cable assembly, and full box build.</p>
+                <ul class="panel-points">
+                  <li data-i18n="process.p4.b1">Wave, selective, and hand soldering with rework capability</li>
+                  <li data-i18n="process.p4.b2">Conformal coating, potting, and cable assembly</li>
+                  <li data-i18n="process.p4.b3">From bare-board assembly to finished box build</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="process-panel" id="step-panel-5" role="tabpanel" aria-labelledby="step-tab-5" tabindex="0" hidden>
+              <div class="panel-media">
+                <img src="assets/img/factory-aoi.webp" width="1200" height="674" alt="Operator reviewing results at an AOI optical inspection station" loading="lazy" decoding="async">
+                <span class="media-corners" aria-hidden="true"></span>
+                <span class="media-label"><i></i><span data-i18n="process.p5.media">AOI STATION / OPTICAL INSPECTION</span></span>
+              </div>
+              <div class="panel-copy">
+                <span class="panel-step">STAGE 05 / 05 · TESTING &amp; DELIVERY</span>
+                <h3 data-i18n="process.p5.title">One more check<br>before it ships.</h3>
+                <p data-i18n="process.p5.body">From optical inspection to electrical and functional testing, then final visual inspection, we compile batch-level inspection records and traceability documents so every board can be accounted for.</p>
+                <ul class="panel-points">
+                  <li data-i18n="process.p5.b1">3D AOI, X-Ray, ICT / FCT, and flying-probe testing</li>
+                  <li data-i18n="process.p5.b2">IPC-A-610 Class 2/3 visual criteria and outgoing inspection</li>
+                  <li data-i18n="process.p5.b3">Test reports, serial numbers, and shipping documents traceable by batch</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         03 Quality
+         ==================================================================== -->
+    <section class="section quality" id="quality" aria-labelledby="quality-title">
+      <div class="container">
+        <div class="quality-layout">
+          <div class="quality-intro">
+            <div data-reveal>
+              <p class="eyebrow" data-i18n="quality.eyebrow"><span class="idx">03</span> / QUALITY SYSTEM</p>
+              <h2 class="section-title" id="quality-title" data-i18n="quality.title">Quality is not<br>the last gate.<br>It's <span class="text-signal">every gate.</span></h2>
+              <p data-i18n="quality.intro">From incoming IQC and 3D SPI to AOI, X-Ray, ICT/FCT, and final inspection, every product goes through at least three independent quality checks before shipment — with a traceable record behind every board.</p>
+            </div>
+
+            <div class="quality-metrics" data-reveal style="--delay:80ms">
+              <div class="q-metric"><strong>100<sup>%</sup></strong><span data-i18n="quality.metric1">AOI coverage across all SMT lines</span></div>
+              <div class="q-metric"><strong>3</strong><span data-i18n="quality.metric2">independent quality checks before every shipment</span></div>
+            </div>
+
+            <div class="quality-photo" data-reveal style="--delay:140ms">
+              <img src="assets/img/factory-aoi.webp" width="1200" height="674" alt="Operator checking board images at an optical inspection station" loading="lazy" decoding="async">
+              <div class="quality-photo-caption">
+                <span data-i18n="quality.photoLabel">INLINE INSPECTION / ON THE FLOOR</span>
+                <p data-i18n="quality.photoCaption">An optical inspection station, reviewing each placement and solder joint.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="gate-panel" data-reveal style="--delay:100ms">
+            <div class="gate-head">
+              <span data-i18n="quality.gateHead">QC GATE SEQUENCE / QUALITY GATES</span>
+              <span data-i18n="quality.gateFlow">IN PROCESS → FINAL</span>
+            </div>
+            <ol class="gate-list">
+              <li class="gate">
+                <span class="gate-num" aria-hidden="true">01</span>
+                <div><h3>IQC <small data-i18n="quality.gate1.name">Incoming Inspection</small></h3><p data-i18n="quality.gate1.desc">We verify specifications, date codes, quantities, and solderability before materials reach production.</p></div>
+                <span class="gate-tag">INCOMING</span>
+              </li>
+              <li class="gate">
+                <span class="gate-num" aria-hidden="true">02</span>
+                <div><h3>SPI <small data-i18n="quality.gate2.name">Solder Paste Inspection</small></h3><p data-i18n="quality.gate2.desc">Post-print 3D inspection measures paste volume, area, height, and offset. Out-of-spec prints trigger stencil cleaning and reprint.</p></div>
+                <span class="gate-tag">3D SPI</span>
+              </li>
+              <li class="gate">
+                <span class="gate-num" aria-hidden="true">03</span>
+                <div><h3>AOI <small data-i18n="quality.gate3.name">Automated Optical Inspection</small></h3><p data-i18n="quality.gate3.desc">Omron / SAKI 3D AOI checks component presence, polarity, offset, tombstoning, and solder joints across all SMT lines.</p></div>
+                <span class="gate-tag">100% COVERAGE</span>
+              </li>
+              <li class="gate">
+                <span class="gate-num" aria-hidden="true">04</span>
+                <div><h3>X-RAY <small data-i18n="quality.gate4.name">Hidden-Joint Inspection</small></h3><p data-i18n="quality.gate4.desc">Nordson DAGE XD7600NT inspects BGA, QFN, and other hidden joints to J-STD-001, evaluating voiding, bridging, and solder-ball shape.</p></div>
+                <span class="gate-tag">BGA / QFN</span>
+              </li>
+              <li class="gate">
+                <span class="gate-num" aria-hidden="true">05</span>
+                <div><h3>ICT / FCT <small data-i18n="quality.gate5.name">Electrical &amp; Functional Test</small></h3><p data-i18n="quality.gate5.desc">Agilent i3070, Takaya flying probe, and custom functional fixtures test opens, shorts, component values, and finished-board function.</p></div>
+                <span class="gate-tag">ELECTRICAL</span>
+              </li>
+              <li class="gate">
+                <span class="gate-num" aria-hidden="true">06</span>
+                <div><h3>OQC <small data-i18n="quality.gate6.name">Final Inspection &amp; Release</small></h3><p data-i18n="quality.gate6.desc">Final visual inspection follows IPC-A-610 Class 2/3. Packaging, labels, quantities, CoC, and shipping documents are all verified.</p></div>
+                <span class="gate-tag">FINAL GATE</span>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="standards" data-reveal>
+          <div class="standards-lead"><strong data-i18n="quality.stdTitle">Systems &amp; Standards</strong><span data-i18n="quality.stdSub">QUALITY SYSTEMS / STANDARDS</span></div>
+          <div class="standard-grid" aria-label="Quality systems and certifications">
+            <div class="standard"><strong>IATF 16949</strong><span data-i18n="quality.std1">Automotive quality management</span></div>
+            <div class="standard"><strong>ISO 9001</strong><span data-i18n="quality.std2">Quality management system</span></div>
+            <div class="standard"><strong>ISO 13485</strong><span data-i18n="quality.std3">Medical-device compliant processes</span></div>
+            <div class="standard"><strong>ISO 14001</strong><span data-i18n="quality.std4">Environmental management</span></div>
+            <div class="standard"><strong>UL 796</strong><span data-i18n="quality.std5">PCB safety recognition</span></div>
+            <div class="standard"><strong>IPC Class 2/3</strong><span data-i18n="quality.std6">Electronic assembly acceptability</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         04 Industries
+         ==================================================================== -->
+    <section class="section industries" id="industries" aria-labelledby="industries-title">
+      <div class="container">
+        <div class="section-head">
+          <div data-reveal>
+            <p class="eyebrow" data-i18n="industries.eyebrow"><span class="idx">04</span> / INDUSTRIES</p>
+            <h2 class="section-title" id="industries-title" data-i18n="industries.title">Different industries.<br><span class="text-signal">The same discipline.</span></h2>
+          </div>
+          <p class="section-lead" data-reveal style="--delay:90ms" data-i18n="industries.lead">Automotive electronics demand consistency. Medical devices demand traceability. Communications demand signal integrity. The priorities differ — our attention to detail doesn't.</p>
+        </div>
+
+        <div class="industry-grid">
+          <article class="industry-card" data-reveal>
+            <div class="industry-top">
+              <span class="industry-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M4 21V10l5-3v14M9 21V4l8 4v13M6.5 11.5h.01M6.5 15.5h.01M12.5 10.5h1.2M12.5 14h1.2M14 17h2.5"/></svg></span>
+              <span class="industry-num">I.01 / INDUSTRIAL</span>
+            </div>
+            <h3 data-i18n="industries.1.title">Industrial Control</h3>
+            <p data-i18n="industries.1.desc">Built for PLCs, motor drives, VFDs, and industrial gateways that run around the clock, balancing heavy-copper power delivery with dependable output.</p>
+            <div class="industry-footer"><span data-i18n="industries.1.tag1">PLC Control</span><span data-i18n="industries.1.tag2">Motor Drives</span><span data-i18n="industries.1.tag3">Industrial Gateways</span></div>
+          </article>
+          <article class="industry-card" data-reveal style="--delay:60ms">
+            <div class="industry-top">
+              <span class="industry-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16v-4.4L6.4 6h11.2L20 11.6V16M3 16h18v3.5H3zM6.5 19.5V21M17.5 19.5V21M6.8 12h10.4M7.8 8.7h8.4"/><circle cx="7.3" cy="14" r=".65" fill="currentColor" stroke="none"/><circle cx="16.7" cy="14" r=".65" fill="currentColor" stroke="none"/></svg></span>
+              <span class="industry-num">I.02 / AUTOMOTIVE</span>
+            </div>
+            <h3 data-i18n="industries.2.title">Automotive Electronics</h3>
+            <p data-i18n="industries.2.desc">Working within our IATF 16949 system to support ECUs, ADAS, infotainment, and power modules with manufacturing and traceability.</p>
+            <div class="industry-footer"><span>ECU</span><span>ADAS</span><span data-i18n="industries.2.tag3">Power Modules</span></div>
+          </article>
+          <article class="industry-card" data-reveal style="--delay:120ms">
+            <div class="industry-top">
+              <span class="industry-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M5.5 12h3.1l1.8-4.2 2.7 8.3 1.9-4.1h3.5"/></svg></span>
+              <span class="industry-num">I.03 / MEDICAL</span>
+            </div>
+            <h3 data-i18n="industries.3.title">Medical Electronics</h3>
+            <p data-i18n="industries.3.desc">Supporting patient monitoring, diagnostics, and medical-device electronics with compliant processes, traceable records, and stable manufacturing.</p>
+            <div class="industry-footer"><span data-i18n="industries.3.tag1">Patient Monitoring</span><span data-i18n="industries.3.tag2">Diagnostics</span><span data-i18n="industries.3.tag3">Medical Devices</span></div>
+          </article>
+          <article class="industry-card" data-reveal>
+            <div class="industry-top">
+              <span class="industry-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 10a11.5 11.5 0 0 1 15.6 0M7.2 13.4a7.2 7.2 0 0 1 9.6 0M10.1 16.7a3 3 0 0 1 3.8 0M12 20h.01M12 5V2.5"/></svg></span>
+              <span class="industry-num">I.04 / TELECOM &amp; IOT</span>
+            </div>
+            <h3 data-i18n="industries.4.title">Telecom &amp; IoT</h3>
+            <p data-i18n="industries.4.desc">From cellular communications and RF to antennas and smart gateways, balancing impedance control, compact placement, and connection reliability.</p>
+            <div class="industry-footer"><span data-i18n="industries.4.tag1">Cellular</span><span data-i18n="industries.4.tag2">RF &amp; Antennas</span><span data-i18n="industries.4.tag3">Smart Gateways</span></div>
+          </article>
+          <article class="industry-card" data-reveal style="--delay:60ms">
+            <div class="industry-top">
+              <span class="industry-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5 4.5 13.3h6.3L9.5 21.5l9.8-12h-6.7l.4-7Z"/><path d="M18.8 2.2v3.2M17.2 3.8h3.2"/></svg></span>
+              <span class="industry-num">I.05 / ENERGY</span>
+            </div>
+            <h3 data-i18n="industries.5.title">New Energy &amp; Power</h3>
+            <p data-i18n="industries.5.desc">Supporting solar inverters, EV chargers, and BMS with high-voltage, high-current, and thermal-management requirements in mind.</p>
+            <div class="industry-footer"><span data-i18n="industries.5.tag1">Solar Inverters</span><span data-i18n="industries.5.tag2">EV Chargers</span><span>BMS</span></div>
+          </article>
+          <article class="industry-card" data-reveal style="--delay:120ms">
+            <div class="industry-top">
+              <span class="industry-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.5v-2.2a8 8 0 0 1 16 0v2.2M4 14.5h3.7v6.2H6a2.5 2.5 0 0 1-2.5-2.5v-3.2a.5.5 0 0 1 .5-.5ZM20 14.5h-3.7v6.2H18a2.5 2.5 0 0 0 2.5-2.5v-3.2a.5.5 0 0 0-.5-.5ZM17.5 20.7c-.4 1.2-1.5 1.8-3 1.8"/></svg></span>
+              <span class="industry-num">I.06 / CONSUMER</span>
+            </div>
+            <h3 data-i18n="industries.6.title">Consumer Electronics &amp; Audio</h3>
+            <p data-i18n="industries.6.desc">From smart-home hubs and audio amplifiers to wearables, supporting miniaturization, high-density assembly, and prototype-to-volume delivery.</p>
+            <div class="industry-footer"><span data-i18n="industries.6.tag1">Smart Home</span><span data-i18n="industries.6.tag2">Audio Amplifiers</span><span data-i18n="industries.6.tag3">Wearables</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         05 Selected boards
+         ==================================================================== -->
+    <section class="section gallery" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <div class="section-head">
+          <div data-reveal>
+            <p class="eyebrow" data-i18n="work.eyebrow"><span class="idx">05</span> / SELECTED BOARDS</p>
+            <h2 class="section-title" id="work-title" data-i18n="work.title">Real boards.<br><span class="text-signal">Worth a closer look.</span></h2>
+          </div>
+          <p class="section-head-side gallery-head-meta" data-reveal style="--delay:90ms"><span data-i18n="work.metaCount">12 BOARDS / 4 CATEGORIES</span><i></i><span data-i18n="work.metaClick">CLICK TO ENLARGE</span></p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter board gallery" data-i18n-attr="aria-label:work.filterAria">
+          <button class="filter-btn" type="button" data-filter="all" aria-pressed="true"><span data-i18n="work.cat.all">All</span> <span class="count">12</span></button>
+          <button class="filter-btn" type="button" data-filter="industrial" aria-pressed="false"><span data-i18n="work.cat.industrial">Industrial Control</span> <span class="count">4</span></button>
+          <button class="filter-btn" type="button" data-filter="iot" aria-pressed="false"><span data-i18n="work.cat.iot">Telecom &amp; IoT</span> <span class="count">2</span></button>
+          <button class="filter-btn" type="button" data-filter="consumer" aria-pressed="false"><span data-i18n="work.cat.consumer">Consumer &amp; Audio</span> <span class="count">2</span></button>
+          <button class="filter-btn" type="button" data-filter="pcb" aria-pressed="false"><span data-i18n="work.cat.pcb">PCB Fabrication</span> <span class="count">4</span></button>
+        </div>
+
+        <div class="gallery-grid" id="gallery-grid">
+          <button class="gallery-card" type="button" data-cat="industrial" data-work="interra" data-title="INTERRA Industrial Motherboard" data-meta="INTERRA / BLUE SOLDER MASK" data-desc="A blue solder-mask industrial motherboard densely populated with controllers, terminal blocks, a heatsink, and a wide range of peripheral interfaces." aria-label="Enlarge: INTERRA Industrial Motherboard" data-reveal>
+            <span class="gallery-media"><img src="assets/img/work-interra.webp" width="1148" height="649" alt="Blue INTERRA industrial motherboard with heatsink and terminal blocks" loading="lazy" decoding="async"><span class="gallery-cat" data-i18n="work.cat.industrial">Industrial Control</span></span>
+            <span class="gallery-info"><span class="gallery-text"><span class="gallery-title">INTERRA Industrial Motherboard</span><span class="gallery-meta">INTERRA / BLUE SOLDER MASK</span></span><span class="gallery-open" aria-hidden="true"><svg><use href="#i-expand"></use></svg></span></span>
+          </button>
+          <button class="gallery-card" type="button" data-cat="industrial" data-work="ti" data-title="TI AM3359 Industrial Communication Board" data-meta="AM3359 · SIM900A / BLACK PCB" data-desc="A black-PCB industrial board combining a TI AM3359 processor, a SIM900A communication module, and multiple interfaces in a compact layout." aria-label="Enlarge: TI AM3359 Industrial Communication Board" data-reveal style="--delay:50ms">
+            <span class="gallery-media"><img src="assets/img/work-ti-black.webp" width="1192" height="730" alt="Black TI AM3359 and SIM900A industrial communication board" loading="lazy" decoding="async"><span class="gallery-cat" data-i18n="work.cat.industrial">Industrial Control</span></span>
+            <span class="gallery-info"><span class="gallery-text"><span class="gallery-title">TI AM3359 Industrial Communication Board</span><span class="gallery-meta">AM3359 · SIM900A / BLACK PCB</span></span><span class="gallery-open" aria-hidden="true"><svg><use href="#i-expand"></use></svg></span></span>
+          </button>
+          <button class="gallery-card" type="button" data-cat="industrial" data-work="robotican" data-title="RoboTiCan TCR2 Motor Driver" data-meta="VNH2SP30 / MOTOR DRIVER" data-desc="A motor driver board with VNH2SP30 driver ICs and power inductors, using mixed surface-mount and through-hole assembly." aria-label="Enlarge: RoboTiCan TCR2 Motor Driver" data-reveal style="--delay:100ms">
+            <span class="gallery-media"><img src="assets/img/work-robotican.webp" width="546" height="1167" alt="Vertical green RoboTiCan TCR2 motor driver board with VNH2SP30 ICs" loading="lazy" decoding="async"><span class="gallery-cat" data-i18n="work.cat.industrial">Industrial Control</span></span>
+            <span class="gallery-info"><span class="gallery-text"><span class="gallery-title">RoboTiCan TCR2 Motor Driver</span><span class="gallery-meta">VNH2SP30 / MOTOR DRIVER</span></span><span class="gallery-open" aria-hidden="true"><svg><use href="#i-expand"></use></svg></span></span>
+          </button>
+          <button class="gallery-card" type="button" data-cat="industrial" data-work="pci" data-title="PCI Industrial Expansion Card" data-meta="EDGE CONNECTOR / GOLD FINGERS" data-desc="An industrial expansion card with gold fingers and a metal bracket, showing edge-connector fabrication, through-hole components, and dense assembly." aria-label="Enlarge: PCI Industrial Expansion Card" data-reveal>
+            <span class="gallery-media"><img src="assets/img/work-pci.webp" width="1072" height="797" alt="Green PCI industrial expansion card with gold fingers and a metal bracket" loading="lazy" decoding="async"><span class="gallery-cat" data-i18n="work.cat.industrial">Industrial Control</span></span>
+            <span class="gallery-info"><span class="gallery-text"><span class="gallery-title">PCI Industrial Expansion Card</span><span class="gallery-meta">EDGE CONNECTOR / GOLD FINGERS</span></span><span class="gallery-open" aria-hidden="true"><svg><use href="#i-expand"></use></svg></span></span>
+          </button>
+
+          <button class="gallery-card" type="button" data-cat="iot" data-work="iot" data-title="GSM-A6 × STM32 IoT Communication Board" data-meta="CELLULAR IOT / GSM · GPRS" data-desc="An IoT board with an A6 cellular module, host controller, and power harness, suited to remote communication and data-acquisition terminals." aria-label="Enlarge: GSM-A6 × STM32 IoT Communication Board" data-reveal style="--delay:50ms">
+            <span class="gallery-media"><img src="assets/img/work-iot.webp" width="1170" height="795" alt="Green IoT communication board with A6 cellular module and ribbon cable" loading="lazy" decoding="async"><span class="gallery-cat" data-i18n="work.cat.iot">Telecom &amp; IoT</span></span>
+            <span class="gallery-info"><span class="gallery-text"><span class="gallery-title">GSM-A6 × STM32 IoT Communication Board</span><span class="gallery-meta">CELLULAR IOT / GSM · GPRS</span></span><span class="gallery-open" aria-hidden="true"><svg><use href="#i-expand"></use></svg></span></span>
+          </button>
+          <button class="gallery-card" type="button" data-cat="iot" data-work="antenna" data-title="Four-Element Microstrip Patch Antenna Array" data-meta="RF / MICROSTRIP ANTENNA ARRAY" data-desc="An unpopulated four-element microstrip patch antenna array, showing copper patches, feed lines, and the array layout used in RF circuits." aria-label="Enlarge: Four-Element Microstrip Patch Antenna Array" data-reveal style="--delay:100ms">
+            <span class="gallery-media"><img src="assets/img/work-antenna.webp" width="640" height="329" alt="Four-element microstrip patch antenna array bare board with copper patches and feed lines" loading="lazy" decoding="async"><span class="gallery-cat" data-i18n="work.cat.iot">Telecom &amp; IoT</span></span>
+            <span class="gallery-info"><span class="gallery-text"><span class="gallery-title">Four-Element Microstrip Patch Antenna Array</span><span class="gallery-meta">RF / MICROSTRIP ANTENNA ARRAY</span></span><span class="gallery-open" aria-hidden="true"><svg><use href="#i-expand"></use></svg></span></span>
+          </button>
+
+          <button class="gallery-card" type="button" data-cat="consumer" data-work="starhub" data-title="StarHub SH2 Smart-Home Hub Board" data-meta="SMART HOME HUB / RED SOLDER MASK" data-desc="A multi-port smart-home hub board in red solder mask, densely populated with terminal blocks and control devices for consumer electronics." aria-label="Enlarge: StarHub SH2 Smart-Home Hub Board" data-reveal>
+            <span class="gallery-media"><img src="assets/img/work-starhub.webp" width="1123" height="713" alt="Red StarHub SH2 smart-home hub board with terminal blocks and network ports" loading="lazy" decoding="async"><span class="gallery-cat" data-i18n="work.cat.consumer">Consumer &amp; Audio</span></span>
+            <span class="gallery-info"><span class="gallery-text"><span class="gallery-title">StarHub SH2 Smart-Home Hub Board</span><span class="gallery-meta">SMART HOME HUB / RED SOLDER MASK</span></span><span class="gallery-open" aria-hidden="true"><svg><use href="#i-expand"></use></svg></span></span>
+          </button>
+          <button class="gallery-card" type="button" data-cat="consumer" data-work="audio" data-title="AudioScape 760 v2 Audio Amplifier Board" data-meta="AUDIO AMPLIFIER / THROUGH-HOLE" data-desc="An audio amplifier board with large electrolytic capacitors and power devices, showing mixed through-hole and SMD assembly, thermal layout, and power delivery." aria-label="Enlarge: AudioScape 760 v2 Audio Amplifier Board" data-reveal style="--delay:50ms">
+            <span class="gallery-media"><img src="assets/img/work-audio.webp" width="796" height="536" alt="Audio amplifier board with large electrolytic capacitors and power devices" loading="lazy" decoding="async"><span class="gallery-cat" data-i18n="work.cat.consumer">Consumer &amp; Audio</span></span>
+            <span class="gallery-info"><span class="gallery-text"><span class="gallery-title">AudioScape 760 v2 Audio Amplifier Board</span><span class="gallery-meta">AUDIO AMPLIFIER / THROUGH-HOLE</span></span><span class="gallery-open" aria-hidden="true"><svg><use href="#i-expand"></use></svg></span></span>
+          </button>
+
+          <button class="gallery-card" type="button" data-cat="pcb" data-work="colors" data-title="Five Solder Mask Colors" data-meta="SOLDER MASK / FIVE COLORS" data-desc="The same bare PCB design shown in five solder-mask colors — green, red, black, white, and blue — illustrating different solder-mask options and finishes." aria-label="Enlarge: Five Solder Mask Colors" data-reveal style="--delay:100ms">
+            <span class="gallery-media"><img src="assets/img/work-multicolor.webp" width="702" height="387" alt="Five bare PCBs fanned out in green, red, black, white, and blue solder mask" loading="lazy" decoding="async"><span class="gallery-cat" data-i18n="work.cat.pcb">PCB Fabrication</span></span>
+            <span class="gallery-info"><span class="gallery-text"><span class="gallery-title">Five Solder Mask Colors</span><span class="gallery-meta">SOLDER MASK / FIVE COLORS</span></span><span class="gallery-open" aria-hidden="true"><svg><use href="#i-expand"></use></svg></span></span>
+          </button>
+          <button class="gallery-card" type="button" data-cat="pcb" data-work="rigidflex" data-title="Rigid-Flex Board with FPC Interconnect" data-meta="RIGID-FLEX / FPC INTERCONNECT" data-desc="Rigid board sections integrated with flexible printed-circuit interconnects for bendable connections in space-constrained assemblies." aria-label="Enlarge: Rigid-Flex Board with FPC Interconnect" data-reveal>
+            <span class="gallery-media"><img src="assets/img/work-rigidflex.webp" width="551" height="386" alt="Green rigid-flex board with black flexible printed-circuit interconnects" loading="lazy" decoding="async"><span class="gallery-cat" data-i18n="work.cat.pcb">PCB Fabrication</span></span>
+            <span class="gallery-info"><span class="gallery-text"><span class="gallery-title">Rigid-Flex Board with FPC Interconnect</span><span class="gallery-meta">RIGID-FLEX / FPC INTERCONNECT</span></span><span class="gallery-open" aria-hidden="true"><svg><use href="#i-expand"></use></svg></span></span>
+          </button>
+          <button class="gallery-card" type="button" data-cat="pcb" data-work="fpc" data-title="Custom-Shaped Orange Flex PCB" data-meta="FLEX PCB / CUSTOM SHAPE" data-desc="A custom-shaped flexible printed circuit in orange polyimide, designed for compact devices that need the board to bend or fit a specific form factor." aria-label="Enlarge: Custom-Shaped Orange Flex PCB" data-reveal style="--delay:50ms">
+            <span class="gallery-media"><img src="assets/img/work-fpc.webp" width="472" height="414" alt="Custom-shaped orange flexible printed circuit with multiple branches and contact fingers" loading="lazy" decoding="async"><span class="gallery-cat" data-i18n="work.cat.pcb">PCB Fabrication</span></span>
+            <span class="gallery-info"><span class="gallery-text"><span class="gallery-title">Custom-Shaped Orange Flex PCB</span><span class="gallery-meta">FLEX PCB / CUSTOM SHAPE</span></span><span class="gallery-open" aria-hidden="true"><svg><use href="#i-expand"></use></svg></span></span>
+          </button>
+          <button class="gallery-card" type="button" data-cat="pcb" data-work="hdi" data-title="High-Density SMT PCB" data-meta="HIGH-DENSITY SMT / HERO SAMPLE" data-desc="A high-density assembled mainboard packed with ICs, passives, and fine traces — the actual sample board featured in the hero visual." aria-label="Enlarge: High-Density SMT PCB" data-reveal style="--delay:100ms">
+            <span class="gallery-media"><img src="assets/img/hero-board.png" width="545" height="565" alt="Top-view photo of a high-density green SMT mainboard" loading="lazy" decoding="async"><span class="gallery-cat" data-i18n="work.cat.pcb">PCB Fabrication</span></span>
+            <span class="gallery-info"><span class="gallery-text"><span class="gallery-title">High-Density SMT PCB</span><span class="gallery-meta">HIGH-DENSITY SMT / HERO SAMPLE</span></span><span class="gallery-open" aria-hidden="true"><svg><use href="#i-expand"></use></svg></span></span>
+          </button>
+        </div>
+        <p class="gallery-live" id="gallery-live" role="status" aria-live="polite">Showing all 12 boards.</p>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         06 About
+         ==================================================================== -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="about-layout">
+          <div class="about-visual" data-reveal>
+            <div class="about-img-main">
+              <img src="assets/img/factory-lines.webp" width="1200" height="800" alt="Rows of SMT placement lines inside the Fuyong factory" loading="lazy" decoding="async">
+              <div class="about-main-caption">
+                <span>SHENZHEN · FUYONG</span>
+                <p data-i18n="about.captionMain">Inside our 45,000 m² manufacturing base</p>
+              </div>
+            </div>
+            <div class="about-img-small">
+              <img src="assets/img/inspection-hand.webp" width="603" height="766" alt="Gloved team member carefully inspecting a high-density PCBA" loading="lazy" decoding="async">
+              <span class="about-small-caption"><span>ON THE LINE</span><span class="only-desktop" data-i18n="about.smallCaptionDesktop"> / People behind every process</span><span class="only-mobile" data-i18n="about.smallCaptionMobile"> / FLOOR PHOTO</span></span>
+            </div>
+            <div class="about-coord"><i></i><span>PCB FABRICATION × PCBA / IN-HOUSE</span></div>
+          </div>
+
+          <div class="about-copy">
+            <div data-reveal>
+              <p class="eyebrow" data-i18n="about.eyebrow"><span class="idx">06</span> / ABOUT CELINE</p>
+              <h2 class="section-title" id="about-title" data-i18n="about.title">From a team of 12<br>to <span class="text-signal">60+ countries.</span></h2>
+              <p data-i18n="about.p1">Celine began in Bao'an, Shenzhen, as a 12-person electronic components distribution team. Today, PCB fabrication, component sourcing, SMT, DIP, testing, and final assembly all live under one roof in our 45,000 m² Fuyong facility.</p>
+              <p data-i18n="about.p2">We work as an extension of your engineering team. From complimentary DFM review and BOM collaboration to volume ramp-up, we use feedback straight from the factory floor to solve problems before production begins.</p>
+            </div>
+            <div class="about-values" data-reveal style="--delay:80ms">
+              <div class="value-item"><strong data-i18n="about.v1.title">Quality First</strong><span data-i18n="about.v1.desc">Every board is inspected, tested, and verified.</span></div>
+              <div class="value-item"><strong data-i18n="about.v2.title">Direct from the Factory</strong><span data-i18n="about.v2.desc">From raw materials to finished product, every step stays under our control.</span></div>
+              <div class="value-item"><strong data-i18n="about.v3.title">Engineering Partner</strong><span data-i18n="about.v3.desc">We collaborate like an extension of your team.</span></div>
+              <div class="value-item"><strong data-i18n="about.v4.title">Always Improving</strong><span data-i18n="about.v4.desc">We keep investing in equipment and processes to move manufacturing forward.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         07 Contact / project brief builder
+         ==================================================================== -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-shell" data-reveal>
+          <div class="contact-copy">
+            <p class="eyebrow" data-i18n="contact.eyebrow"><span class="idx">07</span> / START A PROJECT</p>
+            <h2 id="contact-title" data-i18n="contact.title">Your next reliable board<br><span class="text-signal">starts here.</span></h2>
+            <p data-i18n="contact.copy">Tell us what you're building, the volumes you're planning, and when you need it. Let's clarify the requirements first, then choose the right manufacturing path together.</p>
+            <ul class="contact-facts" aria-label="Manufacturing base overview">
+              <li><span>LOCATION / BASE</span><b data-i18n="contact.locValue">Shenzhen · Fuyong, China</b></li>
+              <li><span>FOOTPRINT / SCALE</span><b data-i18n="contact.footValue">45,000 m² manufacturing base</b></li>
+              <li><span>SCOPE / SERVICES</span><b data-i18n="contact.scopeValue">PCB fabrication · Component sourcing · SMT / DIP · Testing &amp; box build</b></li>
+            </ul>
+            <p class="contact-hint"><svg aria-hidden="true"><use href="#i-info"></use></svg><span data-i18n="contact.hint">Helpful to have: Gerber, BOM, quantity, and target delivery date. If they're not ready yet, that's fine — start with a project brief.</span></p>
+          </div>
+
+          <form class="project-form" id="project-form" novalidate>
+            <div class="field">
+              <label for="name"><span data-i18n="form.name">Your name</span> <span class="req" aria-hidden="true">*</span></label>
+              <input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" aria-describedby="name-error" data-i18n-attr="placeholder:form.namePh" required>
+              <p class="field-error" id="name-error"></p>
+            </div>
+            <div class="field">
+              <label for="company"><span data-i18n="form.company">Company / Team</span> <span class="optional" data-i18n="form.optional">Optional</span></label>
+              <input id="company" name="company" type="text" autocomplete="organization" placeholder="Company or team name" data-i18n-attr="placeholder:form.companyPh">
+              <p class="field-error" id="company-error"></p>
+            </div>
+            <div class="field">
+              <label for="email"><span data-i18n="form.email">Work email</span> <span class="req" aria-hidden="true">*</span></label>
+              <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="name@company.com" aria-describedby="email-error" data-i18n-attr="placeholder:form.emailPh" required>
+              <p class="field-error" id="email-error"></p>
+            </div>
+            <div class="field">
+              <label for="project-type"><span data-i18n="form.type">Project type</span> <span class="req" aria-hidden="true">*</span></label>
+              <select id="project-type" name="projectType" aria-describedby="project-type-error" required>
+                <option value="" data-i18n="form.type.placeholder">Select a project type</option>
+                <option value="pcb" data-i18n="form.type.pcb">PCB Fabrication</option>
+                <option value="smt" data-i18n="form.type.smt">SMT Assembly / PCBA</option>
+                <option value="turnkey" data-i18n="form.type.turnkey">Full-turnkey PCBA</option>
+                <option value="dip" data-i18n="form.type.dip">DIP / Testing / Box Build</option>
+                <option value="unsure" data-i18n="form.type.unsure">Not sure yet — I'd like to talk</option>
+              </select>
+              <p class="field-error" id="project-type-error"></p>
+            </div>
+            <div class="field full">
+              <label for="quantity"><span data-i18n="form.quantity">Timeline / Volume</span> <span class="optional" data-i18n="form.optional">Optional</span></label>
+              <input id="quantity" name="quantity" type="text" placeholder="e.g. 500 units first run, delivery within 4 weeks" data-i18n-attr="placeholder:form.quantityPh">
+              <p class="field-error" id="quantity-error"></p>
+            </div>
+            <div class="field full">
+              <label for="message"><span data-i18n="form.message">Project details</span> <span class="req" aria-hidden="true">*</span></label>
+              <textarea id="message" name="message" rows="5" placeholder="e.g. board dimensions, layer count, special processes, and whether you already have Gerber / BOM files. What matters most to you?" aria-describedby="message-error" data-i18n-attr="placeholder:form.messagePh" required></textarea>
+              <p class="field-error" id="message-error"></p>
+            </div>
+            <div class="form-foot">
+              <button class="btn btn-primary" type="submit"><span data-i18n="form.submit">Generate Project Brief</span> <svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></button>
+              <p class="form-note" data-i18n="form.note">We'll create a structured brief on this page — nothing is sent or uploaded automatically. Copy it and share it with the Celine team.</p>
+            </div>
+
+            <div class="form-result" id="form-result" tabindex="-1" aria-labelledby="result-title" hidden>
+              <div class="form-result-head">
+                <h3 id="result-title" data-i18n="form.resultTitle">Your project brief is ready</h3>
+                <span data-i18n="form.resultTag">BRIEF READY / COPY &amp; SEND</span>
+              </div>
+              <pre id="summary-text"></pre>
+              <div class="form-result-actions">
+                <button class="btn btn-primary btn-compact" id="copy-summary" type="button"><span data-i18n="form.copy">Copy Brief</span></button>
+                <button class="btn btn-ghost btn-compact" id="reset-form" type="button"><span data-i18n="form.reset">Start Over</span></button>
+                <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       Footer
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="footer-mark" aria-hidden="true">CELINE</div>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="brand-word">Celine<span class="brand-dot">.</span></span>
+          <p data-i18n="footer.about">An integrated PCB and PCBA manufacturing partner. From bare board to finished assembly, we bring complex processes into one controlled, traceable chain.</p>
+          <p class="footer-tagline" data-i18n="footer.tagline">PRECISION, ENGINEERED. / Built to be inspected.</p>
+        </div>
+        <div class="footer-col">
+          <h3 data-i18n="footer.explore">EXPLORE</h3>
+          <ul>
+            <li><a href="#capabilities" data-i18n="nav.capabilities">Capabilities</a></li>
+            <li><a href="#process" data-i18n="nav.process">Process</a></li>
+            <li><a href="#quality" data-i18n="nav.quality">Quality</a></li>
+            <li><a href="#industries" data-i18n="nav.industries">Industries</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 data-i18n="footer.more">MORE</h3>
+          <ul>
+            <li><a href="#work" data-i18n="footer.galleryLink">Board Gallery</a></li>
+            <li><a href="#about" data-i18n="footer.aboutLink">About Celine</a></li>
+            <li><a href="#contact" data-i18n="footer.startLink">Start a Project</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 data-i18n="footer.glance">AT A GLANCE</h3>
+          <ul>
+            <li data-i18n="footer.g1">Shenzhen · Fuyong · 45,000 m²</li>
+            <li data-i18n="footer.g2">9 SMT lines · 4 DIP lines</li>
+            <li data-i18n="footer.g3">PCB fabrication · SMT · DIP · Testing &amp; box build</li>
+            <li>IATF 16949 · ISO 9001 · UL 796</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-bottom-left">
+          <span>© 2026 Celine. All rights reserved.</span>
+          <i></i>
+          <span>SHENZHEN · FUYONG / CHINA</span>
+        </div>
+        <a class="to-top" href="#top"><span data-i18n="footer.toTop">Back to Top</span> <svg aria-hidden="true"><use href="#i-arrow-up"></use></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox dialog -->
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title" aria-describedby="lightbox-desc">
+    <div class="lightbox-frame">
+      <button class="lightbox-close" type="button" aria-label="Close image" data-i18n-attr="aria-label:ui.lightboxClose"><svg aria-hidden="true"><use href="#i-close"></use></svg></button>
+      <div class="lightbox-media">
+        <img id="lightbox-image" src="assets/img/work-interra.webp" width="1148" height="649" alt="">
+      </div>
+      <div class="lightbox-info">
+        <span class="lightbox-cat" id="lightbox-cat"></span>
+        <h2 id="lightbox-title"></h2>
+        <p id="lightbox-desc"></p>
+        <p class="lightbox-meta" id="lightbox-meta"></p>
+        <span class="lightbox-count" id="lightbox-count"></span>
+      </div>
+      <button class="lightbox-nav lightbox-prev" type="button" aria-label="Previous board" data-i18n-attr="aria-label:ui.lightboxPrev"><svg aria-hidden="true"><use href="#i-left"></use></svg></button>
+      <button class="lightbox-nav lightbox-next" type="button" aria-label="Next board" data-i18n-attr="aria-label:ui.lightboxNext"><svg aria-hidden="true"><use href="#i-right"></use></svg></button>
+    </div>
+  </dialog>
+</body>
+</html>
