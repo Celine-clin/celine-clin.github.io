@@ -4,22 +4,26 @@ The GitHub Pages site at https://celine-clin.github.io/ is the **single-file edi
 
 ## How it is served
 
-- The root [index.html](index.html) is the complete website: ten page views, four languages, CSS, JavaScript, fonts, photography and downloadable files are embedded in that one HTML document.
-- Internal navigation uses query routes on the same file: `/?page=capabilities`, `/?page=process`, `/?page=quality`, `/?page=industries`, `/?page=gallery`, `/?page=about`, `/?page=resources`, `/?page=certifications` and `/?page=quote`. Language is carried with `&lang=zh-CN|es|de` and remembered in localStorage.
-- Old single-page fragments such as `/#quality` open the corresponding view inside the same document.
+- Root [index.html](index.html) is the complete website: ten views, four languages, CSS, JavaScript, fonts, images and downloadable files embedded in one HTML document.
+- Internal navigation uses query routes on the same file: `/?page=capabilities`, `/?page=process`, `/?page=quality`, `/?page=industries`, `/?page=gallery`, `/?page=about`, `/?page=resources`, `/?page=certifications`, `/?page=quote`. Language uses `&lang=zh-CN|es|de` and localStorage.
 
-## Inquiry email
+## Inquiry delivery
 
-The quote form (`/?page=quote`) sends inquiries through FormSubmit's AJAX endpoint to **3435552427@qq.com**. The page includes name, email, company, project type, layers, quantity, target delivery, component sourcing, testing requirements, message and attachment file names. Files themselves are not uploaded. A hidden honey field, duplicate-submit lock, timeout and retry-safe error state are included.
+The quote view (`/?page=quote`) submits each valid inquiry to two channels in parallel:
 
-The class inquiry system and SITE_ID were intentionally skipped at the site owner's request. Only the email channel is configured.
+1. **QQ mailbox 3435552427@qq.com** via FormSubmit AJAX. The message includes name, email, company, project type, layers, quantity, target delivery, component sourcing, testing requirements, text and attachment filenames. Files themselves are not uploaded. The customer's email is set as reply-to.
+2. **Class inquiry system** `https://inquiry-proxy.cpu152650311.workers.dev/inquiry` via POST. It sends source, name, email, company, message (including the project details), site_url, page, hidden honey field and student_name.
 
-The first real submission sends an activation confirmation from FormSubmit to the QQ mailbox. The mailbox owner must click its Confirm/Activate link once before subsequent inquiries are delivered.
+The site owner is **黄炽林** and supplied no numeric class ID. At the owner's instruction the class `source` is `sxd25-黄炽林` and `student_name` is `黄炽林`. This is a best-effort name-based source, not a teacher-issued numeric `sxd25-01`…`sxd25-12` ID. Whether the class system accepts this source string has not been verified from the build environment (its domain was unreachable there).
+
+The page locks the submit button while pending, blocks duplicate submissions, has a hidden `_honey` field and a 20 second timeout. It only shows the thank-you state if BOTH channels confirm acceptance. If only one succeeds it shows a specific partial-warning and keeps the entered data for retry; if both fail it shows a generic error.
+
+FormSubmit first-use activation is still required: the first real submission triggers a confirmation mail to 3435552427@qq.com. The mailbox owner must click the **Activate Form** link once. Before activation FormSubmit returns `success:"false"` and the page will not show success.
 
 ## Data integrity
 
-No MOQ, blanket lead time, 24-hour SLA, AQL 0.65, per-model equipment counts, department headcounts, founding year or per-board build parameters were invented. Historical certificate scans in the supplied archive are not presented as current certification; current documents must be requested and verified for the actual legal entity, site and scope. No phone, street address, engineer names or social accounts were invented.
+No MOQ, blanket lead time, 24-hour SLA, AQL 0.65, per-model equipment counts, department headcounts, founding year or per-board build parameters were invented. Historical certificate scans are not presented as current certification. No phone, street address, engineer names or social accounts were invented.
 
 ## Rebuild
 
-In the project workspace run `python source/build-i18n.py`, then `python source/build-single.py`; publish the resulting `Celine.html` as the root `index.html`.
+Run `python source/build-i18n.py`, then `python source/build-single.py` in the project workspace; publish the resulting `Celine.html` as root `index.html`.
