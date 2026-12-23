@@ -4579,12 +4579,11 @@ window.CELINE_I18N = {
   /* ---------------------------------------------------------------------
      Inquiry delivery: one submission sends both an email through FormSubmit
      and a record to the class inquiry endpoint. The owner supplied the real
-     name (no numeric ID), so the class source is the sxd25-prefixed name.
+     name (no numeric ID); the class system records inquiries by that name.
      --------------------------------------------------------------------- */
   var INQUIRY_ENDPOINT = "https://formsubmit.co/ajax/3435552427@qq.com";
   var CLASS_INQUIRY_ENDPOINT = "https://inquiry-proxy.cpu152650311.workers.dev/inquiry";
-  var CLASS_SOURCE = "sxd25-黄炽林";
-  var STUDENT_NAME = "黄炽林";
+  var CLASS_SOURCE = "黄炽林";
   var form = $("#project-form");
   var nameInput = $("#name");
   var companyInput = $("#company");
@@ -4779,8 +4778,7 @@ window.CELINE_I18N = {
         message: classMessage,
         site_url: window.location.origin,
         page: window.location.pathname,
-        _honey: "",
-        student_name: STUDENT_NAME
+        _honey: ""
       };
 
       setSubmitting(true);

@@ -4,21 +4,18 @@ The GitHub Pages site at https://celine-clin.github.io/ is the **single-file edi
 
 ## How it is served
 
-- Root [index.html](index.html) is the complete website: ten views, four languages, CSS, JavaScript, fonts, images and downloadable files embedded in one HTML document.
-- Internal navigation uses query routes on the same file: `/?page=capabilities`, `/?page=process`, `/?page=quality`, `/?page=industries`, `/?page=gallery`, `/?page=about`, `/?page=resources`, `/?page=certifications`, `/?page=quote`. Language uses `&lang=zh-CN|es|de` and localStorage.
+Root [index.html](index.html) is the complete website: ten views, four languages, CSS, JavaScript, fonts, images and downloadable files embedded in one document. Internal navigation uses query routes on the same file: `/?page=capabilities`, `/?page=process`, `/?page=quality`, `/?page=industries`, `/?page=gallery`, `/?page=about`, `/?page=resources`, `/?page=certifications`, `/?page=quote`. Language uses `&lang=zh-CN|es|de` and localStorage.
 
 ## Inquiry delivery
 
-The quote view (`/?page=quote`) submits each valid inquiry to two channels in parallel:
+The quote view (`/?page=quote`) sends each valid inquiry to two channels:
 
-1. **QQ mailbox 3435552427@qq.com** via FormSubmit AJAX. The message includes name, email, company, project type, layers, quantity, target delivery, component sourcing, testing requirements, text and attachment filenames. Files themselves are not uploaded. The customer's email is set as reply-to.
-2. **Class inquiry system** `https://inquiry-proxy.cpu152650311.workers.dev/inquiry` via POST. It sends source, name, email, company, message (including the project details), site_url, page, hidden honey field and student_name.
+1. **QQ mailbox 3435552427@qq.com** through FormSubmit AJAX. The message includes name, email, company, project type, layers, quantity, target delivery, component sourcing, testing requirements, text and attachment file names. Files themselves are not uploaded. The customer's email is reply-to.
+2. **Class inquiry system** `https://inquiry-proxy.cpu152650311.workers.dev/inquiry` through POST. The payload has `source: "黄炽林"` exactly, plus name, email, company, message (project details), site_url, page and the hidden honey field. The `source` is the real name as required by the updated class instructions: no numeric ID and no `sxd25-` prefix.
 
-The site owner is **黄炽林** and supplied no numeric class ID. At the owner's instruction the class `source` is `sxd25-黄炽林` and `student_name` is `黄炽林`. This is a best-effort name-based source, not a teacher-issued numeric `sxd25-01`…`sxd25-12` ID. Whether the class system accepts this source string has not been verified from the build environment (its domain was unreachable there).
+The page locks the button while pending, blocks duplicate submissions, has a hidden `_honey` field and a 20 second timeout. It shows the thank-you state only when BOTH channels confirm acceptance. If only one succeeds it shows a specific partial-warning and keeps the entered data for retry.
 
-The page locks the submit button while pending, blocks duplicate submissions, has a hidden `_honey` field and a 20 second timeout. It only shows the thank-you state if BOTH channels confirm acceptance. If only one succeeds it shows a specific partial-warning and keeps the entered data for retry; if both fail it shows a generic error.
-
-FormSubmit first-use activation is still required: the first real submission triggers a confirmation mail to 3435552427@qq.com. The mailbox owner must click the **Activate Form** link once. Before activation FormSubmit returns `success:"false"` and the page will not show success.
+FormSubmit activation was completed; a real TEST-01 submission returned success:true. A class-system TEST-01 submission with source 黄炽林 returned success:true and debug.google_sheets:true.
 
 ## Data integrity
 
