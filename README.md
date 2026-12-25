@@ -11,13 +11,13 @@
 ## 立即查看
 
 - 在线访问：https://celine-clin.github.io/ （与本地 [Celine.html](Celine.html) 字节一致）
-- **单文件版：** [Celine.html](Celine.html)（约 5.48 MB，双击即可离线打开；12 个页面视图、4 种语言、CSS/JS/字体/图片/下载文件全部内嵌）
+- **单文件版：** [Celine.html](Celine.html)（约 5.88 MB，双击即可离线打开；12 个页面视图、4 种语言、CSS/JS/字体/图片/下载文件全部内嵌）
 - 多页源码本地预览：`http://127.0.0.1:4173/`（在 `site/` 工作目录启动静态服务；仅是编辑预览，不是线上结构）
 - 英文桌面预览：[previews/celine-desktop-hero.png](previews/celine-desktop-hero.png)、[previews/celine-desktop-full.png](previews/celine-desktop-full.png)
 - 英文移动端预览：[previews/celine-mobile-hero.png](previews/celine-mobile-hero.png)、[previews/celine-mobile-full.png](previews/celine-mobile-full.png)
 - 更多页面预览：[previews/](previews/)
-- **2026-12-25 新增预览：** [FAQ 桌面整页](previews/faq-desktop-full.png)、[How It Works 桌面整页](previews/how-it-works-desktop-full.png)、[询价页整页](previews/quote-desktop-full.png)、[导航 Process 索引悬停](previews/nav-process-dropdown.png)、[FAQ 移动整页](previews/faq-mobile-full.png)、[How It Works 移动整页](previews/how-it-works-mobile-full.png)
-- **2026-12-25 浏览器回归：** [previews/site-v2-qa.json](previews/site-v2-qa.json) 共 98 项通过、0 失败（覆盖新页面内容、8 个下拉索引悬停与键盘、四语言、7 个宽度、移动菜单、同意联系校验、12 个单文件路由和 12 个多页源码 smoke test）。询盘提交测试只在浏览器中 mock 两端成功响应，没有发送新邮件或班级记录。
+- **2026-12-25 新增预览：** [FAQ 桌面整页](previews/faq-desktop-full.png)、[How It Works 桌面整页（纵向图文版）](previews/how-it-works-desktop-full.png)、[How It Works 桌面首屏含前 3 步](previews/how-it-works-desktop-top.png)、[询价页整页](previews/quote-desktop-full.png)、[导航 Process 索引悬停](previews/nav-process-dropdown.png)、[FAQ 移动整页](previews/faq-mobile-full.png)、[How It Works 移动整页](previews/how-it-works-mobile-full.png)
+- **2026-12-25 最终浏览器回归：** [previews/site-v2-qa.json](previews/site-v2-qa.json) 共 **42 项通过、0 失败**（针对最终纵向图文版 How It Works：6 步自上而下、每步标题+一句话+已加载图片、四语言、9 个宽度、图片在单文件内加载、12 个多页页面 smoke test 和 5 个单文件路由）。此前的首版全站 QA 为 98/0，记录在本轮更新时被最终版报告覆盖；本轮测试同样没有发送真实询盘。
 - 多页源码压缩包（非当前线上单文件）：[Celine-Website.zip](Celine-Website.zip)
 - Claude SEO 初筛报告：[seo-audit/CLAUDE-SEO-AUDIT.md](seo-audit/CLAUDE-SEO-AUDIT.md)、[部署后修复记录](seo-audit/POST-FIX-NOTES.md)；豆包建议数据核对：[seo-audit/DOUBAO-DATA-REVIEW.md](seo-audit/DOUBAO-DATA-REVIEW.md)
 
@@ -32,7 +32,7 @@
 | 04 行业方案 | `industries.html` | 六大行业方案、每行业的 3 个制造风险与对应标准关注点 |
 | 05 产品实拍 | `gallery.html` | 12 块真实板卡、分类筛选、灯箱、板卡工艺说明与参数确认提示 |
 | 06 关于我们 | `about.html` | 公司故事、工厂实拍、四个价值观、四段里程碑、客户验厂邀约 |
-| 07 从询盘到出货 | `how-it-works.html` | 六步客户旅程：询盘、报价、打样、确认、生产、出货；每一步附一句说明与不承诺固定交期的进度因素，底部 Get a Quote |
+| 07 从询盘到出货 | `how-it-works.html` | 六步客户旅程：询盘、报价、打样、确认、生产、出货；纵向时间线，每一步一张指引图片 + 标题 + 一句话；顶部保留不承诺固定交期的说明，底部 Get a Quote |
 | 08 常见问题 | `faq.html` | 一行大标题 Frequently Asked Questions、四组共 8 条常显问答、Contact us 按钮、底部「继续探索」主题索引；移动端自动排成单列 |
 | Resources | `resources.html` | 4 个真实可下载资源、5 篇工程指南、5 条 FAQ、HDI / ENIG / AOI / ICT / DIP 术语表 |
 | Standards & Certifications | `certifications.html` | 六项标准解读、需要核实的证书范围、对素材中历史扫描件的诚实说明 |
@@ -54,7 +54,7 @@
 
 ## 单文件版（Celine.html = 线上根 index.html）
 
-- 由 `source/build-single.py` 从当前 `site/` 的 12 个页面生成。本地 `Celine.html` 与线上 `index.html` 保持字节一致（当前 5,744,126 字节）。
+- 由 `source/build-single.py` 从当前 `site/` 的 12 个页面生成。本地 `Celine.html` 与线上 `index.html` 保持字节一致（当前 6,161,455 字节）。
 - 所有页面位于同一个 HTML 内：顶部导航、页脚按钮、首页入口和 CTA 使用 `?page=capabilities` / `?page=how-it-works` / `?page=faq` 等内部查询参数切换视图；只需要这一个文件，不需要旁边的资源文件夹。
 - 原页面里的 `#quality` 等旧锚点也会转发到对应的单文件视图；语言链接写成 `?page=process&lang=es` 这样的自包含地址。
 - CSS、JS、i18n 译文、4 个 WOFF2 字体、所有 WebP/PNG/SVG 图片、4 个 PDF/XLSX 下载文件均以 data URI 内嵌；离线打开时不会请求任何外部主机，线上也不需要旁边任何资源目录。
@@ -84,7 +84,7 @@
 
 ## 语言与交互
 
-- 英文为默认语言，右上角语言选择器支持 English / 简体中文 / Español / Deutsch；每个语言包 **559 条**，覆盖新增页面与模块。
+- 英文为默认语言，右上角语言选择器支持 English / 简体中文 / Español / Deutsch；每个语言包 **565 条**，覆盖新增页面与模块。
 - 语言选择保存在 `localStorage` 并同步到 URL（如 `?lang=es`、`?lang=de`、`?lang=zh-CN`），站内页面链接自动携带语言参数。
 - 移动菜单、五阶段制程 Tabs、键盘方向键、案例筛选、灯箱、FAQ 展开、报价表单扩展字段、摘要生成/复制/重置均可用。
 - 响应式已在 1440、1120、900、700、420、390 宽度规则下适配；宽表在小屏内横向滚动，不产生整页横向溢出。
