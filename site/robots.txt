@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://celine-clin.github.io/sitemap.xml

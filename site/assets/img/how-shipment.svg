@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="Packed and inspected board ready for dispatch">
+  <defs>
+    <radialGradient id="bg" cx="55%" cy="37%" r="77%">
+      <stop offset="0" stop-color="#123b4a"/>
+      <stop offset=".55" stop-color="#071923"/>
+      <stop offset="1" stop-color="#030b11"/>
+    </radialGradient>
+    <linearGradient id="top" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3cf9a"/><stop offset="1" stop-color="#d9a368"/>
+    </linearGradient>
+    <linearGradient id="left" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b77c43"/><stop offset="1" stop-color="#75421d"/>
+    </linearGradient>
+    <linearGradient id="right" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e0b174"/><stop offset="1" stop-color="#a56734"/>
+    </linearGradient>
+    <linearGradient id="tape" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d9ff8b"/><stop offset="1" stop-color="#9fd747"/>
+    </linearGradient>
+    <linearGradient id="route" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#67d8cf" stop-opacity=".12"/><stop offset=".55" stop-color="#67d8cf" stop-opacity=".8"/><stop offset="1" stop-color="#c5f36a"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+    <filter id="glow" x="-150%" y="-150%" width="400%" height="400%">
+      <feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse">
+      <path d="M56 0H0V56" fill="none" stroke="#9bdce0" stroke-opacity=".075" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <circle cx="590" cy="350" r="330" fill="#2aa2a0" opacity=".10" filter="url(#shadow)"/>
+  <circle cx="1015" cy="95" r="170" fill="#c5f36a" opacity=".06" filter="url(#shadow)"/>
+
+  <!-- routing trace: origin -> hub -> destination -->
+  <g fill="none" stroke="url(#route)" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 15">
+    <path d="M74 515 C220 440 240 235 420 188 C650 128 805 180 952 143 C1035 122 1090 99 1128 82"/>
+  </g>
+  <g fill="#c5f36a">
+    <circle cx="74" cy="515" r="8"/><circle cx="420" cy="188" r="7"/><circle cx="1128" cy="82" r="9"/>
+  </g>
+  <g fill="#c5f36a" opacity=".55"><circle cx="180" cy="435" r="4"/><circle cx="930" cy="145" r="4"/><circle cx="1018" cy="119" r="3"/></g>
+
+  <!-- soft floor shadow -->
+  <ellipse cx="620" cy="572" rx="288" ry="43" fill="#010508" opacity=".55" filter="url(#shadow)"/>
+
+  <!-- left face -->
+  <path d="M367 275 610 379 610 604 367 500Z" fill="url(#left)" stroke="#f3d6a7" stroke-opacity=".28" stroke-width="2"/>
+  <!-- right face -->
+  <path d="M610 379 850 281 850 506 610 604Z" fill="url(#right)" stroke="#f3d6a7" stroke-opacity=".35" stroke-width="2"/>
+  <!-- top face -->
+  <path d="M610 173 850 281 610 379 367 275Z" fill="url(#top)" stroke="#fff0d0" stroke-opacity=".5" stroke-width="2"/>
+  <path d="M610 173 850 281" fill="none" stroke="#fff3d6" stroke-opacity=".58" stroke-width="3"/>
+
+  <!-- lime sealing tape across top and down the right face -->
+  <path d="M472 218 545 251 525 267 450 234Z" fill="url(#tape)" opacity=".96"/>
+  <path d="M545 251 756 345 736 361 525 267Z" fill="url(#tape)" opacity=".96"/>
+  <path d="M756 345 736 361 736 516 756 497Z" fill="#a9e251"/>
+  <path d="M545 251 525 267 525 431 545 418Z" fill="#91cf43"/>
+  <path d="M472 218 450 234 450 389 472 400Z" fill="#8ec83e"/>
+
+  <!-- line-detail marks on kraft faces -->
+  <g fill="none" stroke="#533015" stroke-opacity=".32" stroke-width="3" stroke-linecap="round">
+    <path d="M397 407 484 445M397 425 456 451M397 457 437 475"/>
+    <path d="M790 387 819 374M790 411 819 398M790 435 819 422"/>
+  </g>
+
+  <!-- white handling label on the right face, following the face angle -->
+  <g transform="translate(642 422) skewY(-23)">
+    <rect width="119" height="100" rx="4" fill="#f4f5e9"/>
+    <rect x="12" y="13" width="55" height="8" rx="2" fill="#102a30"/>
+    <rect x="12" y="29" width="91" height="4" rx="2" fill="#6f8e8b"/>
+    <rect x="12" y="39" width="67" height="4" rx="2" fill="#9eb4ac"/>
+    <g fill="#102a30">
+      <rect x="12" y="59" width="4" height="27"/><rect x="21" y="59" width="7" height="27"/><rect x="33" y="59" width="3" height="27"/><rect x="41" y="59" width="8" height="27"/><rect x="54" y="59" width="4" height="27"/><rect x="63" y="59" width="3" height="27"/><rect x="71" y="59" width="7" height="27"/><rect x="84" y="59" width="4" height="27"/><rect x="92" y="59" width="8" height="27"/><rect x="105" y="59" width="3" height="27"/>
+    </g>
+    <circle cx="98" cy="23" r="10" fill="#c5f36a"/>
+    <path d="m93 23 3.5 3.5L103 19" fill="none" stroke="#0b2119" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- corner highlights -->
+  <g fill="#fff4d3" opacity=".28"><circle cx="391" cy="287" r="3"/><circle cx="832" cy="291" r="2.5"/><circle cx="624" cy="566" r="2"/></g>
+
+  <!-- status chips along the bottom -->
+  <g font-family="Consolas, 'Courier New', monospace" font-size="18" font-weight="700" letter-spacing="2.5">
+    <g transform="translate(75 604)">
+      <rect width="129" height="40" rx="4" fill="#0a2028" stroke="#67d8cf" stroke-opacity=".42"/>
+      <circle cx="21" cy="20" r="5" fill="#c5f36a"/><text x="35" y="26" fill="#d9e8e1">QC OK</text>
+    </g>
+    <g transform="translate(220 604)">
+      <rect width="137" height="40" rx="4" fill="#0a2028" stroke="#67d8cf" stroke-opacity=".42"/>
+      <circle cx="21" cy="20" r="5" fill="#c5f36a"/><text x="35" y="26" fill="#d9e8e1">PACKED</text>
+    </g>
+    <g transform="translate(373 604)">
+      <rect width="129" height="40" rx="4" fill="#0a2028" stroke="#67d8cf" stroke-opacity=".42"/>
+      <circle cx="21" cy="20" r="5" fill="#c5f36a"/><text x="35" y="26" fill="#d9e8e1">TRACK</text>
+    </g>
+  </g>
+
+  <!-- small lime tracking pin at destination -->
+  <g transform="translate(1105 74)" filter="url(#glow)">
+    <path d="M0 31C-12 18-26 6-26-7a26 26 0 1 1 52 0C26 6 12 18 0 31Z" fill="#c5f36a"/>
+    <circle cx="0" cy="-7" r="8" fill="#0a2028"/>
+  </g>
+</svg>
