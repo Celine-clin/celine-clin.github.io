@@ -1,18 +1,18 @@
 # Celine 官网（深空光刻 / Dark Fab）
 
-英文默认、可切换语言的 B2B 官网，基于选定风格卡 **B · 深空光刻** 实现。**线上已经是单文件版**：GitHub Pages 根地址的 `index.html` 就是完整的 `Celine.html`；`site/` 的十三份多页 HTML 保留为编辑与重新生成单文件用的源码模板，不再是线上入口。
+英文默认、可切换语言的 B2B 官网，基于选定风格卡 **B · 深空光刻** 实现。**线上是轻量的多页静态版**：GitHub Pages 根地址直接提供 `site/` 的十三份 HTML，CSS、JS、字体和图片按需加载。`Celine.html` 保留为 13 视图单文件离线备份，不再作为线上入口，避免用户每次先下载 6.2 MB 才看到首页。
 
 ## 线上地址
 
 - **正式站点（GitHub Pages）：** https://celine-clin.github.io/
 - **GitHub 仓库：** https://github.com/Celine-clin/celine-clin.github.io
-- **部署方式：** `main` 分支根目录只放单文件 `index.html`、`robots.txt`、`sitemap.xml`、`.nojekyll`、`README.md`；GitHub Pages 自动构建，HTTPS 已启用。最新部署提交以 GitHub 仓库 `main` 的实际记录为准。
+- **部署方式：** `main` 分支根目录直接放 `site/` 的静态多页源码（13 个 HTML、`assets/`、`downloads/`、`robots.txt`、`sitemap.xml`），另有 `.nojekyll`、项目 `README.md`；GitHub Pages 自动构建，HTTPS 已启用。旧 `?page=` 分享链接由根 `index.html` 最前面的 `hosted-route-shim` 脚本转到对应的 `.html` 页面（保留 `lang` 与 `#hash`）；离线单文件在构建时会剥掉这个 shim。
 
 ## 立即查看
 
-- 在线访问：https://celine-clin.github.io/ （与本地 [Celine.html](Celine.html) 字节一致）
-- **单文件版：** [Celine.html](Celine.html)（约 5.93 MB，双击即可离线打开；13 个页面视图、4 种语言、CSS/JS/字体/图片/下载文件全部内嵌）
-- 多页源码本地预览：`http://127.0.0.1:4173/`（在 `site/` 工作目录启动静态服务；仅是编辑预览，不是线上结构）
+- 在线访问：https://celine-clin.github.io/ （轻量多页首页；例如 `/shipping.html`、`/quote.html` 或兼容的 `/?page=shipping`、`/?page=quote`）
+- **离线单文件备份：** [Celine.html](Celine.html)（约 5.93 MB，双击即可离线打开；13 个页面视图、4 种语言、CSS/JS/字体/图片/下载文件全部内嵌）
+- 多页本地预览：在 `site/` 启动静态服务（例如 `python -m http.server 4173 --directory site`），然后访问 `http://127.0.0.1:4173/`；这就是当前线上的同款轻量结构。
 - 英文桌面预览：[previews/celine-desktop-hero.png](previews/celine-desktop-hero.png)、[previews/celine-desktop-full.png](previews/celine-desktop-full.png)
 - 英文移动端预览：[previews/celine-mobile-hero.png](previews/celine-mobile-hero.png)、[previews/celine-mobile-full.png](previews/celine-mobile-full.png)
 - 更多页面预览：[previews/](previews/)
@@ -20,10 +20,11 @@
 - **2026-12-25 最终浏览器回归：** [previews/site-v2-qa.json](previews/site-v2-qa.json) 共 **42 项通过、0 失败**（针对最终纵向图文版 How It Works：6 步自上而下、每步标题+一句话+已加载图片、四语言、9 个宽度、图片在单文件内加载、12 个多页页面 smoke test 和 5 个单文件路由）。此前的首版全站 QA 为 98/0，记录在本轮更新时被最终版报告覆盖；本轮测试同样没有发送真实询盘。
 - **2026-12-26 Day-2 新增预览：** [Shipping & Delivery 桌面整页](previews/shipping-desktop-full.png)、[Shipping & Delivery 手机整页](previews/shipping-mobile-full.png)、[Get a Quote 桌面整页（新字段）](previews/quote-desktop-full.png)、[Get a Quote 手机整页](previews/quote-mobile-full.png)、[Shipping 下拉索引](previews/nav-shipping-dropdown.png)、[FAQ 新增 Shipping 相关入口](previews/faq-desktop-full.png)
 - **2026-12-26 Day-2 浏览器回归：** [previews/site-day2-qa.json](previews/site-day2-qa.json) 共 **93 项通过、0 失败、0 个未捕获异常**。覆盖 Shipping 四块与四语言、9 项导航在 1121–1920 宽度的 4 种语言适配、Get a Quote 8 个指定字段、7 个新必填项逐项阻断、双通道 mock payload（未发送真实询盘）、13 个多页 smoke 与 13 个单文件路由。详见下文 Day-2 更新记录。
-- 多页源码压缩包（非当前线上单文件）：[Celine-Website.zip](Celine-Website.zip)
+- **2026-12-26 线上加载修复验证：** 轻量多页与原单文件离线路由回归 **20 项通过、0 失败**；覆盖 13 个旧 `?page=` 兼容跳转、保留 `lang` + `hash`、旧 `contact` 转 `quote`、未知 page 留在首页、`Celine.html` 不被宿主 shim 重定向。真实 Chrome 冷缓存实测线上轻量 Shipping：约 **1 秒** HTML 已解析并可读出标题、H1，全部资源（约 435 KB 传输）约 **11.7 秒**完成；原单文件 6.2 MB（gzip 4.4 MB）在 40 秒内只下到 0.4–0.9 MB、无法完整打开。
+- 当前线上同版源码压缩包：[Celine-Website.zip](Celine-Website.zip)
 - Claude SEO 初筛报告：[seo-audit/CLAUDE-SEO-AUDIT.md](seo-audit/CLAUDE-SEO-AUDIT.md)、[部署后修复记录](seo-audit/POST-FIX-NOTES.md)；豆包建议数据核对：[seo-audit/DOUBAO-DATA-REVIEW.md](seo-audit/DOUBAO-DATA-REVIEW.md)
 
-## 单文件内的 13 个页面视图与多页源码
+## 13 个页面与多页源码
 
 | 页面视图 | `site/` 源码文件 | 内容 |
 |---|---|---|
@@ -43,9 +44,9 @@
 
 补充：
 
-- 线上使用同一文件内的查询路由：`/?page=capabilities`、`/?page=process`、`/?page=quality`、`/?page=industries`、`/?page=gallery`、`/?page=about`、`/?page=how-it-works`、`/?page=faq`、`/?page=shipping`、`/?page=resources`、`/?page=certifications`、`/?page=quote` 与默认首页。主导航切换视图时会同步高亮当前项；多页源码里对应 `shipping.html`、`quote.html` 等。
-- 旧单页锚点（如 `/#quality`、`/#contact`）也会转发到对应视图。旧的 `/capabilities.html` 等多页地址已随这次单文件部署下线；多页源码仍保存在 `site/` 和 Git 历史中。
-- `404.html` 只存在于多页源码；线上单文件部署的站点地图只列根 URL，`robots.txt` 指向该 sitemap。
+- 线上规范地址是独立页面：`/shipping.html`、`/quote.html`、`/how-it-works.html`、`/faq.html` 等 13 个；旧链接 `/?page=shipping` 等会在解析 CSS 前转到对应 `.html`，继续兼容已经发出去的链接。离线 `Celine.html` 内仍用 `?page=` 切换视图。
+- 主导航会高亮当前 `.html` 页面；多语言是客户端切换，语言参数由站内链接和 `localStorage` 携带，不另生成语言 URL。
+- `404.html` 随轻量线上版一起部署；`sitemap.xml` 列出 13 个页面，`robots.txt` 指向该 sitemap。
 
 ## 全站通用模块
 
@@ -55,14 +56,14 @@
 - **参考资料**在 `resources.html`：FAQ、术语、工程指南；没有为 SERP 富结果添加已过时的 FAQPage。
 - **报价流程**：首页展示“提交文件 → DFM 评审 → 报价”。询价表单提交后会同时通过 FormSubmit 发送到 **3435552427@qq.com**、并提交到班级统一询盘系统；附件的文件内容不会上传，只有文件名会作为文字随邮件发出。
 
-## 单文件版（Celine.html = 线上根 index.html）
+## 离线单文件版（Celine.html；线上使用轻量多页）
 
-- 由 `source/build-single.py` 从当前 `site/` 的 13 个页面生成。本地 `Celine.html` 与线上 `index.html` 保持字节一致（当前 6,218,982 字节）。
+- 由 `source/build-single.py` 从当前 `site/` 的 13 个页面生成，当前 **6,218,982 字节**。它用于下载后离线打开；GitHub Pages 根 `index.html` 现在是 `site/index.html`（约 40 KB），不再上传这个 6.2 MB 单文件。构建会自动移除只给宿主用的 `hosted-route-shim`，所以离线版仍能在同一文件里切视图。
 - 所有页面位于同一个 HTML 内：顶部导航、页脚按钮、首页入口和 CTA 使用 `?page=capabilities` / `?page=how-it-works` / `?page=faq` 等内部查询参数切换视图；只需要这一个文件，不需要旁边的资源文件夹。
 - 原页面里的 `#quality` 等旧锚点也会转发到对应的单文件视图；语言链接写成 `?page=process&lang=es` 这样的自包含地址。
 - CSS、JS、i18n 译文、4 个 WOFF2 字体、所有 WebP/PNG/SVG 图片、4 个 PDF/XLSX 下载文件均以 data URI 内嵌；离线打开时不会请求任何外部主机，线上也不需要旁边任何资源目录。
 - 表单、附件文件名摘要、语言切换、移动菜单、制程 Tabs、案例筛选和灯箱、FAQ 仍可交互。浏览器需要启用 JavaScript。
-- 重新生成：在当前目录执行 `python source/build-single.py`；生成的 `Celine.html` 需要同步发布为 GitHub Pages 的根 `index.html`。
+- 重新生成离线版：在当前目录执行 `python source/build-single.py`；线上更新则直接发布 `site/` 源码（不是发布 `Celine.html`）。
 
 ## 询盘接入（QQ 邮箱 + 班级系统）
 
@@ -77,13 +78,12 @@
 - **历史表单连通性验证（2026-12-23，Day-2 只升级字段，未改接口）**：当时部署提交 `5d9f9921edfb5cc0506c29bf892541f02a7e1407`；邮箱通道确认返回 `success:true`。班级系统用 `source: "黄炽林"`、`name: "TEST-01"`、`message: "TEST from 黄炽林"` 实际提交成功：返回 `success:true`、`debug.google_sheets:true`；此前用 `sxd25-黄炽林` 的测试不符合新说明，已改正并移除。
 - 这是第三方表单服务，不承诺绝对可达；若表单服务故障，页面会提示发送失败并保留用户输入，不会谎报成功。邮箱地址会出现在公开页面脚本中，需自行承担被爬虫发现的风险。
 
-## SEO / 分享（与当前单文件线上结构对应）
+## SEO / 分享（轻量多页线上结构）
 
-- 线上根页面保留规范 canonical、`index, follow`、Open Graph（含 1200×630 分享图）与 Twitter Card；JS 切换视图时会更新 title、description 与页面语言。
-- 根页面有 Organization + WebSite JSON-LD。`robots.txt` 指向 `sitemap.xml`，sitemap 只列根 URL `https://celine-clin.github.io/`。
-- 以前多加的 10 页 canonical / BreadcrumbList / 多 URL sitemap 只对应 `site/` 多页源码，已不随当前线上单文件部署；若未来恢复多页架构可重新启用。
+- 每个 `.html` 页面保留自己的 canonical、`index, follow`、Open Graph（含 1200×630 分享图）与 Twitter Card；旧 `?page=` 链接跳到规范 `.html` 后使用对应页面的 metadata。
+- 首页有 Organization + WebSite JSON-LD，其余页面有各页 BreadcrumbList。`robots.txt` 指向 `sitemap.xml`，sitemap 列 13 个线上 URL。
 - 首页首屏板卡图已从 467KB PNG 换成 73.6KB WebP，并保留原 PNG 源文件。
-- 多语言仍是客户端切换，没有独立语言 URL/hreflang；单文件内各视图共享一个可索引文档，深度视图的搜索可见性弱于独立页面。
+- 多语言仍是客户端切换，没有独立语言 URL/hreflang；但 13 个页面现在各自有独立 URL/canonical，搜索可见性比原单文件切换视图更好。
 
 ## 语言与交互
 
@@ -106,8 +106,16 @@
   - 原来的元件采购、测试要求、附件文件名保留为 Optional；附件仍只发送文件名，不上传文件内容。
   - `site.js` 增加 7 项新必填校验与本地化错误、ARIA invalid、focus 定位；提交前校验失败 **0 次请求**。提交时新增 `Board dimensions`、`Board thickness`、`Surface finish`、`Gerber files` 写入 FormSubmit payload 与班级 message，摘要也能显示；`CLASS_SOURCE = "黄炽林"`、两个原始接口地址未改。
 - 新增 `how-*.webp` 图片之外没有引入外部素材；原始素材未改。新 `tools/add_shipping_day2.py`、`tools/add_day2_translations.py` 是本轮可复现的构建辅助脚本；`Day2-提示词.md` 记录实际使用的需求提示词。
-- 最终数据：`Celine.html` **6,218,982 字节（约 5.93 MB）**，`Celine-Website.zip` **3,514,772 字节**，每个语言包 **649 条**，单文件 **13 个视图**。README、复盘 Markdown/Word 与预览已同步更新。
+- 最终数据：离线 `Celine.html` **6,218,982 字节（约 5.93 MB）**，`Celine-Website.zip` **3,515,158 字节**，每个语言包 **649 条**，单文件/线上均 **13 个页面视图**。README、复盘 Markdown/Word 与预览已同步更新。
 - 最终真 Chrome 回归：[previews/site-day2-qa.json](previews/site-day2-qa.json) **93 项通过、0 失败、0 未捕获 JS 异常**。涵盖 Shipping 四块/四语言、Get a Quote 新控件、每个新必填项缺失时错误与阻断、本地/中文错误、双通道 mock 成功 payload 与摘要、9 项导航 × 7 个宽度 × 4 语言、Shipping 手机单列、移动菜单 9 项、13 个多页 smoke、13 个单文件路由与中文 Shipping 单文件路由。测试期间 `fetch` 被 mock，**未发送真实询盘**；没有真实邮件/班级记录写入。
+
+## 2026-12-26 线上加载故障处理：从 6.2 MB 单文件切换到轻量多页
+
+- 用户反馈“打不开网址”。实测不是链接拼错或部署缺失：`celine-clin.github.io` DNS 正常（GitHub Pages 四个 A 记录），`/?page=shipping`、`/?page=quote` 均 HTTP **200**、文件长度 6,218,982；但完整下载 40 秒只收到约 0.4–0.9 MB，`curl` 退出28（超时），浏览器 gzip 压缩后仍有 **4,404,954 字节**，同样 20 秒只到 469 KB。典型原因是首屏必须等整站单文件（所有页面图片、字体、下载文件与脚本都内嵌）下完；全站 HTML 才能渲染。
+- 解决：线上改为 `site/` 的 **轻量多页静态版**，根目录放 13 个 HTML + `assets/` + `downloads/`。首页只加载自己的 HTML/CSS/JS/i18n/所需字体，其他页面图片不阻塞；子页面同理。先在 GitHub Pages `/site/` 子目录实测：Shipping HTML gzip 约 7.5 KB <1秒，CSS 26 KB <1.5秒，JS约 10 KB <1秒，i18n 75 KB <1.5秒；Chrome 冷缓存 **约1秒 HTML解析并读出 H1，约11.7秒全部资源 complete**（435,761 字节传输，主因是282 KB的 NotoSansSC 字体但 `font-display: swap` 不阻塞显示）。相比原单文件需分钟级或超时，可达正常加载水平。
+- 具体切换（commit 记录见复盘，不在 README 写不可变 hash）：根 `index.html` 改为 `site/index.html` 并加早执行的 `hosted-route-shim`：`/?page=shipping` → `/shipping.html`，保留 `lang` 与 `#hash`；`?page=contact` → `/quote.html`；未知 page 留首页；根 `/` 正常首页。规范 URL 变为 `/shipping.html`、`/quote.html` 等 `.html` 页面；已发出去的旧 `?page=` 链接继续可用。GitHub Pages 根 `sitemap.xml` 用多页版列 13 个 URL，`robots.txt` 指向它，`404.html` 也上线。
+- `source/build-single.py` 新增断言：从 `site/index.html` 构建离线 `Celine.html` 时自动剥掉 `hosted-route-shim`（否则离线打开 `Celine.html?page=shipping` 会错误跳去不存在的 `shipping.html`）。离线单文件仍为6,218,982字节、13视图；只保留作离线备份，不再部署为线上根。`Celine-Website.zip` 重打为3,515,158字节（包含 shim），仍只是源码压缩包。
+- 加载修复回归：轻量多页与离线路由 **20 passed / 0 failed**，覆盖 home、12个旧 query 各自落到正确 `.html`、chunk title/H1非空、中文报价 `lang` 保留、Shipping `lang=de#shipping-freight` 保留、contact→quote、未知 page、离线 Celine 不被重定向并仍能显示 Shipping(zh) 与 Quote。原 Day-2 功能 93/0 的截图、表单与四语结果继续有效（同一套 site HTML/JS/CSS，仅部署结构变了）。
 
 ## 重要说明：哪些数据没有编造
 
@@ -123,7 +131,7 @@
 ```text
 GitHub main（当前线上只有这些文件）
   index.html                 与 Celine.html 相同的单文件整站
-  robots.txt / sitemap.xml   只列根 URL 的抓取配置
+  robots.txt / sitemap.xml   指向 13 个线上页面的抓取配置
   .nojekyll / README.md      GitHub Pages 配置与说明
 
 本地工作区
