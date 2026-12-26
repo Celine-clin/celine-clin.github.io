@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Celine single-file edition: 12 switchable views; CSS, JS, fonts, images and downloads embedded. -->
+<!-- Celine single-file edition: 13 switchable views; CSS, JS, fonts, images and downloads embedded. -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -1447,7 +1447,7 @@ html[lang="de"] .cap-small h3 { font-size: 27px; letter-spacing: -.025em; }
 
 /* Desktop navigation: each primary item exposes a page index on hover/focus. */
 @media (min-width: 1121px) {
-  .primary-nav { gap: clamp(12px, 1.35vw, 23px); }
+  .primary-nav { gap: clamp(11px, 1.18vw, 21px); }
   .nav-cluster { position: relative; display: flex; align-items: center; align-self: stretch; }
   .nav-panel {
     position: absolute;
@@ -1519,8 +1519,8 @@ html[lang="de"] .cap-small h3 { font-size: 27px; letter-spacing: -.025em; }
 }
 
 @media (min-width: 1121px) and (max-width: 1300px) {
-  .primary-nav { gap: 13px; }
-  .nav-link { font-size: 13px; }
+  .primary-nav { gap: 10px; }
+  .nav-link { font-size: 12.5px; }
   .header-quote { display: none; }
 }
 
@@ -1774,6 +1774,93 @@ html[lang="de"] .cap-small h3 { font-size: 27px; letter-spacing: -.025em; }
   .how-route--vertical .how-step:hover .how-step-figure--board img { transform: none; }
 }
 
+/* --------------------------------------------------------------------------
+   2026-12-26 · Day 2 — Shipping & Delivery
+   -------------------------------------------------------------------------- */
+.shipping-guide { background: radial-gradient(ellipse 50% 52% at 92% 2%, rgba(103, 216, 207, .07), transparent 68%), var(--bg); }
+.shipping-intro { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(360px, .96fr); align-items: center; gap: clamp(34px, 5vw, 72px); margin-bottom: clamp(36px, 4.5vw, 60px); }
+.shipping-intro .section-title { margin-top: 19px; font-size: clamp(38px, 4.15vw, 60px); line-height: 1.12; }
+.shipping-intro .section-lead { max-width: 580px; margin-top: 19px; font-size: 15.5px; line-height: 1.9; }
+.shipping-rule { max-width: 580px; margin-top: 25px; padding: 17px 19px; }
+.shipping-figure { width: 100%; margin: 0; aspect-ratio: 16 / 9; }
+.shipping-figure figcaption { letter-spacing: .055em; }
+.shipping-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.shipping-card { position: relative; display: flex; flex-direction: column; min-width: 0; padding: clamp(25px, 3vw, 38px); overflow: hidden; background: linear-gradient(148deg, rgba(15, 36, 45, .91), rgba(6, 17, 23, .95)); border: 1px solid var(--line); border-radius: var(--radius); scroll-margin-top: 110px; transition: border-color .3s, background .3s, transform .32s var(--ease); }
+.shipping-card::before { content: ""; position: absolute; top: 0; left: clamp(25px, 3vw, 38px); width: 36px; height: 2px; background: var(--signal); box-shadow: 0 0 15px rgba(197, 243, 106, .24); }
+.shipping-card:nth-child(2n)::before { background: var(--cyan); box-shadow: 0 0 15px rgba(103, 216, 207, .2); }
+.shipping-card:hover { border-color: rgba(197, 243, 106, .30); background: linear-gradient(148deg, rgba(17, 41, 48, .97), rgba(7, 19, 25, .98)); transform: translateY(-3px); }
+.shipping-card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.shipping-card-num { color: var(--signal); font-family: var(--font-mono); font-size: 10px; font-weight: 500; line-height: 1.6; letter-spacing: .095em; text-transform: uppercase; }
+.shipping-card:nth-child(2n) .shipping-card-num { color: var(--cyan); }
+.shipping-card-icon { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 43px; height: 43px; color: var(--cyan); background: rgba(103, 216, 207, .055); border: 1px solid rgba(103, 216, 207, .2); border-radius: 2px; }
+.shipping-card:nth-child(2n) .shipping-card-icon { color: var(--signal); background: rgba(197, 243, 106, .055); border-color: rgba(197, 243, 106, .22); }
+.shipping-card-icon svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.55; stroke-linecap: round; stroke-linejoin: round; }
+.shipping-card h2 { margin-top: 23px; color: var(--text); font-family: var(--font-latin); font-size: clamp(31px, 3vw, 43px); font-weight: 600; line-height: 1.1; letter-spacing: -.032em; }
+.shipping-card-lead { margin-top: 12px; color: #dce9e3; font-size: 16px; font-weight: 600; line-height: 1.7; }
+.shipping-card-body { margin-top: 9px; color: #a9bfbb; font-size: 13.5px; line-height: 1.88; }
+.shipping-sublabel { margin-top: 23px; color: var(--signal); font-family: var(--font-mono); font-size: 8.5px; font-weight: 500; line-height: 1.6; letter-spacing: .105em; text-transform: uppercase; }
+.shipping-list { display: grid; gap: 8px; margin-top: 10px; list-style: none; }
+.shipping-list li { position: relative; padding-left: 18px; color: #afc3be; font-size: 12.5px; line-height: 1.75; }
+.shipping-list li::before { content: ""; position: absolute; top: .7em; left: 1px; width: 6px; height: 6px; background: var(--signal); border-radius: 1px; transform: rotate(45deg); opacity: .8; }
+.shipping-card-note { margin-top: 22px; padding-top: 15px; color: #7f989b; border-top: 1px solid var(--line); font-size: 11.5px; line-height: 1.78; }
+.shipping-clock { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 21px; }
+.shipping-clock-item { min-width: 0; padding: 17px 16px 16px; background: rgba(5, 13, 18, .58); border: 1px solid var(--line); border-radius: 2px; }
+.shipping-clock-item > span { display: block; color: var(--cyan); font-family: var(--font-mono); font-size: 8.5px; font-weight: 500; line-height: 1.6; letter-spacing: .09em; text-transform: uppercase; }
+.shipping-clock-item h3 { margin-top: 9px; color: var(--text); font-size: 13px; font-weight: 700; line-height: 1.55; }
+.shipping-clock-item p { margin-top: 7px; color: #95adad; font-size: 11.5px; line-height: 1.75; }
+.trade-terms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
+.trade-term { min-width: 0; padding: 17px 17px 16px; background: rgba(5, 13, 18, .58); border: 1px solid var(--line); border-left: 2px solid rgba(197, 243, 106, .58); border-radius: 2px; }
+.trade-term:nth-child(2) { border-left-color: rgba(103, 216, 207, .62); }
+.trade-term h3 { color: var(--text); font-family: var(--font-latin); font-size: clamp(19px, 1.65vw, 23px); font-weight: 600; line-height: 1.3; letter-spacing: -.015em; }
+.trade-term p { margin-top: 8px; color: #96aeae; font-size: 12px; line-height: 1.8; }
+.shipping-track-steps { display: grid; gap: 0; margin-top: 18px; list-style: none; counter-reset: track-step; }
+.shipping-track-steps li { position: relative; display: grid; grid-template-columns: minmax(165px, .62fr) minmax(0, 1.38fr); gap: 17px; padding: 14px 0 14px 38px; border-top: 1px solid var(--line); counter-increment: track-step; }
+.shipping-track-steps li:last-child { border-bottom: 1px solid var(--line); }
+.shipping-track-steps li::before { content: "0" counter(track-step); position: absolute; top: 15px; left: 0; color: var(--signal); font-family: var(--font-mono); font-size: 9.5px; font-weight: 500; line-height: 1.8; letter-spacing: .04em; }
+.shipping-track-steps b { color: #dce9e3; font-size: 12.5px; font-weight: 700; line-height: 1.7; }
+.shipping-track-steps span { color: #96aeae; font-size: 12.25px; line-height: 1.78; }
+.shipping-cta { margin-top: clamp(32px, 4vw, 50px); }
+
+@media (max-width: 1120px) {
+  .shipping-intro { grid-template-columns: minmax(0, 1fr); gap: 30px; align-items: start; }
+  .shipping-intro .section-lead,
+  .shipping-rule { max-width: 690px; }
+  .shipping-figure { max-width: 660px; }
+  .shipping-card h2 { font-size: 39px; }
+}
+
+@media (max-width: 900px) {
+  .shipping-grid { grid-template-columns: minmax(0, 1fr); }
+  .shipping-card--wide { min-height: 0; }
+  .shipping-figure { max-width: none; }
+  .shipping-track-steps li { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+}
+
+@media (max-width: 700px) {
+  .shipping-intro { margin-bottom: 32px; gap: 24px; }
+  .shipping-intro .section-title { font-size: clamp(35px, 10vw, 47px); }
+  .shipping-intro .section-lead { font-size: 14.5px; margin-top: 16px; }
+  .shipping-rule { margin-top: 20px; padding: 15px 14px; }
+  .shipping-grid { gap: 14px; }
+  .shipping-card { padding: 23px 18px 21px; }
+  .shipping-card::before { left: 18px; }
+  .shipping-card h2 { margin-top: 20px; font-size: 32px; }
+  .shipping-card-lead { font-size: 15px; }
+  .shipping-card-body { font-size: 13.25px; }
+  .shipping-clock,
+  .trade-terms { grid-template-columns: minmax(0, 1fr); }
+  .shipping-card-note { margin-top: 18px; }
+  .shipping-track-steps li { padding-left: 31px; }
+  .shipping-track-steps li::before { top: 15px; }
+  .shipping-track-steps b { font-size: 12.5px; }
+  .shipping-track-steps span { font-size: 12.25px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shipping-card { transition: none; }
+  .shipping-card:hover { transform: none; }
+}
+
 </style>
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://celine-clin.github.io/">
@@ -1899,6 +1986,17 @@ html[lang="de"] .cap-small h3 { font-size: 27px; letter-spacing: -.025em; }
             <a href="faq.html#faq-next"><span class="nav-panel-num">04</span><span data-i18n="faq.group4.title">Timing &amp; next steps</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
           </div>
         </div>
+        <div class="nav-cluster nav-cluster--right">
+          <a class="nav-link" href="shipping.html"><span class="num">09</span><span data-i18n="nav.shipping">Shipping</span></a>
+          <div class="nav-panel" role="group" aria-label="Shipping index">
+            <p class="nav-panel-head"><span data-i18n="nav.indexLabel">Page index</span><b>09 / 04</b></p>
+            <a href="shipping.html#shipping-packaging"><span class="nav-panel-num">01</span><span data-i18n="nav.idx.shipping.1">Packaging</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="shipping.html#shipping-lead-time"><span class="nav-panel-num">02</span><span data-i18n="nav.idx.shipping.2">Lead time</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="shipping.html#shipping-freight"><span class="nav-panel-num">03</span><span data-i18n="nav.idx.shipping.3">Freight &amp; trade terms</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="shipping.html#shipping-tracking"><span class="nav-panel-num">04</span><span data-i18n="nav.idx.shipping.4">Tracking</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+          </div>
+        </div>
+
         <a class="btn btn-primary btn-sm nav-cta" href="quote.html"><span data-i18n="nav.quote">Get a Quote</span> <svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
       </nav>
       <div class="header-actions">
@@ -3239,11 +3337,144 @@ html[lang="de"] .cap-small h3 { font-size: 27px; letter-spacing: -.025em; }
               <span><strong data-i18n="nav.quality">Quality</strong><small data-i18n="faq.explore.quality">Inspection gates, the test matrix and the 8D / CAPA path.</small></span>
               <svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg>
             </a>
+            <a class="faq-explore-row" href="shipping.html">
+              <span class="faq-explore-plus" aria-hidden="true">+</span>
+              <span><strong data-i18n="nav.shipping">Shipping</strong><small data-i18n="faq.explore.shipping">Packaging, lead time, freight terms and how to track an order.</small></span>
+              <svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg>
+            </a>
             <a class="faq-explore-row is-prompt" href="quote.html">
               <span class="faq-explore-plus" aria-hidden="true">+</span>
               <span><small class="faq-explore-kicker" data-i18n="faq.explore.ready">READY WHEN YOU ARE</small><strong data-i18n="faq.explore.prompt">Have a project in mind?</strong><small data-i18n="faq.explore.promptDesc">Share your files and requirements through the quote form.</small></span>
               <svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg>
             </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  
+    </div>
+    <div class="single-view" id="view-shipping" data-view="shipping" hidden>
+
+    <section class="page-hero shipping-hero" id="shipping-top" aria-labelledby="shipping-page-title">
+      <span class="page-hero-index" aria-hidden="true">09</span>
+      <div class="container">
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumbs">
+            <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+            <li><span aria-current="page" data-i18n="page.shipping.title">Shipping &amp; Delivery</span></li>
+          </ol>
+        </nav>
+        <h1 class="page-hero-title" id="shipping-page-title" data-i18n="page.shipping.title">Shipping &amp; Delivery</h1>
+        <p class="page-hero-lead" data-i18n="page.shipping.lead">From packing and production to freight terms and tracking: what to expect after your PCB or PCBA order is confirmed.</p>
+      </div>
+    </section>
+
+    <section class="section shipping-guide" id="shipping-guide" aria-labelledby="shipping-title">
+      <div class="container">
+        <div class="shipping-intro">
+          <div data-reveal>
+            <p class="eyebrow" data-i18n="shipping.eyebrow">FROM CONFIRMATION TO YOUR DOOR / 04 TOPICS</p>
+            <h2 class="section-title" id="shipping-title" data-i18n="shipping.title">Four things to know<br><span class="text-signal">before your order ships.</span></h2>
+            <p class="section-lead" data-i18n="shipping.lead">Packaging, lead time, freight terms and tracking are confirmed for your actual order. Here is what each one covers — and where the quotation becomes the final word.</p>
+            <div class="how-timing-note shipping-rule" data-reveal>
+              <svg aria-hidden="true"><use href="#i-info"></use></svg>
+              <p><b data-i18n="shipping.ruleLabel">The quotation is the final word.</b> <span data-i18n="shipping.ruleBody">Every order is different. If this page and your quotation or order confirmation differ, the written quotation and agreed contract terms take precedence.</span></p>
+            </div>
+          </div>
+          <figure class="how-step-figure shipping-figure" data-reveal style="--delay:100ms">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjY3NSIgdmlld0JveD0iMCAwIDEyMDAgNjc1IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlBhY2tlZCBhbmQgaW5zcGVjdGVkIGJvYXJkIHJlYWR5IGZvciBkaXNwYXRjaCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImJnIiBjeD0iNTUlIiBjeT0iMzclIiByPSI3NyUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMxMjNiNGEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiMwNzE5MjMiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDMwYjExIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJ0b3AiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZjNjZjlhIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZDlhMzY4Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJsZWZ0IiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2I3N2M0MyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzc1NDIxZCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0icmlnaHQiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZTBiMTc0Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYTU2NzM0Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJ0YXBlIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2Q5ZmY4YiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzlmZDc0NyIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0icm91dGUiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIwIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNjdkOGNmIiBzdG9wLW9wYWNpdHk9Ii4xMiIvPjxzdG9wIG9mZnNldD0iLjU1IiBzdG9wLWNvbG9yPSIjNjdkOGNmIiBzdG9wLW9wYWNpdHk9Ii44Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzVmMzZhIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGZpbHRlciBpZD0ic2hhZG93IiB4PSItMzAlIiB5PSItMzAlIiB3aWR0aD0iMTYwJSIgaGVpZ2h0PSIxNzAlIj4KICAgICAgPGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iMjIiLz4KICAgIDwvZmlsdGVyPgogICAgPGZpbHRlciBpZD0iZ2xvdyIgeD0iLTE1MCUiIHk9Ii0xNTAlIiB3aWR0aD0iNDAwJSIgaGVpZ2h0PSI0MDAlIj4KICAgICAgPGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iOSIgcmVzdWx0PSJiIi8+PGZlTWVyZ2U+PGZlTWVyZ2VOb2RlIGluPSJiIi8+PGZlTWVyZ2VOb2RlIGluPSJTb3VyY2VHcmFwaGljIi8+PC9mZU1lcmdlPgogICAgPC9maWx0ZXI+CiAgICA8cGF0dGVybiBpZD0iZ3JpZCIgd2lkdGg9IjU2IiBoZWlnaHQ9IjU2IiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHBhdGggZD0iTTU2IDBIMFY1NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWJkY2UwIiBzdHJva2Utb3BhY2l0eT0iLjA3NSIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgICA8L3BhdHRlcm4+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjY3NSIgZmlsbD0idXJsKCNiZykiLz4KICA8cmVjdCB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI2NzUiIGZpbGw9InVybCgjZ3JpZCkiLz4KICA8Y2lyY2xlIGN4PSI1OTAiIGN5PSIzNTAiIHI9IjMzMCIgZmlsbD0iIzJhYTJhMCIgb3BhY2l0eT0iLjEwIiBmaWx0ZXI9InVybCgjc2hhZG93KSIvPgogIDxjaXJjbGUgY3g9IjEwMTUiIGN5PSI5NSIgcj0iMTcwIiBmaWxsPSIjYzVmMzZhIiBvcGFjaXR5PSIuMDYiIGZpbHRlcj0idXJsKCNzaGFkb3cpIi8+CgogIDwhLS0gcm91dGluZyB0cmFjZTogb3JpZ2luIC0+IGh1YiAtPiBkZXN0aW5hdGlvbiAtLT4KICA8ZyBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcm91dGUpIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWRhc2hhcnJheT0iMiAxNSI+CiAgICA8cGF0aCBkPSJNNzQgNTE1IEMyMjAgNDQwIDI0MCAyMzUgNDIwIDE4OCBDNjUwIDEyOCA4MDUgMTgwIDk1MiAxNDMgQzEwMzUgMTIyIDEwOTAgOTkgMTEyOCA4MiIvPgogIDwvZz4KICA8ZyBmaWxsPSIjYzVmMzZhIj4KICAgIDxjaXJjbGUgY3g9Ijc0IiBjeT0iNTE1IiByPSI4Ii8+PGNpcmNsZSBjeD0iNDIwIiBjeT0iMTg4IiByPSI3Ii8+PGNpcmNsZSBjeD0iMTEyOCIgY3k9IjgyIiByPSI5Ii8+CiAgPC9nPgogIDxnIGZpbGw9IiNjNWYzNmEiIG9wYWNpdHk9Ii41NSI+PGNpcmNsZSBjeD0iMTgwIiBjeT0iNDM1IiByPSI0Ii8+PGNpcmNsZSBjeD0iOTMwIiBjeT0iMTQ1IiByPSI0Ii8+PGNpcmNsZSBjeD0iMTAxOCIgY3k9IjExOSIgcj0iMyIvPjwvZz4KCiAgPCEtLSBzb2Z0IGZsb29yIHNoYWRvdyAtLT4KICA8ZWxsaXBzZSBjeD0iNjIwIiBjeT0iNTcyIiByeD0iMjg4IiByeT0iNDMiIGZpbGw9IiMwMTA1MDgiIG9wYWNpdHk9Ii41NSIgZmlsdGVyPSJ1cmwoI3NoYWRvdykiLz4KCiAgPCEtLSBsZWZ0IGZhY2UgLS0+CiAgPHBhdGggZD0iTTM2NyAyNzUgNjEwIDM3OSA2MTAgNjA0IDM2NyA1MDBaIiBmaWxsPSJ1cmwoI2xlZnQpIiBzdHJva2U9IiNmM2Q2YTciIHN0cm9rZS1vcGFjaXR5PSIuMjgiIHN0cm9rZS13aWR0aD0iMiIvPgogIDwhLS0gcmlnaHQgZmFjZSAtLT4KICA8cGF0aCBkPSJNNjEwIDM3OSA4NTAgMjgxIDg1MCA1MDYgNjEwIDYwNFoiIGZpbGw9InVybCgjcmlnaHQpIiBzdHJva2U9IiNmM2Q2YTciIHN0cm9rZS1vcGFjaXR5PSIuMzUiIHN0cm9rZS13aWR0aD0iMiIvPgogIDwhLS0gdG9wIGZhY2UgLS0+CiAgPHBhdGggZD0iTTYxMCAxNzMgODUwIDI4MSA2MTAgMzc5IDM2NyAyNzVaIiBmaWxsPSJ1cmwoI3RvcCkiIHN0cm9rZT0iI2ZmZjBkMCIgc3Ryb2tlLW9wYWNpdHk9Ii41IiBzdHJva2Utd2lkdGg9IjIiLz4KICA8cGF0aCBkPSJNNjEwIDE3MyA4NTAgMjgxIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYzZDYiIHN0cm9rZS1vcGFjaXR5PSIuNTgiIHN0cm9rZS13aWR0aD0iMyIvPgoKICA8IS0tIGxpbWUgc2VhbGluZyB0YXBlIGFjcm9zcyB0b3AgYW5kIGRvd24gdGhlIHJpZ2h0IGZhY2UgLS0+CiAgPHBhdGggZD0iTTQ3MiAyMTggNTQ1IDI1MSA1MjUgMjY3IDQ1MCAyMzRaIiBmaWxsPSJ1cmwoI3RhcGUpIiBvcGFjaXR5PSIuOTYiLz4KICA8cGF0aCBkPSJNNTQ1IDI1MSA3NTYgMzQ1IDczNiAzNjEgNTI1IDI2N1oiIGZpbGw9InVybCgjdGFwZSkiIG9wYWNpdHk9Ii45NiIvPgogIDxwYXRoIGQ9Ik03NTYgMzQ1IDczNiAzNjEgNzM2IDUxNiA3NTYgNDk3WiIgZmlsbD0iI2E5ZTI1MSIvPgogIDxwYXRoIGQ9Ik01NDUgMjUxIDUyNSAyNjcgNTI1IDQzMSA1NDUgNDE4WiIgZmlsbD0iIzkxY2Y0MyIvPgogIDxwYXRoIGQ9Ik00NzIgMjE4IDQ1MCAyMzQgNDUwIDM4OSA0NzIgNDAwWiIgZmlsbD0iIzhlYzgzZSIvPgoKICA8IS0tIGxpbmUtZGV0YWlsIG1hcmtzIG9uIGtyYWZ0IGZhY2VzIC0tPgogIDxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzUzMzAxNSIgc3Ryb2tlLW9wYWNpdHk9Ii4zMiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiPgogICAgPHBhdGggZD0iTTM5NyA0MDcgNDg0IDQ0NU0zOTcgNDI1IDQ1NiA0NTFNMzk3IDQ1NyA0MzcgNDc1Ii8+CiAgICA8cGF0aCBkPSJNNzkwIDM4NyA4MTkgMzc0TTc5MCA0MTEgODE5IDM5OE03OTAgNDM1IDgxOSA0MjIiLz4KICA8L2c+CgogIDwhLS0gd2hpdGUgaGFuZGxpbmcgbGFiZWwgb24gdGhlIHJpZ2h0IGZhY2UsIGZvbGxvd2luZyB0aGUgZmFjZSBhbmdsZSAtLT4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2NDIgNDIyKSBza2V3WSgtMjMpIj4KICAgIDxyZWN0IHdpZHRoPSIxMTkiIGhlaWdodD0iMTAwIiByeD0iNCIgZmlsbD0iI2Y0ZjVlOSIvPgogICAgPHJlY3QgeD0iMTIiIHk9IjEzIiB3aWR0aD0iNTUiIGhlaWdodD0iOCIgcng9IjIiIGZpbGw9IiMxMDJhMzAiLz4KICAgIDxyZWN0IHg9IjEyIiB5PSIyOSIgd2lkdGg9IjkxIiBoZWlnaHQ9IjQiIHJ4PSIyIiBmaWxsPSIjNmY4ZThiIi8+CiAgICA8cmVjdCB4PSIxMiIgeT0iMzkiIHdpZHRoPSI2NyIgaGVpZ2h0PSI0IiByeD0iMiIgZmlsbD0iIzllYjRhYyIvPgogICAgPGcgZmlsbD0iIzEwMmEzMCI+CiAgICAgIDxyZWN0IHg9IjEyIiB5PSI1OSIgd2lkdGg9IjQiIGhlaWdodD0iMjciLz48cmVjdCB4PSIyMSIgeT0iNTkiIHdpZHRoPSI3IiBoZWlnaHQ9IjI3Ii8+PHJlY3QgeD0iMzMiIHk9IjU5IiB3aWR0aD0iMyIgaGVpZ2h0PSIyNyIvPjxyZWN0IHg9IjQxIiB5PSI1OSIgd2lkdGg9IjgiIGhlaWdodD0iMjciLz48cmVjdCB4PSI1NCIgeT0iNTkiIHdpZHRoPSI0IiBoZWlnaHQ9IjI3Ii8+PHJlY3QgeD0iNjMiIHk9IjU5IiB3aWR0aD0iMyIgaGVpZ2h0PSIyNyIvPjxyZWN0IHg9IjcxIiB5PSI1OSIgd2lkdGg9IjciIGhlaWdodD0iMjciLz48cmVjdCB4PSI4NCIgeT0iNTkiIHdpZHRoPSI0IiBoZWlnaHQ9IjI3Ii8+PHJlY3QgeD0iOTIiIHk9IjU5IiB3aWR0aD0iOCIgaGVpZ2h0PSIyNyIvPjxyZWN0IHg9IjEwNSIgeT0iNTkiIHdpZHRoPSIzIiBoZWlnaHQ9IjI3Ii8+CiAgICA8L2c+CiAgICA8Y2lyY2xlIGN4PSI5OCIgY3k9IjIzIiByPSIxMCIgZmlsbD0iI2M1ZjM2YSIvPgogICAgPHBhdGggZD0ibTkzIDIzIDMuNSAzLjVMMTAzIDE5IiBmaWxsPSJub25lIiBzdHJva2U9IiMwYjIxMTkiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8L2c+CgogIDwhLS0gY29ybmVyIGhpZ2hsaWdodHMgLS0+CiAgPGcgZmlsbD0iI2ZmZjRkMyIgb3BhY2l0eT0iLjI4Ij48Y2lyY2xlIGN4PSIzOTEiIGN5PSIyODciIHI9IjMiLz48Y2lyY2xlIGN4PSI4MzIiIGN5PSIyOTEiIHI9IjIuNSIvPjxjaXJjbGUgY3g9IjYyNCIgY3k9IjU2NiIgcj0iMiIvPjwvZz4KCiAgPCEtLSBzdGF0dXMgY2hpcHMgYWxvbmcgdGhlIGJvdHRvbSAtLT4KICA8ZyBmb250LWZhbWlseT0iQ29uc29sYXMsICdDb3VyaWVyIE5ldycsIG1vbm9zcGFjZSIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjcwMCIgbGV0dGVyLXNwYWNpbmc9IjIuNSI+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3NSA2MDQpIj4KICAgICAgPHJlY3Qgd2lkdGg9IjEyOSIgaGVpZ2h0PSI0MCIgcng9IjQiIGZpbGw9IiMwYTIwMjgiIHN0cm9rZT0iIzY3ZDhjZiIgc3Ryb2tlLW9wYWNpdHk9Ii40MiIvPgogICAgICA8Y2lyY2xlIGN4PSIyMSIgY3k9IjIwIiByPSI1IiBmaWxsPSIjYzVmMzZhIi8+PHRleHQgeD0iMzUiIHk9IjI2IiBmaWxsPSIjZDllOGUxIj5RQyBPSzwvdGV4dD4KICAgIDwvZz4KICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIyMCA2MDQpIj4KICAgICAgPHJlY3Qgd2lkdGg9IjEzNyIgaGVpZ2h0PSI0MCIgcng9IjQiIGZpbGw9IiMwYTIwMjgiIHN0cm9rZT0iIzY3ZDhjZiIgc3Ryb2tlLW9wYWNpdHk9Ii40MiIvPgogICAgICA8Y2lyY2xlIGN4PSIyMSIgY3k9IjIwIiByPSI1IiBmaWxsPSIjYzVmMzZhIi8+PHRleHQgeD0iMzUiIHk9IjI2IiBmaWxsPSIjZDllOGUxIj5QQUNLRUQ8L3RleHQ+CiAgICA8L2c+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNzMgNjA0KSI+CiAgICAgIDxyZWN0IHdpZHRoPSIxMjkiIGhlaWdodD0iNDAiIHJ4PSI0IiBmaWxsPSIjMGEyMDI4IiBzdHJva2U9IiM2N2Q4Y2YiIHN0cm9rZS1vcGFjaXR5PSIuNDIiLz4KICAgICAgPGNpcmNsZSBjeD0iMjEiIGN5PSIyMCIgcj0iNSIgZmlsbD0iI2M1ZjM2YSIvPjx0ZXh0IHg9IjM1IiB5PSIyNiIgZmlsbD0iI2Q5ZThlMSI+VFJBQ0s8L3RleHQ+CiAgICA8L2c+CiAgPC9nPgoKICA8IS0tIHNtYWxsIGxpbWUgdHJhY2tpbmcgcGluIGF0IGRlc3RpbmF0aW9uIC0tPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDExMDUgNzQpIiBmaWx0ZXI9InVybCgjZ2xvdykiPgogICAgPHBhdGggZD0iTTAgMzFDLTEyIDE4LTI2IDYtMjYtN2EyNiAyNiAwIDEgMSA1MiAwQzI2IDYgMTIgMTggMCAzMVoiIGZpbGw9IiNjNWYzNmEiLz4KICAgIDxjaXJjbGUgY3g9IjAiIGN5PSItNyIgcj0iOCIgZmlsbD0iIzBhMjAyOCIvPgogIDwvZz4KPC9zdmc+Cg==" width="1200" height="675" alt="Inspected Celine order sealed in a parcel with QC, packing and tracking checkpoints" loading="lazy" decoding="async">
+            <span class="how-step-fig-no" aria-hidden="true">ROUTE / 09</span>
+            <figcaption data-i18n="shipping.visualCaption">Final QC · pack · handover · tracking</figcaption>
+          </figure>
+        </div>
+
+        <div class="shipping-grid">
+          <article class="shipping-card" id="shipping-packaging" data-reveal>
+            <div class="shipping-card-head">
+              <span class="shipping-card-num">01 / PACKAGING</span>
+              <span class="shipping-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5ZM3 7.5l9 4.5 9-4.5M12 12v9M7.5 5.25l9 4.5v3.5"/></svg></span>
+            </div>
+            <h2 data-i18n="shipping.pack.title">Packaging</h2>
+            <p class="shipping-card-lead" data-i18n="shipping.pack.lead">Packed for the journey, not just the loading dock.</p>
+            <p class="shipping-card-body" data-i18n="shipping.pack.body">Tell us what your boards or assemblies need to arrive safely. The packing method and any special protection, labelling or handling requirements are confirmed for your order.</p>
+            <p class="shipping-sublabel" data-i18n="shipping.pack.label">WHAT TO FLAG IN YOUR INQUIRY</p>
+            <ul class="shipping-list">
+              <li data-i18n="shipping.pack.b1">ESD-sensitive boards or assemblies</li>
+              <li data-i18n="shipping.pack.b2">Moisture-sensitive components or desiccant needs</li>
+              <li data-i18n="shipping.pack.b3">Carton labelling, stacking limits or reel / tray / tube requests</li>
+            </ul>
+            <p class="shipping-card-note" data-i18n="shipping.pack.note">Final packing specification: as stated in your quotation or order confirmation.</p>
+          </article>
+
+          <article class="shipping-card" id="shipping-lead-time" data-reveal style="--delay:70ms">
+            <div class="shipping-card-head">
+              <span class="shipping-card-num">02 / LEAD TIME</span>
+              <span class="shipping-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.6 2.3"/></svg></span>
+            </div>
+            <h2 data-i18n="shipping.leadtime.title">Lead time</h2>
+            <p class="shipping-card-lead" data-i18n="shipping.leadtime.lead">Production and transit are two different clocks.</p>
+            <p class="shipping-card-body" data-i18n="shipping.leadtime.body">No single lead time applies to every board. Your quotation states the production window for your build; the shipping estimate covers the journey after handover to the carrier.</p>
+            <div class="shipping-clock">
+              <div class="shipping-clock-item">
+                <span data-i18n="shipping.leadtime.phase1.tag">PRODUCTION WINDOW</span>
+                <h3 data-i18n="shipping.leadtime.phase1.title">Starts after order confirmation</h3>
+                <p data-i18n="shipping.leadtime.phase1.body">Layers, quantity, materials, surface finish and testing determine the length. The quotation gives the planned production timing.</p>
+              </div>
+              <div class="shipping-clock-item">
+                <span data-i18n="shipping.leadtime.phase2.tag">TRANSIT WINDOW</span>
+                <h3 data-i18n="shipping.leadtime.phase2.title">Starts at carrier handover</h3>
+                <p data-i18n="shipping.leadtime.phase2.body">Destination, mode, carrier, customs and holidays can change transit. The shipping estimate is confirmed with your quotation.</p>
+              </div>
+            </div>
+            <p class="shipping-card-note" data-i18n="shipping.leadtime.note">Delivery target is checked at quotation; the final timelines are those written in your quotation or order confirmation.</p>
+          </article>
+
+          <article class="shipping-card shipping-card--wide" id="shipping-freight" data-reveal>
+            <div class="shipping-card-head">
+              <span class="shipping-card-num">03 / FREIGHT &amp; TRADE TERMS</span>
+              <span class="shipping-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.3 3.9 5.1 3.9 8.5S14.6 18.2 12 20.5M12 3.5C9.4 5.8 8.1 8.6 8.1 12s1.3 6.2 3.9 8.5"/></svg></span>
+            </div>
+            <h2 data-i18n="shipping.freight.title">Freight &amp; trade terms</h2>
+            <p class="shipping-card-lead" data-i18n="shipping.freight.lead">Who books, pays and carries the risk? The Incoterm in your quotation answers it.</p>
+            <p class="shipping-card-body" data-i18n="shipping.freight.body">Freight can depend on packed weight and volume, destination, mode and service level. The applicable trade term, named place or port, and what is included are stated in your quotation.</p>
+            <div class="trade-terms">
+              <div class="trade-term">
+                <h3 data-i18n="shipping.freight.exw.title">EXW — Ex Works</h3>
+                <p data-i18n="shipping.freight.exw.body">The price covers goods at the named Celine location. The buyer arranges main carriage, export and import clearance and insurance unless otherwise agreed.</p>
+              </div>
+              <div class="trade-term">
+                <h3 data-i18n="shipping.freight.fob.title">FOB — Free On Board</h3>
+                <p data-i18n="shipping.freight.fob.body">For sea or inland-waterway transport, the seller delivers the goods on board at the named port. Risk passes on board; the buyer usually arranges main carriage and insurance.</p>
+              </div>
+            </div>
+            <p class="shipping-card-note" data-i18n="shipping.freight.note">The applicable Incoterm, named place or port and included charges must be confirmed in writing before you order.</p>
+          </article>
+
+          <article class="shipping-card shipping-card--wide" id="shipping-tracking" data-reveal style="--delay:70ms">
+            <div class="shipping-card-head">
+              <span class="shipping-card-num">04 / TRACKING</span>
+              <span class="shipping-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s6.2-5.3 6.2-10.2a6.2 6.2 0 1 0-12.4 0C5.8 15.7 12 21 12 21Z"/><circle cx="12" cy="10.8" r="2.1"/></svg></span>
+            </div>
+            <h2 data-i18n="shipping.track.title">How to track</h2>
+            <p class="shipping-card-lead" data-i18n="shipping.track.lead">After handover, follow the shipment with the reference we provide.</p>
+            <ol class="shipping-track-steps">
+              <li><b data-i18n="shipping.track.step1.title">Check your shipping email</b><span data-i18n="shipping.track.step1.body">Use the tracking number or booking reference sent to the email address on your inquiry.</span></li>
+              <li><b data-i18n="shipping.track.step2.title">Track with the carrier</b><span data-i18n="shipping.track.step2.body">Enter the reference on the carrier or forwarder website. Air or sea freight may use a booking or bill-of-lading reference rather than parcel tracking.</span></li>
+              <li><b data-i18n="shipping.track.step3.title">Ask Celine if it stalls</b><span data-i18n="shipping.track.step3.body">Check with the carrier first. If you still need help, contact Celine with your order or invoice number and the reference.</span></li>
+            </ol>
+            <p class="shipping-card-note" data-i18n="shipping.track.note">Tracking may lag during customs clearance, transshipment, weekends or holidays.</p>
+          </article>
+        </div>
+
+        <div class="how-cta shipping-cta" data-reveal>
+          <div>
+            <p class="eyebrow" data-i18n="shipping.cta.eyebrow">SHIPPING QUESTION BEFORE ORDERING?</p>
+            <h2 data-i18n="shipping.cta.title">Start with a clear quotation.</h2>
+            <p data-i18n="shipping.cta.lead">Packaging, shipping terms and lead time are confirmed in writing with your quote. Tell us your destination and delivery target when you ask.</p>
+          </div>
+          <div class="how-cta-actions">
+            <a class="btn btn-primary" href="quote.html"><span data-i18n="nav.quote">Get a Quote</span> <svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a class="btn btn-ghost" href="faq.html"><span data-i18n="how.cta.faq">Read the FAQ</span> <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
           </div>
         </div>
       </div>
@@ -3258,11 +3489,11 @@ html[lang="de"] .cap-small h3 { font-size: 27px; letter-spacing: -.025em; }
         <nav aria-label="Breadcrumb">
           <ol class="breadcrumbs">
             <li><a href="index.html" data-i18n="nav.home">Home</a></li>
-            <li><span aria-current="page" data-i18n="page.quote.title">Request a Quote</span></li>
+            <li><span aria-current="page" data-i18n="page.quote.title">Get a Quote</span></li>
           </ol>
         </nav>
-        <h1 class="page-hero-title" id="quote-page-title" data-i18n="page.quote.title">Request a Quote</h1>
-        <p class="page-hero-lead" data-i18n="page.quote.lead">Tell us what you need to build, how many, and when. Add the key technical details and generate a structured, copyable RFQ summary.</p>
+        <h1 class="page-hero-title" id="quote-page-title" data-i18n="page.quote.title">Get a Quote</h1>
+        <p class="page-hero-lead" data-i18n="page.quote.lead">Tell us the essentials — quantity, layers, dimensions, board thickness, surface finish, target delivery and whether your Gerber files are ready. Add your email and we'll take it from there.</p>
       </div>
     </section>
 
@@ -3325,8 +3556,8 @@ html[lang="de"] .cap-small h3 { font-size: 27px; letter-spacing: -.025em; }
               <p class="field-error" id="project-type-error"></p>
             </div>
             <div class="field">
-              <label for="layers"><span data-i18n="form.layers">PCB layers</span> <span class="optional" data-i18n="form.optional">Optional</span></label>
-              <select id="layers" name="layers">
+              <label for="layers"><span data-i18n="form.layers">PCB layers</span> <span class="req" aria-hidden="true">*</span></label>
+              <select id="layers" name="layers" aria-describedby="layers-error" required>
                 <option value="" data-i18n="form.layers.placeholder">Select layer count</option>
                 <option value="2" data-i18n="form.layers.2">2 layers</option>
                 <option value="4" data-i18n="form.layers.4">4 layers</option>
@@ -3338,14 +3569,49 @@ html[lang="de"] .cap-small h3 { font-size: 27px; letter-spacing: -.025em; }
               <p class="field-error" id="layers-error"></p>
             </div>
             <div class="field">
-              <label for="quantity"><span data-i18n="form.qty">Estimated quantity</span> <span class="optional" data-i18n="form.optional">Optional</span></label>
-              <input id="quantity" name="quantity" type="text" placeholder="e.g. 100 prototypes or 500 units in the first run" data-i18n-attr="placeholder:form.qtyPh">
+              <label for="quantity"><span data-i18n="form.qty">Quantity</span> <span class="req" aria-hidden="true">*</span></label>
+              <input id="quantity" name="quantity" type="text" placeholder="e.g. 100 prototypes or 500 units in the first run" aria-describedby="quantity-error" data-i18n-attr="placeholder:form.qtyPh" required>
               <p class="field-error" id="quantity-error"></p>
             </div>
             <div class="field">
-              <label for="timeline"><span data-i18n="form.timeline">Target delivery</span> <span class="optional" data-i18n="form.optional">Optional</span></label>
-              <input id="timeline" name="timeline" type="text" placeholder="e.g. within 4 weeks / by 15 March" data-i18n-attr="placeholder:form.timelinePh">
+              <label for="dimensions"><span data-i18n="form.dimensions">Board dimensions</span> <span class="req" aria-hidden="true">*</span></label>
+              <input id="dimensions" name="dimensions" type="text" placeholder="e.g. 120 × 80 mm, or 'not sure yet'" aria-describedby="dimensions-error" data-i18n-attr="placeholder:form.dimensionsPh" required>
+              <p class="field-error" id="dimensions-error"></p>
+            </div>
+            <div class="field">
+              <label for="thickness"><span data-i18n="form.thickness">Board thickness</span> <span class="req" aria-hidden="true">*</span></label>
+              <input id="thickness" name="thickness" type="text" placeholder="e.g. 1.6 mm, or 'recommend one'" aria-describedby="thickness-error" data-i18n-attr="placeholder:form.thicknessPh" required>
+              <p class="field-error" id="thickness-error"></p>
+            </div>
+            <div class="field">
+              <label for="surface-finish"><span data-i18n="form.finish">Surface finish</span> <span class="req" aria-hidden="true">*</span></label>
+              <select id="surface-finish" name="surfaceFinish" aria-describedby="surface-finish-error" required>
+                <option value="" data-i18n="form.finish.placeholder">Select surface finish</option>
+                <option value="enig" data-i18n="form.finish.enig">ENIG</option>
+                <option value="hasl" data-i18n="form.finish.hasl">HASL (lead-free)</option>
+                <option value="osp" data-i18n="form.finish.osp">OSP</option>
+                <option value="immersion_silver" data-i18n="form.finish.immersionSilver">Immersion silver (ImAg)</option>
+                <option value="immersion_tin" data-i18n="form.finish.immersionTin">Immersion tin (ImSn)</option>
+                <option value="hard_gold" data-i18n="form.finish.hardGold">Hard gold</option>
+                <option value="unsure" data-i18n="form.finish.unsure">Not sure yet — recommend one</option>
+              </select>
+              <p class="field-error" id="surface-finish-error"></p>
+            </div>
+            <div class="field">
+              <label for="timeline"><span data-i18n="form.timeline">Target delivery</span> <span class="req" aria-hidden="true">*</span></label>
+              <input id="timeline" name="timeline" type="text" placeholder="e.g. within 4 weeks / by 15 March / flexible" aria-describedby="timeline-error" data-i18n-attr="placeholder:form.timelinePh" required>
               <p class="field-error" id="timeline-error"></p>
+            </div>
+            <div class="field">
+              <label for="gerber-status"><span data-i18n="form.gerber">Do you have Gerber files?</span> <span class="req" aria-hidden="true">*</span></label>
+              <select id="gerber-status" name="gerberStatus" aria-describedby="gerber-status-error" required>
+                <option value="" data-i18n="form.gerber.placeholder">Select Gerber status</option>
+                <option value="ready" data-i18n="form.gerber.ready">Yes — Gerber files are ready</option>
+                <option value="partial" data-i18n="form.gerber.partial">Partially ready — some files missing</option>
+                <option value="no" data-i18n="form.gerber.no">Not yet — I need help with the files</option>
+                <option value="unsure" data-i18n="form.gerber.unsure">Not sure yet</option>
+              </select>
+              <p class="field-error" id="gerber-status-error"></p>
             </div>
             <div class="field">
               <label for="sourcing"><span data-i18n="form.sourcing">Component sourcing</span> <span class="optional" data-i18n="form.optional">Optional</span></label>
@@ -3365,7 +3631,7 @@ html[lang="de"] .cap-small h3 { font-size: 27px; letter-spacing: -.025em; }
             </div>
             <div class="field full">
               <label for="message"><span data-i18n="form.message">Project details</span> <span class="req" aria-hidden="true">*</span></label>
-              <textarea id="message" name="message" rows="5" placeholder="e.g. board dimensions, special processes, material or surface-finish preferences, and what matters most to you." aria-describedby="message-error" data-i18n-attr="placeholder:form.messagePh" required></textarea>
+              <textarea id="message" name="message" rows="5" placeholder="e.g. materials, impedance control, assembly notes, testing expectations, or anything else we should know." aria-describedby="message-error" data-i18n-attr="placeholder:form.messagePh" required></textarea>
               <p class="field-error" id="message-error"></p>
             </div>
             <div class="field full">
@@ -3562,6 +3828,7 @@ html[lang="de"] .cap-small h3 { font-size: 27px; letter-spacing: -.025em; }
             <li><a href="about.html" data-i18n="footer.aboutLink">About Celine</a></li>
             <li><a href="how-it-works.html" data-i18n="nav.howItWorks">How It Works</a></li>
             <li><a href="faq.html" data-i18n="nav.faq">FAQ</a></li>
+            <li><a href="shipping.html" data-i18n="nav.shipping">Shipping</a></li>
             <li><a href="resources.html" data-i18n="nav.resources">Resources</a></li>
             <li><a href="certifications.html" data-i18n="nav.certifications">Certifications</a></li>
             <li><a href="quote.html" data-i18n="footer.startLink">Start a Project</a></li>
@@ -3593,12 +3860,12 @@ html[lang="de"] .cap-small h3 { font-size: 27px; letter-spacing: -.025em; }
 
   <script>
 window.CELINE_SINGLE_FILE = true;
-window.CELINE_PAGES = {"home":{"title":"Celine | Integrated PCB & PCBA Manufacturing","desc":"Celine is an integrated PCB and PCBA manufacturer in Fuyong, Shenzhen. From PCB fabrication and component sourcing to SMT, DIP, testing and box build — engineered to be inspected."},"capabilities":{"title":"Capabilities | PCB & PCBA Manufacturing | Celine","desc":"PCB fabrication, component sourcing, SMT assembly, DIP, testing and box build — explore Celine's integrated manufacturing capabilities."},"process":{"title":"Process | PCB & PCBA Manufacturing | Celine","desc":"Five traceable stages: engineering review, PCB fabrication, sourcing, SMT, DIP, box build, testing and delivery."},"quality":{"title":"Quality | PCB & PCBA Manufacturing | Celine","desc":"IQC, SPI, AOI, X-Ray, ICT/FCT, final inspection and quality standards behind every Celine board."},"industries":{"title":"Industries | PCB & PCBA Manufacturing | Celine","desc":"Industrial control, automotive, medical, telecom & IoT, new energy and consumer electronics manufacturing support from Celine."},"gallery":{"title":"Board Gallery | PCB & PCBA Manufacturing | Celine","desc":"Explore real PCB and PCBA samples from Celine: industrial control boards, IoT, consumer audio, flex and rigid-flex, HDI and more."},"about":{"title":"About Celine | PCB & PCBA Manufacturing in Shenzhen","desc":"From a 12-person team in Bao'an to a 45,000 m² integrated PCB and PCBA facility in Fuyong, Shenzhen — discover Celine."},"how-it-works":{"title":"How It Works | PCB & PCBA Manufacturing | Celine","desc":"Six steps from inquiry to shipment: inquiry, quotation, prototype, confirmation, production and delivery. See what happens and what sets the timeline."},"faq":{"title":"Frequently Asked Questions | PCB & PCBA Manufacturing | Celine","desc":"Answers on Celine's PCB and PCBA scope, files, DFM review, sourcing, testing, quality, timing and what happens after an inquiry."},"quote":{"title":"Request a Quote | PCB & PCBA Manufacturing | Celine","desc":"Request a PCB or PCBA quotation from Celine. Share your project type, layers, quantity, target delivery, sourcing and testing requirements and generate a structured brief."},"resources":{"title":"Resources & Downloads | Celine PCB & PCBA Manufacturing","desc":"Download Celine's capability statement, DFM checklist, BOM template and compliance overview, and read practical guides on HDI, Gerber packages, surface finishes, BOM quality and DFM."},"certifications":{"title":"Standards & Certifications | Celine PCB & PCBA Manufacturing","desc":"The standards referenced in Celine's capability profile, what they cover, and how to verify current certificates and compliance documents."}};
+window.CELINE_PAGES = {"home":{"title":"Celine | Integrated PCB & PCBA Manufacturing","desc":"Celine is an integrated PCB and PCBA manufacturer in Fuyong, Shenzhen. From PCB fabrication and component sourcing to SMT, DIP, testing and box build — engineered to be inspected."},"capabilities":{"title":"Capabilities | PCB & PCBA Manufacturing | Celine","desc":"PCB fabrication, component sourcing, SMT assembly, DIP, testing and box build — explore Celine's integrated manufacturing capabilities."},"process":{"title":"Process | PCB & PCBA Manufacturing | Celine","desc":"Five traceable stages: engineering review, PCB fabrication, sourcing, SMT, DIP, box build, testing and delivery."},"quality":{"title":"Quality | PCB & PCBA Manufacturing | Celine","desc":"IQC, SPI, AOI, X-Ray, ICT/FCT, final inspection and quality standards behind every Celine board."},"industries":{"title":"Industries | PCB & PCBA Manufacturing | Celine","desc":"Industrial control, automotive, medical, telecom & IoT, new energy and consumer electronics manufacturing support from Celine."},"gallery":{"title":"Board Gallery | PCB & PCBA Manufacturing | Celine","desc":"Explore real PCB and PCBA samples from Celine: industrial control boards, IoT, consumer audio, flex and rigid-flex, HDI and more."},"about":{"title":"About Celine | PCB & PCBA Manufacturing in Shenzhen","desc":"From a 12-person team in Bao'an to a 45,000 m² integrated PCB and PCBA facility in Fuyong, Shenzhen — discover Celine."},"how-it-works":{"title":"How It Works | PCB & PCBA Manufacturing | Celine","desc":"Six steps from inquiry to shipment: inquiry, quotation, prototype, confirmation, production and delivery. See what happens and what sets the timeline."},"faq":{"title":"Frequently Asked Questions | PCB & PCBA Manufacturing | Celine","desc":"Answers on Celine's PCB and PCBA scope, files, DFM review, sourcing, testing, quality, timing and what happens after an inquiry."},"shipping":{"title":"Shipping & Delivery | PCB & PCBA Manufacturing | Celine","desc":"How Celine packs PCB and PCBA orders, sets lead times, handles freight under EXW or FOB, and shares tracking information. Final details follow the quotation."},"quote":{"title":"Get a Quote | PCB & PCBA Manufacturing | Celine","desc":"Get a PCB or PCBA quote from Celine. Share quantity, layers, dimensions, board thickness, surface finish, target delivery, Gerber readiness and your email in one form."},"resources":{"title":"Resources & Downloads | Celine PCB & PCBA Manufacturing","desc":"Download Celine's capability statement, DFM checklist, BOM template and compliance overview, and read practical guides on HDI, Gerber packages, surface finishes, BOM quality and DFM."},"certifications":{"title":"Standards & Certifications | Celine PCB & PCBA Manufacturing","desc":"The standards referenced in Celine's capability profile, what they cover, and how to verify current certificates and compliance documents."}};
   </script>
   <script>
 (function () {
   "use strict";
-  var allowed = ["home", "capabilities", "process", "quality", "industries", "gallery", "about", "how-it-works", "faq", "quote", "resources", "certifications"];
+  var allowed = ["home", "capabilities", "process", "quality", "industries", "gallery", "about", "how-it-works", "faq", "shipping", "quote", "resources", "certifications"];
   var requested = new URLSearchParams(window.location.search).get("page") || "home";
   if (allowed.indexOf(requested) === -1) requested = "home";
   var views = document.querySelectorAll(".single-view");
@@ -3868,7 +4135,7 @@ window.CELINE_I18N = {
     "form.companyPh": "公司或团队名称",
     "form.emailPh": "name@company.com",
     "form.quantityPh": "例如：首批 500 片，4 周内交付",
-    "form.messagePh": "例如：板卡尺寸、层数、特殊工艺、是否已有 Gerber / BOM，以及你最关心的问题。",
+    "form.messagePh": "例如：材料、阻抗控制、组装备注、测试期望，或任何其他需要说明的事项。",
     "footer.about": "一站式 PCB 与 PCBA 制造伙伴。从一块裸板到整机交付，把复杂工艺收进一条可控、可查、可追溯的链路。",
     "footer.tagline": "PRECISION, ENGINEERED. / 让每一块板，经得起放大。",
     "footer.explore": "探索",
@@ -3951,7 +4218,7 @@ window.CELINE_I18N = {
     "form.layers.6": "6 层",
     "form.layers.8": "8 层",
     "form.layers.placeholder": "请选择层数",
-    "form.qty": "预计数量",
+    "form.qty": "数量",
     "form.qtyPh": "例如：100 片打样，或首批 500 片",
     "form.sourcing": "元器件采购",
     "form.sourcing.consigned": "客户自供元器件（客供料）",
@@ -3981,7 +4248,7 @@ window.CELINE_I18N = {
     "nav.resources": "资源中心",
     "page.certifications.lead": "Celine 制造能力简介中引用的各项标准——它们涵盖什么，以及如何核实适用于你项目的现行文件。",
     "page.certifications.title": "标准与认证",
-    "page.quote.lead": "告诉我们你要做什么、数量多少、何时交付，再补充关键技术细节，即可生成一份结构化、可复制的询价（RFQ）摘要。",
+    "page.quote.lead": "告诉我们关键信息——数量、层数、尺寸、板厚、表面处理、目标交期，以及 Gerber 文件是否已准备好。留下邮箱，其余交给我们。",
     "page.quote.title": "获取报价",
     "page.resources.lead": "实用的指南、检查清单和工作模板，帮助你在询价前整理出一份更规范的 PCB 或 PCBA 资料包。",
     "page.resources.title": "资源与下载",
@@ -4057,7 +4324,7 @@ window.CELINE_I18N = {
     "ui.summaryTimeline": "目标交期： ",
     "work.paramNote": "照片展示的是真实板卡。每款设计的层数、板厚、铜厚、表面处理与最小线宽 / 线距，均以对应的制造文件确认——如需了解，可在询价时索取样本生产数据。",
     "meta.quote.title": "获取报价｜Celine PCB 与 PCBA 制造",
-    "meta.quote.desc": "向 Celine 获取 PCB 或 PCBA 报价。填写项目类型、层数、数量、目标交期、元器件采购与测试要求，并生成结构化的需求摘要。",
+    "meta.quote.desc": "向 Celine 获取 PCB 或 PCBA 报价。在一个表单中填写数量、层数、尺寸、板厚、表面处理、目标交期、Gerber 文件情况和邮箱。",
     "meta.resources.title": "资源与下载｜Celine PCB 与 PCBA 制造",
     "meta.resources.desc": "下载 Celine 能力声明、DFM 检查清单、BOM 模板与标准合规概览，并阅读 HDI、Gerber 文件、表面处理、BOM 与 DFM 实用指南。",
     "meta.certifications.title": "标准与认证｜Celine PCB 与 PCBA 制造",
@@ -4183,7 +4450,91 @@ window.CELINE_I18N = {
     "how.s3.figure": "首件样品",
     "how.s4.figure": "审阅并确认",
     "how.s5.figure": "按确认方案生产",
-    "how.s6.figure": "包装、随货文件、物流追踪"
+    "how.s6.figure": "包装、随货文件、物流追踪",
+    "nav.shipping": "运输交期",
+    "nav.idx.shipping.1": "包装",
+    "nav.idx.shipping.2": "交期",
+    "nav.idx.shipping.3": "运费与贸易条款",
+    "nav.idx.shipping.4": "物流追踪",
+    "meta.shipping.title": "运输与交期｜Celine PCB 与 PCBA 制造",
+    "meta.shipping.desc": "了解 Celine 如何包装 PCB 与 PCBA 订单、如何确定交期、EXW 或 FOB 下的运费与责任，以及如何查询物流；最终细节以报价单为准。",
+    "page.shipping.title": "运输与交期",
+    "page.shipping.lead": "从包装、生产到运费条款和物流追踪：了解你的 PCB 或 PCBA 订单确认之后会发生什么。",
+    "shipping.eyebrow": "从确认到送达 / 04 个主题",
+    "shipping.title": "订单发货前，<br><span class=text-signal>先弄清这四件事。</span>",
+    "shipping.lead": "包装、交期、运费条款与物流追踪都会按你的实际订单确认。下面说明每个主题包含什么，以及为什么最终以报价单为准。",
+    "shipping.ruleLabel": "最终以报价单为准。",
+    "shipping.ruleBody": "每个订单情况不同。若本页内容与你的报价单或订单确认不一致，以书面报价及双方约定的合同条款为准。",
+    "shipping.visualCaption": "最终检验 · 包装 · 交仓 · 物流追踪",
+    "shipping.pack.title": "包装",
+    "shipping.pack.lead": "为运输而包装，不只是为装车。",
+    "shipping.pack.body": "告诉我们你的板卡或组件在运输途中需要哪些保护。包装方式以及任何防潮、防静电、缓冲、标签或特殊搬运要求，都会按你的订单确认。",
+    "shipping.pack.label": "询盘时请说明",
+    "shipping.pack.b1": "对静电敏感的板卡或组件",
+    "shipping.pack.b2": "湿敏元件或是否需要干燥剂",
+    "shipping.pack.b3": "外箱标签、堆叠限制，或卷盘 / 托盘 / 料管要求",
+    "shipping.pack.note": "最终包装规格：以你的报价单或订单确认为准。",
+    "shipping.leadtime.title": "交期",
+    "shipping.leadtime.lead": "生产周期与运输周期是两个不同的时间概念。",
+    "shipping.leadtime.body": "没有适用于所有板卡的统一交期。报价单会写明你的生产周期；运输预估则从货物交给承运商后开始计算。",
+    "shipping.leadtime.phase1.tag": "生产周期",
+    "shipping.leadtime.phase1.title": "订单确认后开始",
+    "shipping.leadtime.phase1.body": "层数、数量、材料、表面处理与测试要求决定生产时长。计划工期会在报价中给出。",
+    "shipping.leadtime.phase2.tag": "运输周期",
+    "shipping.leadtime.phase2.title": "交给承运商后开始",
+    "shipping.leadtime.phase2.body": "目的地、运输方式、承运商、清关和节假日都会影响运输。运输预估随报价一起确认。",
+    "shipping.leadtime.note": "交期目标会在报价时核对；最终时间以报价单或订单确认中写明的为准。",
+    "shipping.freight.title": "运费与贸易条款",
+    "shipping.freight.lead": "谁订舱、谁付运费、风险何时转移？答案在你的报价单采用的贸易术语里。",
+    "shipping.freight.body": "运费可能取决于包装后的重量与体积、目的地、运输方式和服务等级。适用的贸易术语、指定地点或港口以及包含的费用，都会写在报价单中。",
+    "shipping.freight.exw.title": "EXW — Ex Works（工厂交货）",
+    "shipping.freight.exw.body": "价格覆盖在指定 Celine 地点交付的货物。除另有约定外，由买方安排主运输、进出口清关和保险。",
+    "shipping.freight.fob.title": "FOB — Free On Board（装运港船上交货）",
+    "shipping.freight.fob.body": "适用于海运或内河运输：卖方在指定装运港将货物装上船即完成交付，风险随之转移；主运输和保险通常由买方安排。",
+    "shipping.freight.note": "适用的国际贸易术语、指定地点或港口以及包含的费用，必须在下单前以书面形式确认。",
+    "shipping.track.title": "如何查询物流",
+    "shipping.track.lead": "货物交给承运商后，可以用我们提供的单号追踪。",
+    "shipping.track.step1.title": "查看发货邮件",
+    "shipping.track.step1.body": "使用发送到询盘邮箱的物流追踪号或订舱参考号。",
+    "shipping.track.step2.title": "到承运商网站查询",
+    "shipping.track.step2.body": "在承运商或货代网站输入参考号。空运或海运可能使用订舱号或提单号，而不是快递单号。",
+    "shipping.track.step3.title": "停滞时联系 Celine",
+    "shipping.track.step3.body": "先向承运商查询；如仍需协助，请带订单号或发票号及参考号联系 Celine。",
+    "shipping.track.note": "在清关、转运、周末或节假日期间，物流信息可能会延迟更新。",
+    "shipping.cta.eyebrow": "下单前还有运输问题？",
+    "shipping.cta.title": "从一份清晰的报价开始。",
+    "shipping.cta.lead": "包装、运输条款和交期会在你的报价中书面确认。询价时请告诉我们目的地和交付目标。",
+    "faq.explore.shipping": "包装、交期、运费条款与物流追踪。",
+    "form.dimensions": "板卡尺寸",
+    "form.dimensionsPh": "例如 120 × 80 mm，或填“暂不确定”",
+    "form.thickness": "板厚",
+    "form.thicknessPh": "例如 1.6 mm，或填“请推荐”",
+    "form.finish": "表面处理",
+    "form.finish.placeholder": "选择表面处理",
+    "form.finish.enig": "沉金 ENIG",
+    "form.finish.hasl": "喷锡 HASL（无铅）",
+    "form.finish.osp": "OSP",
+    "form.finish.immersionSilver": "沉银（ImAg）",
+    "form.finish.immersionTin": "沉锡（ImSn）",
+    "form.finish.hardGold": "硬金",
+    "form.finish.unsure": "暂不确定 — 请推荐",
+    "form.gerber": "是否有 Gerber 文件？",
+    "form.gerber.placeholder": "选择 Gerber 文件状态",
+    "form.gerber.ready": "有 — Gerber 已准备好",
+    "form.gerber.partial": "部分准备好 — 还缺一些文件",
+    "form.gerber.no": "还没有 — 需要协助整理文件",
+    "form.gerber.unsure": "暂不确定",
+    "ui.errLayers": "请选择 PCB 层数，或选“暂不确定”。",
+    "ui.errQty": "请填写预计数量。",
+    "ui.errDimensions": "请填写板卡尺寸，或填写“暂不确定”。",
+    "ui.errThickness": "请填写板厚，或填写“请推荐”。",
+    "ui.errFinish": "请选择表面处理，或选“暂不确定”。",
+    "ui.errTimeline": "请填写目标交期或时间要求，或填写“灵活可协商”。",
+    "ui.errGerber": "请选择 Gerber 文件状态。",
+    "ui.summaryDimensions": "板卡尺寸：",
+    "ui.summaryThickness": "板厚：",
+    "ui.summaryFinish": "表面处理：",
+    "ui.summaryGerber": "Gerber 文件："
   },
   "es": {
     "meta.title": "Celine | Fabricación integrada de PCB y PCBA",
@@ -4435,7 +4786,7 @@ window.CELINE_I18N = {
     "form.companyPh": "Nombre de la empresa o del equipo",
     "form.emailPh": "nombre@empresa.com",
     "form.quantityPh": "p. ej., 500 unidades en la primera serie, entrega en 4 semanas",
-    "form.messagePh": "p. ej., dimensiones de la placa, número de capas, procesos especiales y si ya dispone de archivos Gerber / BOM. ¿Qué es lo más importante para usted?",
+    "form.messagePh": "p. ej. materiales, control de impedancia, notas de ensamblaje, expectativas de prueba o cualquier otro dato relevante.",
     "footer.about": "Un socio integrado de fabricación de PCB y PCBA. De la placa desnuda al conjunto terminado, reunimos procesos complejos en una cadena controlada y trazable.",
     "footer.tagline": "PRECISION, ENGINEERED. / Hecho para la inspección.",
     "footer.explore": "EXPLORAR",
@@ -4518,7 +4869,7 @@ window.CELINE_I18N = {
     "form.layers.6": "6 capas",
     "form.layers.8": "8 capas",
     "form.layers.placeholder": "Seleccione el número de capas",
-    "form.qty": "Cantidad estimada",
+    "form.qty": "Cantidad",
     "form.qtyPh": "p. ej., 100 prototipos o 500 unidades en la primera serie",
     "form.sourcing": "Compra de componentes",
     "form.sourcing.consigned": "Componentes consignados por el cliente",
@@ -4548,8 +4899,8 @@ window.CELINE_I18N = {
     "nav.resources": "Recursos",
     "page.certifications.lead": "Las normas citadas en el perfil de capacidades de Celine: qué cubren y cómo verificar los documentos vigentes para su proyecto.",
     "page.certifications.title": "Normas y certificaciones",
-    "page.quote.lead": "Cuéntenos qué necesita fabricar, cuántas unidades y para cuándo. Añada los datos técnicos clave y genere un resumen de RFQ estructurado y listo para copiar.",
-    "page.quote.title": "Solicitar una cotización",
+    "page.quote.lead": "Cuéntenos lo esencial: cantidad, capas, dimensiones, grosor de placa, acabado superficial, fecha objetivo y si sus archivos Gerber están listos. Añada su correo y nos ocupamos del resto.",
+    "page.quote.title": "Solicitar cotización",
     "page.resources.lead": "Guías prácticas, listas de verificación y plantillas de trabajo para ayudarle a preparar un paquete de PCB o PCBA más ordenado antes de solicitar una cotización.",
     "page.resources.title": "Recursos y descargas",
     "process.detail.eyebrow": "GUÍA DEL PROYECTO",
@@ -4623,8 +4974,8 @@ window.CELINE_I18N = {
     "ui.summaryTesting": "Requisitos de prueba: ",
     "ui.summaryTimeline": "Entrega prevista: ",
     "work.paramNote": "Las fotos muestran placas reales. El número de capas, el espesor de la placa, el peso del cobre, el acabado superficial y las medidas mínimas de pista/espacio se confirman a partir del archivo de fabricación de cada diseño; solicite datos de fabricación de muestra junto con su consulta.",
-    "meta.quote.title": "Solicitar una cotización | Fabricación de PCB y PCBA | Celine",
-    "meta.quote.desc": "Solicite a Celine una cotización de PCB o PCBA. Indique el tipo de proyecto, capas, cantidad, plazo, suministro de componentes y pruebas para generar un resumen estructurado.",
+    "meta.quote.title": "Solicitar cotización | Fabricación de PCB y PCBA | Celine",
+    "meta.quote.desc": "Solicite una cotización de PCB o PCBA a Celine. Indique cantidad, capas, dimensiones, grosor, acabado superficial, fecha objetivo, disponibilidad de Gerber y su correo en un solo formulario.",
     "meta.resources.title": "Recursos y descargas | Fabricación de PCB y PCBA | Celine",
     "meta.resources.desc": "Descargue la declaración de capacidades de Celine, la lista de verificación DFM, la plantilla BOM y la guía de estándares y cumplimiento; lea guías prácticas sobre HDI, archivos Gerber, acabados, BOM y DFM.",
     "meta.certifications.title": "Estándares y certificaciones | Fabricación de PCB y PCBA | Celine",
@@ -4750,7 +5101,91 @@ window.CELINE_I18N = {
     "how.s3.figure": "Muestras iniciales",
     "how.s4.figure": "Revise y apruebe",
     "how.s5.figure": "Fabricación según el plan aprobado",
-    "how.s6.figure": "Embalado, documentado y con seguimiento"
+    "how.s6.figure": "Embalado, documentado y con seguimiento",
+    "nav.shipping": "Envíos",
+    "nav.idx.shipping.1": "Embalaje",
+    "nav.idx.shipping.2": "Plazo de entrega",
+    "nav.idx.shipping.3": "Flete y términos comerciales",
+    "nav.idx.shipping.4": "Seguimiento",
+    "meta.shipping.title": "Envío y entrega | Fabricación de PCB y PCBA | Celine",
+    "meta.shipping.desc": "Cómo Celine embala los pedidos de PCB y PCBA, fija los plazos, gestiona el flete bajo EXW o FOB y comparte el seguimiento. Los detalles finales siguen la cotización.",
+    "page.shipping.title": "Envío y entrega",
+    "page.shipping.lead": "Del embalaje y la producción a los términos de flete y seguimiento: qué esperar tras confirmar su pedido de PCB o PCBA.",
+    "shipping.eyebrow": "DE LA CONFIRMACIÓN A SU PUERTA / 04 TEMAS",
+    "shipping.title": "Cuatro cosas que conviene saber<br><span class=text-signal>antes de que salga su pedido.</span>",
+    "shipping.lead": "El embalaje, el plazo, los términos de flete y el seguimiento se confirman para su pedido real. Esto es lo que cubre cada punto y por qué la cotización tiene la última palabra.",
+    "shipping.ruleLabel": "La cotización tiene la última palabra.",
+    "shipping.ruleBody": "Cada pedido es diferente. Si esta página y su cotización o confirmación de pedido no coinciden, prevalecen la cotización escrita y las condiciones contractuales acordadas.",
+    "shipping.visualCaption": "Control final · embalaje · entrega al transportista · seguimiento",
+    "shipping.pack.title": "Embalaje",
+    "shipping.pack.lead": "Embalado para el trayecto, no solo para el muelle de carga.",
+    "shipping.pack.body": "Díganos qué necesitan sus placas o ensambles para llegar en buen estado. El método de embalaje y cualquier protección, etiquetado o manejo especial se confirman para su pedido.",
+    "shipping.pack.label": "INDIQUE ESTO EN SU CONSULTA",
+    "shipping.pack.b1": "Placas o ensambles sensibles a la electricidad estática",
+    "shipping.pack.b2": "Componentes sensibles a la humedad o necesidad de desecante",
+    "shipping.pack.b3": "Etiquetado de cajas, límites de apilamiento o bobinas / bandejas / tubos",
+    "shipping.pack.note": "Especificación final de embalaje: según su cotización o confirmación de pedido.",
+    "shipping.leadtime.title": "Plazo de entrega",
+    "shipping.leadtime.lead": "La producción y el tránsito son dos relojes distintos.",
+    "shipping.leadtime.body": "Ningún plazo único sirve para todas las placas. Su cotización indica la ventana de producción; la estimación de envío cubre el trayecto desde la entrega al transportista.",
+    "shipping.leadtime.phase1.tag": "VENTANA DE PRODUCCIÓN",
+    "shipping.leadtime.phase1.title": "Comienza tras confirmar el pedido",
+    "shipping.leadtime.phase1.body": "Capas, cantidad, materiales, acabado y pruebas determinan la duración. La cotización indica el plazo de producción previsto.",
+    "shipping.leadtime.phase2.tag": "VENTANA DE TRÁNSITO",
+    "shipping.leadtime.phase2.title": "Comienza al entregar al transportista",
+    "shipping.leadtime.phase2.body": "Destino, modo, transportista, aduanas y festivos pueden alterar el tránsito. La estimación de envío se confirma con la cotización.",
+    "shipping.leadtime.note": "La fecha objetivo se revisa en la cotización; los plazos definitivos son los indicados en su cotización o confirmación de pedido.",
+    "shipping.freight.title": "Flete y términos comerciales",
+    "shipping.freight.lead": "¿Quién reserva, paga y asume el riesgo? La cotización responde mediante su Incoterm.",
+    "shipping.freight.body": "El flete puede depender del peso y volumen embalados, destino, modo y nivel de servicio. El término comercial aplicable, el lugar o puerto designado y lo incluido se indican en la cotización.",
+    "shipping.freight.exw.title": "EXW — En fábrica",
+    "shipping.freight.exw.body": "El precio cubre la mercancía en el lugar de Celine designado. Salvo pacto distinto, el comprador organiza el transporte principal, los despachos de exportación e importación y el seguro.",
+    "shipping.freight.fob.title": "FOB — Libre a bordo",
+    "shipping.freight.fob.body": "Para transporte marítimo o fluvial, el vendedor entrega la mercancía a bordo en el puerto designado. El riesgo pasa a bordo; el comprador suele organizar el transporte principal y el seguro.",
+    "shipping.freight.note": "El Incoterm aplicable, el lugar o puerto designado y los cargos incluidos deben confirmarse por escrito antes de realizar el pedido.",
+    "shipping.track.title": "Cómo hacer seguimiento",
+    "shipping.track.lead": "Tras entregar al transportista, siga el envío con la referencia que le damos.",
+    "shipping.track.step1.title": "Revise su correo de envío",
+    "shipping.track.step1.body": "Use el número de seguimiento o la referencia de reserva enviados a la dirección de su consulta.",
+    "shipping.track.step2.title": "Consulte al transportista",
+    "shipping.track.step2.body": "Introduzca la referencia en la web del transportista o transitario. El transporte aéreo o marítimo puede usar una referencia de reserva o conocimiento de embarque.",
+    "shipping.track.step3.title": "Si se estanca, consulte a Celine",
+    "shipping.track.step3.body": "Consulte primero al transportista. Si aún necesita ayuda, contacte a Celine con su pedido o factura y la referencia.",
+    "shipping.track.note": "El seguimiento puede retrasarse en aduanas, transbordos, fines de semana o festivos.",
+    "shipping.cta.eyebrow": "¿DUDA DE ENVÍO ANTES DE PEDIR?",
+    "shipping.cta.title": "Empiece con una cotización clara.",
+    "shipping.cta.lead": "Embalaje, términos de envío y plazo se confirman por escrito con su cotización. Indique destino y fecha objetivo al consultar.",
+    "faq.explore.shipping": "Embalaje, plazos, términos de flete y seguimiento de un pedido.",
+    "form.dimensions": "Dimensiones de la placa",
+    "form.dimensionsPh": "p. ej. 120 × 80 mm o “aún no lo sé”",
+    "form.thickness": "Grosor de la placa",
+    "form.thicknessPh": "p. ej. 1.6 mm o “recomiéndenme”",
+    "form.finish": "Acabado superficial",
+    "form.finish.placeholder": "Seleccione acabado",
+    "form.finish.enig": "ENIG",
+    "form.finish.hasl": "HASL (sin plomo)",
+    "form.finish.osp": "OSP",
+    "form.finish.immersionSilver": "Plata por inmersión (ImAg)",
+    "form.finish.immersionTin": "Estaño por inmersión (ImSn)",
+    "form.finish.hardGold": "Oro duro",
+    "form.finish.unsure": "Aún no lo sé — recomiéndenme uno",
+    "form.gerber": "¿Tiene archivos Gerber?",
+    "form.gerber.placeholder": "Seleccione estado de Gerber",
+    "form.gerber.ready": "Sí — los archivos Gerber están listos",
+    "form.gerber.partial": "Parcialmente — faltan algunos archivos",
+    "form.gerber.no": "Todavía no — necesito ayuda con los archivos",
+    "form.gerber.unsure": "Aún no lo sé",
+    "ui.errLayers": "Seleccione las capas de la PCB o elija «Aún no lo sé».",
+    "ui.errQty": "Indique la cantidad que prevé.",
+    "ui.errDimensions": "Indique las dimensiones de la placa o escriba «aún no lo sé».",
+    "ui.errThickness": "Indique el grosor de la placa o escriba «recomiéndenme».",
+    "ui.errFinish": "Seleccione un acabado superficial o elija «Aún no lo sé».",
+    "ui.errTimeline": "Añada la fecha o plazo objetivo, o escriba «flexible».",
+    "ui.errGerber": "Indíquenos si sus archivos Gerber están listos.",
+    "ui.summaryDimensions": "Dimensiones de la placa: ",
+    "ui.summaryThickness": "Grosor de la placa: ",
+    "ui.summaryFinish": "Acabado superficial: ",
+    "ui.summaryGerber": "Archivos Gerber: "
   },
   "de": {
     "meta.title": "Celine | Integrierte PCB- und PCBA-Fertigung",
@@ -5002,7 +5437,7 @@ window.CELINE_I18N = {
     "form.companyPh": "Name des Unternehmens oder Teams",
     "form.emailPh": "name@unternehmen.com",
     "form.quantityPh": "z. B. 500 Stück für den ersten Lauf, Lieferung in 4 Wochen",
-    "form.messagePh": "z. B. Platinengröße, Lagenzahl, Sonderprozesse und ob Gerber- / BOM-Dateien bereits vorliegen. Was ist Ihnen am wichtigsten?",
+    "form.messagePh": "z. B. Materialien, Impedanzkontrolle, Bestückungshinweise, Prüferwartungen oder weitere wichtige Angaben.",
     "footer.about": "Ein integrierter Fertigungspartner für PCB und PCBA. Von der nackten Platine bis zur fertigen Baugruppe bringen wir komplexe Prozesse in eine kontrollierte, rückverfolgbare Kette.",
     "footer.tagline": "PRECISION, ENGINEERED. / Gebaut für die Prüfung.",
     "footer.explore": "ENTDECKEN",
@@ -5085,7 +5520,7 @@ window.CELINE_I18N = {
     "form.layers.6": "6 Lagen",
     "form.layers.8": "8 Lagen",
     "form.layers.placeholder": "Lagenzahl auswählen",
-    "form.qty": "Geschätzte Stückzahl",
+    "form.qty": "Stückzahl",
     "form.qtyPh": "z. B. 100 Prototypen oder 500 Stück für den ersten Lauf",
     "form.sourcing": "Komponentenbeschaffung",
     "form.sourcing.consigned": "Vom Kunden beigestellte Komponenten",
@@ -5115,7 +5550,7 @@ window.CELINE_I18N = {
     "nav.resources": "Ressourcen",
     "page.certifications.lead": "Die in Celines Leistungsprofil genannten Normen – was sie abdecken und wie Sie aktuelle Dokumente für Ihr Projekt überprüfen können.",
     "page.certifications.title": "Normen & Zertifizierungen",
-    "page.quote.lead": "Erzählen Sie uns, was Sie fertigen möchten, in welcher Stückzahl und bis wann. Ergänzen Sie die wichtigsten technischen Angaben und erstellen Sie eine strukturierte, kopierbare RFQ-Zusammenfassung.",
+    "page.quote.lead": "Nennen Sie uns das Wesentliche – Stückzahl, Lagen, Abmessungen, Platinendicke, Oberfläche, Wunschtermin und ob Ihre Gerber-Dateien bereit sind. Ergänzen Sie Ihre E-Mail, den Rest übernehmen wir.",
     "page.quote.title": "Angebot anfragen",
     "page.resources.lead": "Praxisorientierte Leitfäden, Checklisten und Arbeitsvorlagen, mit denen Sie Ihr PCB- oder PCBA-Datenpaket vor Ihrer Angebotsanfrage sauber aufbereiten können.",
     "page.resources.title": "Ressourcen & Downloads",
@@ -5191,7 +5626,7 @@ window.CELINE_I18N = {
     "ui.summaryTimeline": "Gewünschter Liefertermin: ",
     "work.paramNote": "Die Fotos zeigen echte Platinen. Lagenzahl, Platinendicke, Kupfergewicht, Oberfläche sowie minimale Leiterbahnbreite und minimaler Abstand werden für jedes Design anhand der Fertigungsdatei bestätigt – fragen Sie bei Ihrer Anfrage nach den Fertigungsdaten eines Musters.",
     "meta.quote.title": "Angebot anfragen | PCB- und PCBA-Fertigung | Celine",
-    "meta.quote.desc": "Fordern Sie bei Celine ein Angebot für PCB oder PCBA an. Teilen Sie Projektart, Lagen, Menge, Liefertermin, Bauteilbeschaffung und Prüfanforderungen mit und erstellen Sie ein strukturiertes Briefing.",
+    "meta.quote.desc": "Fragen Sie bei Celine ein PCB- oder PCBA-Angebot an. Nennen Sie Stückzahl, Lagen, Abmessungen, Platinendicke, Oberfläche, Wunschtermin, Gerber-Status und Ihre E-Mail in einem Formular.",
     "meta.resources.title": "Ressourcen & Downloads | PCB- und PCBA-Fertigung | Celine",
     "meta.resources.desc": "Laden Sie Celines Leistungsübersicht, DFM-Checkliste, BOM-Vorlage und Standards-/Compliance-Übersicht herunter und lesen Sie Praxisleitfäden zu HDI, Gerber-Daten, Oberflächen, BOM und DFM.",
     "meta.certifications.title": "Standards & Zertifizierungen | PCB- und PCBA-Fertigung | Celine",
@@ -5317,7 +5752,91 @@ window.CELINE_I18N = {
     "how.s3.figure": "Erstmuster",
     "how.s4.figure": "Prüfen und freigeben",
     "how.s5.figure": "Fertigung nach freigegebenem Plan",
-    "how.s6.figure": "Verpackt, dokumentiert, verfolgt"
+    "how.s6.figure": "Verpackt, dokumentiert, verfolgt",
+    "nav.shipping": "Versand",
+    "nav.idx.shipping.1": "Verpackung",
+    "nav.idx.shipping.2": "Lieferzeit",
+    "nav.idx.shipping.3": "Fracht und Lieferbedingungen",
+    "nav.idx.shipping.4": "Sendungsverfolgung",
+    "meta.shipping.title": "Versand und Lieferung | PCB- und PCBA-Fertigung | Celine",
+    "meta.shipping.desc": "Wie Celine PCB- und PCBA-Bestellungen verpackt, Lieferzeiten festlegt, Fracht unter EXW oder FOB regelt und Sendungsdaten teilt. Maßgeblich ist das Angebot.",
+    "page.shipping.title": "Versand & Lieferung",
+    "page.shipping.lead": "Von Verpackung und Produktion bis zu Frachtbedingungen und Sendungsverfolgung: Was Sie nach Bestätigung Ihrer PCB- oder PCBA-Bestellung erwartet.",
+    "shipping.eyebrow": "VON DER BESTÄTIGUNG BIS ZUR HAUSTÜR / 04 THEMEN",
+    "shipping.title": "Vier Dinge vor dem Versand.<br><span class=text-signal>Was Sie wissen sollten.</span>",
+    "shipping.lead": "Verpackung, Lieferzeit, Frachtbedingungen und Sendungsverfolgung werden für Ihre konkrete Bestellung bestätigt. Hier sehen Sie, was jeder Punkt umfasst – und warum das Angebot maßgeblich ist.",
+    "shipping.ruleLabel": "Das Angebot ist maßgeblich.",
+    "shipping.ruleBody": "Jede Bestellung ist anders. Weichen diese Angaben von Ihrem Angebot oder der Auftragsbestätigung ab, gelten das schriftliche Angebot und die vereinbarten Vertragsbedingungen.",
+    "shipping.visualCaption": "Endkontrolle · Verpackung · Übergabe · Sendungsverfolgung",
+    "shipping.pack.title": "Verpackung",
+    "shipping.pack.lead": "Verpackt für den Transport – nicht nur für die Laderampe.",
+    "shipping.pack.body": "Teilen Sie uns mit, welchen Schutz Ihre Platinen oder Baugruppen für eine sichere Ankunft benötigen. Die Verpackungsmethode sowie besondere Schutz-, Kennzeichnungs- oder Handhabungsanforderungen werden für Ihre Bestellung bestätigt.",
+    "shipping.pack.label": "BITTE IN DER ANFRAGE ANGEBEN",
+    "shipping.pack.b1": "ESD-empfindliche Platinen oder Baugruppen",
+    "shipping.pack.b2": "Feuchteempfindliche Bauteile oder Trockenmittelbedarf",
+    "shipping.pack.b3": "Kartonkennzeichnung, Stapelgrenzen oder Anforderungen an Rollen / Trays / Stangen",
+    "shipping.pack.note": "Endgültige Verpackungsspezifikation: laut Angebot oder Auftragsbestätigung.",
+    "shipping.leadtime.title": "Lieferzeit",
+    "shipping.leadtime.lead": "Produktion und Transport sind zwei verschiedene Uhren.",
+    "shipping.leadtime.body": "Für alle Platinen gilt keine einheitliche Lieferzeit. Ihr Angebot nennt das Produktionsfenster für Ihren Auftrag; die Versandschätzung gilt für den Weg nach der Übergabe an den Versanddienstleister.",
+    "shipping.leadtime.phase1.tag": "PRODUKTIONSFENSTER",
+    "shipping.leadtime.phase1.title": "Beginnt nach Auftragsbestätigung",
+    "shipping.leadtime.phase1.body": "Lagen, Stückzahl, Materialien, Oberfläche und Prüfungen bestimmen die Dauer. Das Angebot nennt den geplanten Produktionszeitraum.",
+    "shipping.leadtime.phase2.tag": "TRANSPORTFENSTER",
+    "shipping.leadtime.phase2.title": "Beginnt bei Übergabe an den Versanddienstleister",
+    "shipping.leadtime.phase2.body": "Ziel, Transportart, Dienstleister, Zoll und Feiertage beeinflussen den Transport. Die Versandschätzung wird im Angebot bestätigt.",
+    "shipping.leadtime.note": "Der Liefertermin wird im Angebot geprüft; maßgeblich sind die Zeiten in Angebot oder Auftragsbestätigung.",
+    "shipping.freight.title": "Fracht & Lieferbedingungen",
+    "shipping.freight.lead": "Wer bucht, zahlt und trägt das Risiko? Die Incoterm im Angebot gibt die Antwort.",
+    "shipping.freight.body": "Die Fracht kann von Verpackungsgewicht und -volumen, Ziel, Transportart und Servicelevel abhängen. Die geltende Lieferbedingung, der benannte Ort oder Hafen und die enthaltenen Leistungen stehen im Angebot.",
+    "shipping.freight.exw.title": "EXW — ab Werk",
+    "shipping.freight.exw.body": "Der Preis gilt für die Ware am benannten Celine-Standort. Sofern nicht anders vereinbart, organisiert der Käufer den Haupttransport, Export- und Importabfertigung sowie Versicherung.",
+    "shipping.freight.fob.title": "FOB — frei an Bord",
+    "shipping.freight.fob.body": "Bei See- oder Binnenschifffahrt liefert der Verkäufer die Ware an Bord im benannten Verschiffungshafen. Das Risiko geht an Bord über; üblicherweise organisiert der Käufer den Haupttransport und die Versicherung.",
+    "shipping.freight.note": "Die geltende Incoterm, der benannte Ort oder Hafen und enthaltene Kosten müssen vor der Bestellung schriftlich bestätigt werden.",
+    "shipping.track.title": "Sendung verfolgen",
+    "shipping.track.lead": "Nach der Übergabe verfolgen Sie die Sendung mit der Referenz, die wir Ihnen geben.",
+    "shipping.track.step1.title": "Versand-E-Mail prüfen",
+    "shipping.track.step1.body": "Nutzen Sie die Sendungsnummer oder Buchungsreferenz, die an die E-Mail-Adresse Ihrer Anfrage gesendet wurde.",
+    "shipping.track.step2.title": "Beim Dienstleister verfolgen",
+    "shipping.track.step2.body": "Geben Sie die Referenz auf der Website des Versanddienstleisters oder Spediteurs ein. Bei Luft- oder Seefracht kann es sich um eine Buchungs- oder Frachtbriefreferenz handeln.",
+    "shipping.track.step3.title": "Bei Stillstand Celine fragen",
+    "shipping.track.step3.body": "Fragen Sie zuerst beim Versanddienstleister nach. Wenn Sie weitere Hilfe brauchen, kontaktieren Sie Celine mit Bestell- oder Rechnungsnummer und Referenz.",
+    "shipping.track.note": "Die Sendungsverfolgung kann bei Zollabfertigung, Umladung, Wochenenden oder Feiertagen verzögert sein.",
+    "shipping.cta.eyebrow": "FRAGEN ZUM VERSAND, BEVOR SIE BESTELLEN?",
+    "shipping.cta.title": "Beginnen Sie mit einem klaren Angebot.",
+    "shipping.cta.lead": "Verpackung, Versandbedingungen und Lieferzeit werden in Ihrem Angebot schriftlich bestätigt. Nennen Sie bei der Anfrage Ziel und Liefertermin.",
+    "faq.explore.shipping": "Verpackung, Lieferzeit, Frachtbedingungen und Sendungsverfolgung.",
+    "form.dimensions": "Platinenabmessungen",
+    "form.dimensionsPh": "z. B. 120 × 80 mm oder „noch unklar“",
+    "form.thickness": "Platinendicke",
+    "form.thicknessPh": "z. B. 1.6 mm oder „bitte empfehlen“",
+    "form.finish": "Oberflächenfinish",
+    "form.finish.placeholder": "Oberfläche auswählen",
+    "form.finish.enig": "ENIG",
+    "form.finish.hasl": "HASL (bleifrei)",
+    "form.finish.osp": "OSP",
+    "form.finish.immersionSilver": "Immersionssilber (ImAg)",
+    "form.finish.immersionTin": "Immersionszinn (ImSn)",
+    "form.finish.hardGold": "Hartgold",
+    "form.finish.unsure": "Noch unklar — bitte empfehlen",
+    "form.gerber": "Haben Sie Gerber-Dateien?",
+    "form.gerber.placeholder": "Gerber-Status auswählen",
+    "form.gerber.ready": "Ja — Gerber-Dateien sind fertig",
+    "form.gerber.partial": "Teilweise — einige Dateien fehlen",
+    "form.gerber.no": "Noch nicht — ich brauche Hilfe bei den Dateien",
+    "form.gerber.unsure": "Noch unklar",
+    "ui.errLayers": "Bitte wählen Sie die PCB-Lagen oder „Noch unklar“.",
+    "ui.errQty": "Bitte geben Sie die geplante Stückzahl an.",
+    "ui.errDimensions": "Bitte geben Sie die Platinenabmessungen an oder schreiben Sie „noch unklar“.",
+    "ui.errThickness": "Bitte geben Sie die Platinendicke an oder schreiben Sie „bitte empfehlen“.",
+    "ui.errFinish": "Bitte wählen Sie ein Oberflächenfinish oder „Noch unklar“.",
+    "ui.errTimeline": "Bitte nennen Sie Wunschtermin oder Zeitrahmen oder schreiben Sie „flexibel“.",
+    "ui.errGerber": "Bitte geben Sie an, ob Ihre Gerber-Dateien bereit sind.",
+    "ui.summaryDimensions": "Platinenabmessungen: ",
+    "ui.summaryThickness": "Platinendicke: ",
+    "ui.summaryFinish": "Oberflächenfinish: ",
+    "ui.summaryGerber": "Gerber-Dateien: "
   }
 };
 
@@ -5355,6 +5874,13 @@ window.CELINE_I18N = {
     "ui.errName": "Please enter your name (at least 2 characters).",
     "ui.errEmail": "Please enter a valid email address, e.g. name@company.com.",
     "ui.errType": "Please select a project type.",
+    "ui.errLayers": "Please select the PCB layers, or choose “Not sure yet”.",
+    "ui.errQty": "Please enter the quantity you are planning.",
+    "ui.errDimensions": "Please enter the board dimensions, or write “not sure yet”.",
+    "ui.errThickness": "Please enter the board thickness, or write “recommend one”.",
+    "ui.errFinish": "Please select a surface finish, or choose “Not sure yet”.",
+    "ui.errTimeline": "Please add your target delivery date or timing, or write “flexible”.",
+    "ui.errGerber": "Please tell us if your Gerber files are ready.",
     "ui.errMessage": "Please add at least 10 characters describing the board, quantity, or process needs.",
     "ui.errConsent": "Please agree to be contacted about your inquiry.",
     "ui.summaryTitle": "Celine · Inquiry Summary",
@@ -5363,6 +5889,10 @@ window.CELINE_I18N = {
     "ui.summaryType": "Project type: ",
     "ui.summaryQty": "Estimated quantity: ",
     "ui.summaryLayers": "Layers: ",
+    "ui.summaryDimensions": "Board dimensions: ",
+    "ui.summaryThickness": "Board thickness: ",
+    "ui.summaryFinish": "Surface finish: ",
+    "ui.summaryGerber": "Gerber files: ",
     "ui.summaryTimeline": "Target delivery: ",
     "ui.summarySourcing": "Component sourcing: ",
     "ui.summaryTesting": "Testing requirements: ",
@@ -5664,7 +6194,11 @@ window.CELINE_I18N = {
   var typeInput = $("#project-type");
   var layersInput = $("#layers");
   var quantityInput = $("#quantity");
+  var dimensionsInput = $("#dimensions");
+  var thicknessInput = $("#thickness");
+  var finishInput = $("#surface-finish");
   var timelineInput = $("#timeline");
+  var gerberInput = $("#gerber-status");
   var sourcingInput = $("#sourcing");
   var testingInput = $("#testing");
   var messageInput = $("#message");
@@ -5708,6 +6242,27 @@ window.CELINE_I18N = {
 
     if (!typeInput.value) fail(typeInput, t("ui.errType"));
     else setFieldError(typeInput, "");
+
+    if (!layersInput.value) fail(layersInput, t("ui.errLayers"));
+    else setFieldError(layersInput, "");
+
+    if (!quantityInput.value.trim()) fail(quantityInput, t("ui.errQty"));
+    else setFieldError(quantityInput, "");
+
+    if (!dimensionsInput.value.trim()) fail(dimensionsInput, t("ui.errDimensions"));
+    else setFieldError(dimensionsInput, "");
+
+    if (!thicknessInput.value.trim()) fail(thicknessInput, t("ui.errThickness"));
+    else setFieldError(thicknessInput, "");
+
+    if (!finishInput.value) fail(finishInput, t("ui.errFinish"));
+    else setFieldError(finishInput, "");
+
+    if (!timelineInput.value.trim()) fail(timelineInput, t("ui.errTimeline"));
+    else setFieldError(timelineInput, "");
+
+    if (!gerberInput.value) fail(gerberInput, t("ui.errGerber"));
+    else setFieldError(gerberInput, "");
 
     if (messageInput.value.trim().length < 10) fail(messageInput, t("ui.errMessage"));
     else setFieldError(messageInput, "");
@@ -5761,6 +6316,10 @@ window.CELINE_I18N = {
     }).format(now);
     var company = companyInput.value.trim();
     var quantity = quantityInput.value.trim();
+    var dimensions = dimensionsInput ? dimensionsInput.value.trim() : "";
+    var thickness = thicknessInput ? thicknessInput.value.trim() : "";
+    var finishLabel = finishInput && finishInput.value ? selectedLabel(finishInput) : "";
+    var gerberLabel = gerberInput && gerberInput.value ? selectedLabel(gerberInput) : "";
     var timeline = timelineInput ? timelineInput.value.trim() : "";
     var testing = testingInput ? testingInput.value.trim() : "";
     var layersLabel = layersInput && layersInput.value ? selectedLabel(layersInput) : "";
@@ -5775,7 +6334,11 @@ window.CELINE_I18N = {
       t("ui.summaryType") + typeLabel,
       layersLabel ? t("ui.summaryLayers") + layersLabel : null,
       quantity ? t("ui.summaryQty") + quantity : null,
+      dimensions ? t("ui.summaryDimensions") + dimensions : null,
+      thickness ? t("ui.summaryThickness") + thickness : null,
+      finishLabel ? t("ui.summaryFinish") + finishLabel : null,
       timeline ? t("ui.summaryTimeline") + timeline : null,
+      gerberLabel ? t("ui.summaryGerber") + gerberLabel : null,
       sourcingLabel ? t("ui.summarySourcing") + sourcingLabel : null,
       testing ? t("ui.summaryTesting") + testing : null,
       fileNames.length ? t("ui.summaryFiles") + fileNames.join(", ") : null,
@@ -5836,14 +6399,18 @@ window.CELINE_I18N = {
       payload["Project type"] = selectedLabel(typeInput) || typeInput.value;
       if (layersInput && layersInput.value) payload["PCB layers"] = selectedLabel(layersInput);
       if (quantityInput && quantityInput.value.trim()) payload["Estimated quantity"] = quantityInput.value.trim();
+      if (dimensionsInput && dimensionsInput.value.trim()) payload["Board dimensions"] = dimensionsInput.value.trim();
+      if (thicknessInput && thicknessInput.value.trim()) payload["Board thickness"] = thicknessInput.value.trim();
+      if (finishInput && finishInput.value) payload["Surface finish"] = selectedLabel(finishInput);
       if (timelineInput && timelineInput.value.trim()) payload["Target delivery"] = timelineInput.value.trim();
+      if (gerberInput && gerberInput.value) payload["Gerber files"] = selectedLabel(gerberInput);
       if (sourcingInput && sourcingInput.value) payload["Component sourcing"] = selectedLabel(sourcingInput);
       if (testingInput && testingInput.value.trim()) payload["Testing requirements"] = testingInput.value.trim();
       var attachmentNames = selectedFileNames();
       if (attachmentNames.length) payload["Attachment names (not uploaded)"] = attachmentNames.join(", ");
       var classMessage = messageInput.value.trim();
       var extraLines = [];
-      ["Project type", "PCB layers", "Estimated quantity", "Target delivery", "Component sourcing", "Testing requirements", "Attachment names (not uploaded)"].forEach(function (key) {
+      ["Project type", "PCB layers", "Estimated quantity", "Board dimensions", "Board thickness", "Surface finish", "Target delivery", "Gerber files", "Component sourcing", "Testing requirements", "Attachment names (not uploaded)"].forEach(function (key) {
         if (payload[key]) extraLines.push(key + ": " + payload[key]);
       });
       if (extraLines.length) classMessage += "\n\n---\n" + extraLines.join("\n");
@@ -5969,7 +6536,7 @@ window.CELINE_I18N = {
   if (resetButton) {
     resetButton.addEventListener("click", function () {
       form.reset();
-      [nameInput, companyInput, emailInput, typeInput, layersInput, quantityInput, timelineInput, sourcingInput, testingInput, messageInput, consentInput].forEach(function (input) {
+      [nameInput, companyInput, emailInput, typeInput, layersInput, quantityInput, dimensionsInput, thicknessInput, finishInput, timelineInput, gerberInput, sourcingInput, testingInput, messageInput, consentInput].forEach(function (input) {
         if (input) setFieldError(input, "");
       });
       if (fileList) fileList.textContent = "";
@@ -5992,7 +6559,7 @@ window.CELINE_I18N = {
      Apply a language to the whole page, including dynamic components
      --------------------------------------------------------------------- */
   function clearFormFeedback() {
-    [nameInput, companyInput, emailInput, typeInput, layersInput, quantityInput, timelineInput, sourcingInput, testingInput, messageInput, consentInput].forEach(function (input) {
+    [nameInput, companyInput, emailInput, typeInput, layersInput, quantityInput, dimensionsInput, thicknessInput, finishInput, timelineInput, gerberInput, sourcingInput, testingInput, messageInput, consentInput].forEach(function (input) {
       if (input) setFieldError(input, "");
     });
     hideResult();
