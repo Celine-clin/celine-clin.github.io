@@ -1,17 +1,17 @@
 # Celine 官网（深空光刻 / Dark Fab）
 
-英文默认、可切换语言的 B2B 官网，基于选定风格卡 **B · 深空光刻** 实现。**线上是轻量的多页静态版**：GitHub Pages 根地址直接提供 `site/` 的十六份 HTML，CSS、JS、字体和图片按需加载。`Celine.html` 保留为 16 视图单文件离线备份，不再作为线上入口，避免用户每次先下载整包才看到首页。
+英文默认、可切换语言的 B2B 官网，基于选定风格卡 **B · 深空光刻** 实现。**线上是轻量的多页静态版**：GitHub Pages 根地址直接提供 `site/` 的十九份 HTML，CSS、JS、字体和图片按需加载。`Celine.html` 保留为 19 视图单文件离线备份，不再作为线上入口，避免用户每次先下载整包才看到首页。
 
 ## 线上地址
 
 - **正式站点（GitHub Pages）：** https://celine-clin.github.io/
 - **GitHub 仓库：** https://github.com/Celine-clin/celine-clin.github.io
-- **部署方式：** `main` 分支根目录直接放 `site/` 的静态多页源码（16 个 HTML、`assets/`、`downloads/`、`robots.txt`、`sitemap.xml`），另有 `.nojekyll`、项目 `README.md`；GitHub Pages 自动构建，HTTPS 已启用。旧 `?page=` 分享链接由根 `index.html` 最前面的 `hosted-route-shim` 脚本转到对应的 `.html` 页面（保留 `lang` 与 `#hash`）；离线单文件在构建时会剥掉这个 shim。
+- **部署方式：** `main` 分支根目录直接放 `site/` 的静态多页源码（19 个 HTML、`assets/`、`downloads/`、`robots.txt`、`sitemap.xml`），另有 `.nojekyll`、项目 `README.md`；GitHub Pages 自动构建，HTTPS 已启用。旧 `?page=` 分享链接由根 `index.html` 最前面的 `hosted-route-shim` 脚本转到对应的 `.html` 页面（保留 `lang` 与 `#hash`）；离线单文件在构建时会剥掉这个 shim。
 
 ## 立即查看
 
 - 在线访问：https://celine-clin.github.io/ （轻量多页首页；例如 `/shipping.html`、`/quote.html` 或兼容的 `/?page=shipping`、`/?page=quote`）
-- **离线单文件备份：** [Celine.html](Celine.html)（约 7.53 MB，双击即可离线打开；16 个页面视图、4 种语言、CSS/JS/字体/图片/下载文件全部内嵌）
+- **离线单文件备份：** [Celine.html](Celine.html)（约 7.23 MB，双击即可离线打开；19 个页面视图、4 种语言、CSS/JS/字体/图片/下载文件全部内嵌）
 - 多页本地预览：在 `site/` 启动静态服务（例如 `python -m http.server 4173 --directory site`），然后访问 `http://127.0.0.1:4173/`；这就是当前线上的同款轻量结构。
 - 英文桌面预览：[previews/celine-desktop-hero.png](previews/celine-desktop-hero.png)、[previews/celine-desktop-full.png](previews/celine-desktop-full.png)
 - 英文移动端预览：[previews/celine-mobile-hero.png](previews/celine-mobile-hero.png)、[previews/celine-mobile-full.png](previews/celine-mobile-full.png)
@@ -21,12 +21,12 @@
 - **2026-12-26 Day-2 新增预览：** [Shipping & Delivery 桌面整页](previews/shipping-desktop-full.png)、[Shipping & Delivery 手机整页](previews/shipping-mobile-full.png)、[Get a Quote 桌面整页（新字段）](previews/quote-desktop-full.png)、[Get a Quote 手机整页](previews/quote-mobile-full.png)、[Shipping 下拉索引](previews/nav-shipping-dropdown.png)、[FAQ 新增 Shipping 相关入口](previews/faq-desktop-full.png)
 - **2026-12-26 Day-2 浏览器回归：** [previews/site-day2-qa.json](previews/site-day2-qa.json) 共 **93 项通过、0 失败、0 个未捕获异常**。覆盖 Shipping 四块与四语言、9 项导航在 1121–1920 宽度的 4 种语言适配、Get a Quote 8 个指定字段、7 个新必填项逐项阻断、双通道 mock payload（未发送真实询盘）、13 个多页 smoke 与 13 个单文件路由。详见下文 Day-2 更新记录。
 - **2026-12-26 线上加载修复验证：** 轻量多页与原单文件离线路由回归 **20 项通过、0 失败**；覆盖 13 个旧 `?page=` 兼容跳转、保留 `lang` + `hash`、旧 `contact` 转 `quote`、未知 page 留在首页、`Celine.html` 不被宿主 shim 重定向。真实 Chrome 冷缓存实测线上最终版：旧 `/?page=shipping` 与 `/?page=quote` 分别跳到 `/shipping.html`、`/quote.html`，约 **1.4 秒**已 parsed/DOM interactive 并读出正确 H1；全部资源约 **24.6–25.3 秒** complete（约435 KB传输，最大是282 KB Noto字体但 `font-display: swap` 不阻塞文字显示）；原单文件 6.2 MB（gzip 4.4 MB）在 40 秒内只下到 0.4–0.9 MB、无法完整打开。
-- **2026-12-29 Day-3 新增预览：** [Industries We Serve 桌面整页](previews/industries-desktop-full.png)、[手机整页](previews/industries-mobile-full.png)、[Industries 下拉索引](previews/nav-industries-dropdown.png)、[Industrial Control PCB 桌面整页](previews/industrial-control-pcb-desktop-full.png)、[Telecom & IoT PCB 桌面整页](previews/telecom-iot-pcb-desktop-full.png)、[Consumer Electronics & Audio PCB 桌面整页](previews/consumer-electronics-audio-pcb-desktop-full.png)；三个子页也各有 `*-mobile-full.png`。
-- **2026-12-29 Day-3 浏览器回归：** [previews/site-day3-qa.json](previews/site-day3-qa.json) 共 **85 项通过、0 失败、0 未捕获异常**。覆盖总页3卡片、图片1200×750、3个子页三段结构与唯一 Get a Quote、四语言、6宽度 × 2类页面、手机懒加载、3个新 hosted-shim 路由、16个单文件路由等。
+- **2026-12-29 Day-3 最终预览（六行业 v2）：** [Industries We Serve 桌面整页](previews/industries-desktop-full.png)、[手机整页](previews/industries-mobile-full.png)、[Industries 下拉索引](previews/nav-industries-dropdown.png)；六个子页各有 `previews/<slug>-desktop-full.png` 与 `*-mobile-full.png`。最终六张无水印裁切图核对表：[day3-clean-images-check.jpg](previews/day3-clean-images-check.jpg)。
+- **2026-12-29 Day-3 最终浏览器回归（六行业 v2）：** [previews/site-day3-qa.json](previews/site-day3-qa.json) 共 **132 项通过、0 失败、0 未捕获异常**。覆盖六卡片/六子页、6张1600×800无水印派生图、四语言、响应式、手机懒加载、hosted-shim 新6路由与旧3路由退休、19个单文件路由等。
 - 当前线上同版源码压缩包：[Celine-Website.zip](Celine-Website.zip)
 - Claude SEO 初筛报告：[seo-audit/CLAUDE-SEO-AUDIT.md](seo-audit/CLAUDE-SEO-AUDIT.md)、[部署后修复记录](seo-audit/POST-FIX-NOTES.md)；豆包建议数据核对：[seo-audit/DOUBAO-DATA-REVIEW.md](seo-audit/DOUBAO-DATA-REVIEW.md)
 
-## 16 个页面与多页源码
+## 19 个页面与多页源码
 
 | 页面视图 | `site/` 源码文件 | 内容 |
 |---|---|---|
@@ -34,10 +34,13 @@
 | 01 制造能力 | `capabilities.html` | PCB/PCBA 能力与服务、PCB 制造能力表、SMT 能力表、设备平台表、四种表面处理对比 |
 | 02 制程工艺 | `process.html` | 五阶段可交互制程 Tabs、输入/输出/责任岗位表、送件前准备清单、三类被质量门拦截的问题 |
 | 03 质量体系 | `quality.html` | 质量指标、六道质量门、检测矩阵（平台/检测项/频率来源）、8D/CAPA 四步、报告数据适用范围 |
-| 04 行业总页 Industries We Serve | `industries.html` | 大标题 Industries We Serve；3 张真实板卡行业图片卡片（Industrial Control / Telecom & IoT / Consumer Electronics & Audio），整卡可点进各自子页；底部 Get a Quote |
-| 04.1 Industrial Control PCB | `industrial-control-pcb.html` | 工业母板实拍 + 三段：用什么板 / 最在意什么 / Celine 能做什么；底部 Get a Quote |
-| 04.2 Telecom & IoT PCB | `telecom-iot-pcb.html` | 蜂窝 IoT 通信板实拍 + 三段：信号完整性与 RF/连接需求；底部 Get a Quote |
-| 04.3 Consumer Electronics & Audio PCB | `consumer-electronics-audio-pcb.html` | 红色 StarHub SH2 智能家居板实拍 + 三段：小型化/混合装配/EMI；底部 Get a Quote |
+| 04 行业总页 Industries We Serve | `industries.html` | 大标题 Industries We Serve；6 张用户图片裁切卡片（Telecommunication equipment / Industrial automation & control / Medical electronics / IoT electronics / Consumer electronics / Automotive electronics）+ 4 项制造服务 + 6 行行业对比表；底部 Get a Quote |
+| 04.1 Telecommunication Equipment PCB | `telecommunication-equipment-pcb.html` | 通信塔示意场景（去水印）+ 三段：用什么板 / 最在意什么 / Celine 能做什么；底部 Get a Quote |
+| 04.2 Industrial Automation & Control PCB | `industrial-automation-control-pcb.html` | 自动化工厂示意场景 + PLC/I-O、驱动器、运动控制、网关；底部 Get a Quote |
+| 04.3 Medical Electronics PCB | `medical-electronics-pcb.html` | 临床监护示意场景 + 低噪声模拟前端、可靠性、可追溯性；底部 Get a Quote |
+| 04.4 IoT Electronics PCB | `iot-electronics-pcb.html` | 工业 IoT 网关示意场景 + 无线节点、网关、边缘终端、功耗与紧凑布局；底部 Get a Quote |
+| 04.5 Consumer Electronics PCB | `consumer-electronics-pcb.html` | 互联家居示意场景 + 智能家居、音视频、可穿戴与消费电子；底部 Get a Quote |
+| 04.6 Automotive Electronics PCB | `automotive-electronics-pcb.html` | EV 充电示意场景 + BMS、车载充电、电机控制、ADAS 与汽车电子；底部 Get a Quote |
 | 05 产品实拍 | `gallery.html` | 12 块真实板卡、分类筛选、灯箱、板卡工艺说明与参数确认提示 |
 | 06 关于我们 | `about.html` | 公司故事、工厂实拍、四个价值观、四段里程碑、客户验厂邀约 |
 | 07 从询盘到出货 | `how-it-works.html` | 六步客户旅程：询盘、报价、打样、确认、生产、出货；纵向时间线，每一步一张指引图片 + 标题 + 一句话；顶部保留不承诺固定交期的说明，底部 Get a Quote |
@@ -49,9 +52,9 @@
 
 补充：
 
-- 线上规范地址是独立页面：`/industries.html`、`/industrial-control-pcb.html`、`/telecom-iot-pcb.html`、`/consumer-electronics-audio-pcb.html`、`/shipping.html`、`/quote.html` 等 16 个；旧链接 `/?page=shipping` 等会在解析 CSS 前转到对应 `.html`。新子页也可用 `/?page=industrial-control-pcb` 等兼容地址。离线 `Celine.html` 内仍用 `?page=` 切换视图。
+- 线上规范地址是独立页面：`/industries.html`、`/telecommunication-equipment-pcb.html`、`/industrial-automation-control-pcb.html`、`/medical-electronics-pcb.html`、`/iot-electronics-pcb.html`、`/consumer-electronics-pcb.html`、`/automotive-electronics-pcb.html`、`/shipping.html`、`/quote.html` 等 19 个；旧链接 `/?page=shipping` 等会在解析 CSS 前转到对应 `.html`。新子页也可用 `/?page=telecommunication-equipment-pcb` 等兼容地址。离线 `Celine.html` 内仍用 `?page=` 切换视图。
 - 主导航会高亮当前 `.html` 页面；多语言是客户端切换，语言参数由站内链接和 `localStorage` 携带，不另生成语言 URL。
-- `404.html` 随轻量线上版一起部署；`sitemap.xml` 列出 16 个页面，`robots.txt` 指向该 sitemap。
+- `404.html` 随轻量线上版一起部署；`sitemap.xml` 列出 19 个页面，`robots.txt` 指向该 sitemap。
 
 ## 全站通用模块
 
@@ -63,7 +66,7 @@
 
 ## 离线单文件版（Celine.html；线上使用轻量多页）
 
-- 由 `source/build-single.py` 从当前 `site/` 的 16 个页面生成，当前 **7,896,632 字节**。它用于下载后离线打开；GitHub Pages 根 `index.html` 现在是 `site/index.html`（约 40 KB），不再上传这个大型单文件。构建会自动移除只给宿主用的 `hosted-route-shim`，所以离线版仍能在同一文件里切视图；子页路由会让主导航 Industries 保持高亮。
+- 由 `source/build-single.py` 从当前 `site/` 的 19 个页面生成，当前 **7,577,031 字节**。它用于下载后离线打开；GitHub Pages 根 `index.html` 现在是 `site/index.html`（约 40 KB），不再上传这个大型单文件。构建会自动移除只给宿主用的 `hosted-route-shim`，所以离线版仍能在同一文件里切视图；六个行业子页路由会让主导航 Industries 保持高亮。
 - 所有页面位于同一个 HTML 内：顶部导航、页脚按钮、首页入口和 CTA 使用 `?page=capabilities` / `?page=how-it-works` / `?page=faq` 等内部查询参数切换视图；只需要这一个文件，不需要旁边的资源文件夹。
 - 原页面里的 `#quality` 等旧锚点也会转发到对应的单文件视图；语言链接写成 `?page=process&lang=es` 这样的自包含地址。
 - CSS、JS、i18n 译文、4 个 WOFF2 字体、所有 WebP/PNG/SVG 图片、4 个 PDF/XLSX 下载文件均以 data URI 内嵌；离线打开时不会请求任何外部主机，线上也不需要旁边任何资源目录。
@@ -86,13 +89,13 @@
 ## SEO / 分享（轻量多页线上结构）
 
 - 每个 `.html` 页面保留自己的 canonical、`index, follow`、Open Graph（含 1200×630 分享图）与 Twitter Card；旧 `?page=` 链接跳到规范 `.html` 后使用对应页面的 metadata。
-- 首页有 Organization + WebSite JSON-LD，其余页面有各页 BreadcrumbList。`robots.txt` 指向 `sitemap.xml`，sitemap 列 16 个线上 URL。
+- 首页有 Organization + WebSite JSON-LD，其余页面有各页 BreadcrumbList。`robots.txt` 指向 `sitemap.xml`，sitemap 列 19 个线上 URL。
 - 首页首屏板卡图已从 467KB PNG 换成 73.6KB WebP，并保留原 PNG 源文件。
-- 多语言仍是客户端切换，没有独立语言 URL/hreflang；但 16 个页面现在各自有独立 URL/canonical，搜索可见性比原单文件切换视图更好。
+- 多语言仍是客户端切换，没有独立语言 URL/hreflang；但 19 个页面现在各自有独立 URL/canonical，搜索可见性比原单文件切换视图更好。
 
 ## 语言与交互
 
-- 英文为默认语言，右上角语言选择器支持 English / 简体中文 / Español / Deutsch；每个语言包 **699 条**，覆盖 Industries We Serve 与3个行业子页的完整四语内容。
+- 英文为默认语言，右上角语言选择器支持 English / 简体中文 / Español / Deutsch；每个语言包 **792 条**，覆盖六行业总页与六个子页的完整四语内容。
 - 语言选择保存在 `localStorage` 并同步到 URL（如 `?lang=es`、`?lang=de`、`?lang=zh-CN`），站内页面链接自动携带语言参数。
 - 移动菜单、五阶段制程 Tabs、键盘方向键、案例筛选、灯箱、FAQ 展开、报价表单扩展字段、摘要生成/复制/重置均可用。
 - 响应式已在 1440、1120、900、700、420、390 宽度规则下适配；宽表在小屏内横向滚动，不产生整页横向溢出。
@@ -122,7 +125,7 @@
 - `source/build-single.py` 新增断言：从 `site/index.html` 构建离线 `Celine.html` 时自动剥掉 `hosted-route-shim`（否则离线打开 `Celine.html?page=shipping` 会错误跳去不存在的 `shipping.html`）。离线单文件仍为6,218,982字节、13视图；只保留作离线备份，不再部署为线上根。`Celine-Website.zip` 重打为3,515,158字节（包含 shim），仍只是源码压缩包。
 - 加载修复回归：轻量多页与离线路由 **20 passed / 0 failed**，覆盖 home、12个旧 query 各自落到正确 `.html`、chunk title/H1非空、中文报价 `lang` 保留、Shipping `lang=de#shipping-freight` 保留、contact→quote、未知 page、离线 Celine 不被重定向并仍能显示 Shipping(zh) 与 Quote。原 Day-2 功能 93/0 的截图、表单与四语结果继续有效（同一套 site HTML/JS/CSS，仅部署结构变了）。
 
-## 2026-12-29 · Day 3：Industries We Serve + 3 个行业子页
+## 2026-12-29 · Day 3 v1（历史，已被同日六行业 v2 取代）：Industries We Serve + 3 个行业子页
 
 - 读了 `https://sxd25-xunpan.pages.dev/homework/day-3` 并访问 MCL、Twisted Traces、AtlasPCB 的 Industries/Industrial 示例作为结构参考。写出 [`Day3-提示词.md`](Day3-提示词.md) 后才实施；文案原创，没有照搬参考网站的客户名、数字或认证承诺。
 - **数量冲突的处理：** 作业原文既写“1 个总页 + 2 个行业子页”，又写“3–6 张卡片，每张卡片点进去就是这个行业的子页”。为不让任何卡片成为死链接，实际交付 **1 个总页 + 3 个子页**（比 2 个子页多 1 个，最少程度满足卡片规则）。最终向用户明确说明，可删掉第三张及其页面回到 2 个子页。
@@ -142,6 +145,21 @@
 - 最终 Chrome 回归：[previews/site-day3-qa.json](previews/site-day3-qa.json) **85 passed / 0 failed / 0 未捕获异常**。验证总页H1、3卡片顺序/整卡链接、3张图 naturalWidth=1200×750/alt、名称与单句、旧六卡不存在、CTA；3子页 H1、恰好3段及顺序/正文长度>280、1个底部Get a Quote、图片1200×750、父项高亮/面包屑；4语言12页文案/标题/meta无缺失；总页与子页在1920/1440/1120/900/700/390响应式与移动懒加载后图片；全16页导航3链接无旧锚点、Day2 Shipping/Quote/How回归；3个新hosted-shim保留lang/hash；离线16路由、总页/子页图片与active父项；0 JS错误。
 - Day3 预览：`industries-desktop-top.png`、`industries-desktop-full.png`（1440×2529）、`industries-mobile-full.png`（390×3936）、`nav-industries-dropdown.png`，以及三子页各自的 `*-desktop-full.png` / `*-mobile-full.png`。都在 `previews/`。
 
+## 2026-12-29 · Day 3 v2（最终）：六行业 + 六子页 + 用户图片去水印裁切
+
+- 用户随后上传 6 张 2560×1440 即梦 AI 图，并要求改用六个行业名、做对应行业子页：“最后给我前两个子页链接就好”，同时要求清除图片水印，清不了就裁掉，不出现水印；还要求总页内容再丰富，参考 `https://www.kkpcba.com/industries/`。读取了 KKPCB 实际 HTML：其结构是六行业卡片（Telecommunication equipment / Industrial automation & control / Medical electronics / IoT electronics / Consumer electronics / Automotive electronics）+ 服务能力块（PCB design / manufacturing / component sourcing / assembly）+ FAQ。我们只借鉴信息层次，不抄其40层/100层、设备台数、客户、认证或“Since 2010”等具体数据。
+- **最终总页 `site/industries.html`**（H1 仍 `Industries We Serve`）：
+  - 六张 `.industry-showcase-card`，顺序与用户给的一致，**整卡均为真实链接**到六个独立子页：`telecommunication-equipment-pcb.html`、`industrial-automation-control-pcb.html`、`medical-electronics-pcb.html`、`iot-electronics-pcb.html`、`consumer-electronics-pcb.html`、`automotive-electronics-pcb.html`。卡片含图片、编号01–06、kicker、行业名、一句描述、3个典型应用/板卡标签、Explore链接与箭头。
+  - 新增 **“One manufacturing chain. Four ways we help.”** 服务区：4张服务卡——DFM & engineering review、PCB fabrication、Component sourcing & assembly、Testing & box build；内容来自网站已发布能力，说明从裸板到一站式组装/测试的范围。
+  - 新增 **“Same process discipline. Different priorities.”** 行业速览表：六行 × 行业名（可点子页）/ Typical boards / What we examine first；如通信看阻抗/插损/高频叠层/热/EMI，工控看电流热路径/隔离/振动/长寿命，医疗看低噪声前端/可靠性/追溯/变更，IoT看天线净空/功耗/紧凑混合信号，消费看细间距/热/EMI/BOM/NPI，汽车看热循环/振动/大电流/追溯文档。表在 `.table-scroll` 内小屏横向滚动不产生整页溢出。
+  - 原 v1三张卡、三子页、两个旧派生图片均被删除；全站19页 Industries 下拉从3链接更新为6条真实子页（04/06），无旧 `industrial-control-pcb.html` / `telecom-iot-pcb.html` / `consumer-electronics-audio-pcb.html` 链接。旧 hosted-shim 三条旧路由已移除（会落回首页），新增六个兼容 `?page=`。
+- **六子页均为独立三卷档案**：H1 `Telecommunication Equipment PCB` / `Industrial Automation & Control PCB` / `Medical Electronics PCB` / `IoT Electronics PCB` / `Consumer Electronics PCB` / `Automotive Electronics PCB`；每页一段定位、1张宽幅场景图+`ILLUSTRATIVE INDUSTRY SCENE`图注、恰好3段（What boards are used here? / What the industry cares about / What Celine can do）、3个标签、底部唯一 Get a Quote→quote.html。文案分别覆盖：通信（基站RF、交换路由、光/回传、SI/阻抗/插损/EMI）；工控（PLC/I/O、伺服/运动、HMI、网关、隔离/热/振动/生命周期）；医疗（监护、诊断、影像/治疗、低噪声模拟、可靠性/追溯/变更，并明确按器械风险等级先确认适用标准与文档，不空称认证）；IoT（传感节点、无线网关、智能仪表、边缘终端、天线净空/功耗/紧凑混合信号）；消费（智能家居、音视频、可穿戴、家电、细间距/热/EMI/BOM/NPI到量产）；汽车（BMS、车载充电、充电设备、电驱/逆变、ADAS、车身模块、热循环/振动/高电流/追溯和PPAP-IMDS文档预期）。只引用官网已发布能力，最终以DFM/报价确认。
+- **水印处理（按用户允许的裁剪方式，最终图无水印）**：原图保存 `source/day3-user-images/*.jpg`（6张2560×1440，只读备份）。实测顶部「AI生成」白框在 y≈35–130，右下「即梦AI」logo在 y≈1258–1400；用 Pillow 对每张**裁掉顶部140px和底部190px**（保留 y=140..1250，共2560×1110），再 LANCZOS 输出 **1600×800 WebP(q82)**。顶部与右下两处水印带都完全在裁切框外，原图角标未进入成品。新图：`industry-telecom-equipment.webp`（92,018B）、`industry-industrial-automation.webp`（122,502B）、`industry-medical-electronics.webp`（65,592B）、`industry-iot-electronics.webp`（98,122B）、`industry-consumer-electronics.webp`（41,648B，替换旧同类名图）、`industry-automotive-electronics.webp`（42,604B）。人工核对表 [previews/day3-clean-images-check.jpg](previews/day3-clean-images-check.jpg) 六张均看不到任何水印。因图是用户提供的AI行业示意场景，不冒充真实客户/板卡照片，页内统一写“Illustrative industry scene / 示意性行业场景”，替代 v1 的“Real board from gallery”。
+- **翻译与构建**：新增/更新三语言 `industries.card.{telecom,industrial,medical,iot,consumer,automotive}.{kicker,name,desc,tag1..3}`、`industries.support.*`11键、`industries.matrix.*`24键、六子页 title/shortTitle/lead/caption/s1–s3、`industry.detail.sceneLabel`、六个新meta；每语言 **699→792 keys**，`i18n.js` 303,579B（296.5KB），缺失0。`source/build-single.py` PAGES/ROUTES 16→**19**、六子页父级高亮映射、注释/DOCTYPE19 views；hosted shim六条新路由；sitemap删旧3 URL加新6共19 URL；`Celine.html` **7,577,031字节（约7.23MB）**，仍不含宿主shim；`site/`69文件≈4,956,691字节；`Celine-Website.zip` **4,037,744字节**；CSS 156,207B。不要把 AI图片或用户原图上传外站；本机已用到的 OpenCV 只作调研/未用于最终，临时 `.pydeps` 清理。
+- **最终验证**：[previews/site-day3-qa.json](previews/site-day3-qa.json) **132 passed /0 failed /0 uncaught**。校验：19个真实 HTML（+404/contact）；旧3 slug/图片不存在，生产 HTML无旧行业链接；总页H1、六卡顺序/名称/链接/单句/3标签、6张1600×800加载+alt、4服务卡、矩阵6行×3格且行业链接；hover索引6条；六子页H1/3段/长文>280/图1600×800/图注Illustrative/唯一Get a Quote/父项高亮/面包屑；四语言总页+六子页28项（H1、名称、服务/矩阵、shortTitle、三标题、meta title、data-i18n无缺失）；总页6档宽度行数(w≥1121=2行×3列，1120/900=3行×2列，700/390=6行×1列)及手机滚动6图均加载；六子页5档宽度全部无溢出、桌面3列+侧图注、≤1120三段竖排+图注下移；19源页smoke/Day2回归；6个新hosted-shim保留lang/hash、3个旧route落首页；离线19路由、总页6图/子页单图1600×800、active industries、旧route落home；0 JS错误。
+- 最终截图（全部重拍，不带旧图/旧页）：`industries-desktop-top.png`1440×1000、`industries-desktop-full.png`1440×4350、`industries-mobile-full.png`390×7374、`nav-industries-dropdown.png`；六个子页各有 `<slug>-desktop-full.png` 约1440×2699–2765 与 `<slug>-mobile-full.png` 约390×3986–4116。人工看总页桌面/移动和 Telecommunication、Industrial Automation 两个重点子页完整截图，卡片/图片/矩阵完整，无横向溢出，无水印；其余四页同模板自动校验。
+- 最终回复将**只给前两个子页链接**（Telecommunication equipment、Industrial automation & control）加总页/Prompt可用入口，不在正文罗列其余4个子页链接；用户已明确“前两个子页链接就好”。最终部署 commit、Pages build 与线上 HTTP核对以复盘第十三节和 GitHub main 实际记录为准。
+
 ## 重要说明：哪些数据没有编造
 
 1. **认证扫描件**：素材里的 ISO 9001:2008 证书有效期至 2018-06-01，CE/RoHS 是 2014 年、旧公司名/特定测试型号文件。因此没有把这些旧件包装成当前证书，而是创建 Standards 页面解释标准、证书核实项与文档状态。等拿到当前证书后替换即可。
@@ -156,15 +174,15 @@
 ```text
 GitHub main / GitHub Pages 根（当前线上）
   index.html                 轻量首页（含 hosted-route-shim，不等于离线大包）
-  其它 15 个 .html            12 个原有页面 + 3 个行业子页，共 16 个页面
+  其它 18 个 .html            12 个原有页面 + 6 个行业子页，共 19 个页面
   assets/                    CSS、JS、字体、图片按需加载
   downloads/                 4 个可下载资源
-  robots.txt / sitemap.xml   指向 16 个线上页面
+  robots.txt / sitemap.xml   指向 19 个线上页面
   404.html / contact.html    品牌化 404 与旧联系页兼容
   .nojekyll / README.md      GitHub Pages 配置与说明
 
 本地工作区
-Celine.html                  16 视图离线单文件备份（不再作为线上根）
+Celine.html                  19 视图离线单文件备份（不再作为线上根）
 Celine-Website.zip           当前线上同版的多页源码打包
 site/
   index.html                 首页
@@ -172,9 +190,12 @@ site/
   process.html               制程工艺
   quality.html               质量体系
   industries.html            Industries We Serve 总页（3 张可点卡片）
-  industrial-control-pcb.html  工业控制行业子页
-  telecom-iot-pcb.html       通信与物联网行业子页
-  consumer-electronics-audio-pcb.html  消费电子与音频行业子页
+  telecommunication-equipment-pcb.html  通信设备子页
+  industrial-automation-control-pcb.html  工业自动化与控制子页
+  medical-electronics-pcb.html  医疗电子子页
+  iot-electronics-pcb.html     物联网电子子页
+  consumer-electronics-pcb.html  消费电子子页
+  automotive-electronics-pcb.html  汽车电子子页
   gallery.html               产品实拍
   about.html                 关于我们
   how-it-works.html          从询盘到出货（纵向图文六步）
