@@ -787,6 +787,7 @@
     if (languageSelect) languageSelect.value = currentLang;
     clearFormFeedback();
     updateGalleryLive();
+    updateReaderUI();
     if (lightbox && lightbox.open) renderLightbox();
   }
 
@@ -821,6 +822,145 @@
     } catch (error) { /* ignore unavailable storage */ }
     return "en";
   }
+
+  /* ---------------------------------------------------------------------
+     Day 4 editorial interactions: reading progress, TOC, stackup tabs,
+     a local checklist and journal filters. All state is in the page only.
+     --------------------------------------------------------------------- */
+  var readerReduceMotion = false;
+  try { readerReduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (error) { /* older browser */ }
+
+  function setActiveToc(layout, id) {
+    if (!layout) return;
+    layout.querySelectorAll(".article-toc a[data-toc]").forEach(function (link) {
+      var active = link.getAttribute("href") === "#" + id;
+      link.classList.toggle("is-active", active);
+      if (active) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+
+  function updateReaderUI() {
+    var visible = [];
+    document.querySelectorAll(".reader-article").forEach(function (article) {
+      if (article.getClientRects().length) visible.push(article);
+    });
+    if (!visible.length) return;
+    var article = visible[0];
+    var layout = article.closest(".reader-layout");
+    var scope = article.closest(".single-view") || document;
+    var bar = scope.querySelector("[data-reading-progress] span");
+    var rect = article.getBoundingClientRect();
+    var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var articleTop = rect.top + scrollY;
+    var articleHeight = article.offsetHeight;
+    var viewport = window.innerHeight || document.documentElement.clientHeight || 800;
+    var readingStart = articleTop + Math.min(viewport * .26, 170);
+    var readingEnd = Math.max(readingStart + 1, articleTop + articleHeight - viewport * .62);
+    var progress = Math.max(0, Math.min(1, (scrollY - readingStart) / (readingEnd - readingStart)));
+    if (bar) bar.style.transform = "scaleX(" + progress.toFixed(4) + ")";
+    var sections = article.querySelectorAll(".article-section[id]");
+    var current = "";
+    sections.forEach(function (section) {
+      if (section.getBoundingClientRect().top <= Math.max(160, viewport * .34)) current = section.id;
+    });
+    if (current) setActiveToc(layout, current);
+  }
+
+  document.querySelectorAll(".article-toc a[data-toc]").forEach(function (link) {
+    link.addEventListener("click", function (event) {
+      var href = link.getAttribute("href") || "";
+      if (href.charAt(0) !== "#") return;
+      var target = document.getElementById(href.slice(1));
+      if (!target) return;
+      event.preventDefault();
+      target.scrollIntoView({ behavior: readerReduceMotion ? "auto" : "smooth", block: "start" });
+      setActiveToc(link.closest(".reader-layout"), href.slice(1));
+    });
+  });
+
+  document.querySelectorAll("[data-stackup-explorer]").forEach(function (explorer) {
+    var tabs = Array.prototype.slice.call(explorer.querySelectorAll("[data-stackup-choice]"));
+    var panels = Array.prototype.slice.call(explorer.querySelectorAll("[data-stackup-panel]"));
+    function selectTab(key, moveFocus) {
+      tabs.forEach(function (tab) {
+        var chosen = tab.getAttribute("data-stackup-choice") === key;
+        tab.setAttribute("aria-selected", chosen ? "true" : "false");
+        tab.setAttribute("tabindex", chosen ? "0" : "-1");
+        if (chosen && moveFocus) tab.focus();
+      });
+      panels.forEach(function (panel) { panel.hidden = panel.getAttribute("data-stackup-panel") !== key; });
+      explorer.setAttribute("data-selection", key);
+    }
+    tabs.forEach(function (tab, index) {
+      tab.addEventListener("click", function () { selectTab(tab.getAttribute("data-stackup-choice"), false); });
+      tab.addEventListener("keydown", function (event) {
+        if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
+        event.preventDefault();
+        var next = index;
+        if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
+        else if (event.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length;
+        else if (event.key === "Home") next = 0;
+        else if (event.key === "End") next = tabs.length - 1;
+        selectTab(tabs[next].getAttribute("data-stackup-choice"), true);
+      });
+    });
+    selectTab("balanced", false);
+  });
+
+  document.querySelectorAll("[data-guide-checklist]").forEach(function (checklist) {
+    var boxes = Array.prototype.slice.call(checklist.querySelectorAll("[data-guide-check]"));
+    var count = checklist.querySelector("[data-guide-check-count]");
+    var complete = checklist.querySelector(".guide-check-complete");
+    var reset = checklist.querySelector("[data-guide-check-reset]");
+    function syncChecklist() {
+      var checked = boxes.filter(function (box) { return box.checked; }).length;
+      if (count) count.textContent = String(checked);
+      if (complete) complete.hidden = checked !== boxes.length;
+      checklist.classList.toggle("is-complete", checked === boxes.length && boxes.length > 0);
+    }
+    boxes.forEach(function (box) { box.addEventListener("change", syncChecklist); });
+    if (reset) reset.addEventListener("click", function () {
+      boxes.forEach(function (box) { box.checked = false; });
+      syncChecklist();
+      if (boxes[0]) boxes[0].focus();
+    });
+    syncChecklist();
+  });
+
+  var journalFilters = Array.prototype.slice.call(document.querySelectorAll("[data-blog-filter]"));
+  if (journalFilters.length) {
+    var journalPosts = Array.prototype.slice.call(document.querySelectorAll("[data-blog-post]"));
+    function filterJournal(key) {
+      journalFilters.forEach(function (button) {
+        var active = button.getAttribute("data-blog-filter") === key;
+        button.classList.toggle("is-active", active);
+        button.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+      var shown = 0;
+      journalPosts.forEach(function (post) {
+        var visible = key === "all" || post.getAttribute("data-blog-category") === key;
+        post.hidden = !visible;
+        if (visible) shown += 1;
+      });
+      document.querySelectorAll("[data-blog-visible]").forEach(function (node) { node.textContent = String(shown); });
+    }
+    journalFilters.forEach(function (button) {
+      button.addEventListener("click", function () { filterJournal(button.getAttribute("data-blog-filter")); });
+    });
+    filterJournal("all");
+  }
+
+  var readerTicking = false;
+  function requestReaderUpdate() {
+    if (readerTicking) return;
+    readerTicking = true;
+    window.requestAnimationFrame(function () { readerTicking = false; updateReaderUI(); });
+  }
+  window.addEventListener("scroll", requestReaderUpdate, { passive: true });
+  window.addEventListener("resize", requestReaderUpdate);
+  window.addEventListener("hashchange", updateReaderUI);
+  setTimeout(updateReaderUI, 120);
 
   // Gracefully forward old single-page anchor links to their new dedicated pages.
   if (PAGE === "home" && window.location.hash) {

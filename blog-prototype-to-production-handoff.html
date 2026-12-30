@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#050b0f">
+  <title>From Prototype to Production: PCB Handoff Checklist | Celine</title>
+  <meta name="description" content="A practical PCB prototype-to-production checklist: freeze revisions, approve BOM alternates, define inspection and test, and control engineering changes.">
+  <meta property="og:title" content="From Prototype to Production: PCB Handoff Checklist | Celine">
+  <meta property="og:description" content="A practical PCB prototype-to-production checklist: freeze revisions, approve BOM alternates, define inspection and test, and control engineering changes.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preload" href="assets/fonts/NotoSansSC.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/i18n.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://celine-clin.github.io/blog-prototype-to-production-handoff.html">
+  <meta property="og:url" content="https://celine-clin.github.io/blog-prototype-to-production-handoff.html">
+  <meta property="og:site_name" content="Celine">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://celine-clin.github.io/assets/img/og-celine.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Celine — Made to be inspected. Integrated PCB and PCBA manufacturing.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="From Prototype to Production: PCB Handoff Checklist | Celine">
+  <meta name="twitter:description" content="A practical PCB prototype-to-production checklist: freeze revisions, approve BOM alternates, define inspection and test, and control engineering changes.">
+  <meta name="twitter:image" content="https://celine-clin.github.io/assets/img/og-celine.jpg">
+  <meta name="twitter:image:alt" content="Celine — Made to be inspected. Integrated PCB and PCBA manufacturing.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","@id":"https://celine-clin.github.io/blog-prototype-to-production-handoff.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://celine-clin.github.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://celine-clin.github.io/blog.html"},{"@type":"ListItem","position":3,"name":"From Prototype to Production: PCB Handoff Checklist","item":"https://celine-clin.github.io/blog-prototype-to-production-handoff.html"}]},{"@type":"BlogPosting","headline":"From Prototype to Production: PCB Handoff Checklist","description":"A practical PCB prototype-to-production checklist: freeze revisions, approve BOM alternates, define inspection and test, and control engineering changes.","datePublished":"2026-12-30","dateModified":"2026-12-30","inLanguage":"en","author":{"@type":"Organization","name":"Celine Engineering"},"publisher":{"@type":"Organization","name":"Celine"},"mainEntityOfPage":"https://celine-clin.github.io/blog-prototype-to-production-handoff.html","image":"https://celine-clin.github.io/assets/img/og-celine.jpg"}]}</script>
+</head>
+<body data-page="blog-prototype-to-production-handoff">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-arrow-ne" viewbox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></symbol>
+      <symbol id="i-arrow-right" viewbox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></symbol>
+      <symbol id="i-arrow-down" viewbox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></symbol>
+      <symbol id="i-arrow-up" viewbox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></symbol>
+      <symbol id="i-close" viewbox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></symbol>
+      <symbol id="i-left" viewbox="0 0 24 24"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></symbol>
+      <symbol id="i-right" viewbox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></symbol>
+      <symbol id="i-expand" viewbox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M21 16v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></symbol>
+      <symbol id="i-info" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"></circle><path d="M12 11v6M12 7.5h.01" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"></path></symbol>
+      <symbol id="i-star4" viewbox="0 0 24 24"><path d="M12 0c.88 7.12 4.88 11.12 12 12-7.12.88-11.12 4.88-12 12C11.12 16.88 7.12 12.88 0 12 7.12 11.12 11.12 7.12 12 0Z" fill="currentColor"></path></symbol>
+    </defs>
+  </svg>
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Celine — home" data-i18n-attr="aria-label:ui.brandHome">
+        <span class="brand-word">Celine<span class="brand-dot">.</span></span>
+      </a>
+            <nav class="primary-nav" id="primary-nav" aria-label="Main navigation" data-i18n-attr="aria-label:ui.mainNav">
+        <div class="nav-cluster">
+          <a class="nav-link" href="capabilities.html"><span class="num">01</span><span data-i18n="nav.capabilities">Capabilities</span></a>
+          <div class="nav-panel" role="group" aria-label="Capabilities index">
+            <p class="nav-panel-head"><span data-i18n="nav.indexLabel">Page index</span><b>01 / 04</b></p>
+            <a href="capabilities.html#capabilities"><span class="nav-panel-num">01</span><span data-i18n="nav.idx.cap.1">Process overview</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="capabilities.html#technical-details"><span class="nav-panel-num">02</span><span data-i18n="nav.idx.cap.2">Capability tables</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="capabilities.html#equipment-platforms"><span class="nav-panel-num">03</span><span data-i18n="nav.idx.cap.3">Equipment platforms</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="capabilities.html#surface-finishes"><span class="nav-panel-num">04</span><span data-i18n="nav.idx.cap.4">Surface finishes</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+          </div>
+        </div>
+        <div class="nav-cluster">
+          <a class="nav-link" href="process.html"><span class="num">02</span><span data-i18n="nav.process">Process</span></a>
+          <div class="nav-panel" role="group" aria-label="Process index">
+            <p class="nav-panel-head"><span data-i18n="nav.indexLabel">Page index</span><b>02 / 04</b></p>
+            <a href="process.html#process"><span class="nav-panel-num">01</span><span data-i18n="nav.idx.process.1">Five factory gates</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="process.html#process-detail-title"><span class="nav-panel-num">02</span><span data-i18n="nav.idx.process.2">Inputs &amp; handoffs</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="process.html#pre-handoff-checklist"><span class="nav-panel-num">03</span><span data-i18n="nav.idx.process.3">Pre-handoff checklist</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="process.html#process-failure-points"><span class="nav-panel-num">04</span><span data-i18n="nav.idx.process.4">Common failure points</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+          </div>
+        </div>
+        <div class="nav-cluster">
+          <a class="nav-link" href="quality.html"><span class="num">03</span><span data-i18n="nav.quality">Quality</span></a>
+          <div class="nav-panel" role="group" aria-label="Quality index">
+            <p class="nav-panel-head"><span data-i18n="nav.indexLabel">Page index</span><b>03 / 04</b></p>
+            <a href="quality.html#quality"><span class="nav-panel-num">01</span><span data-i18n="nav.idx.quality.1">Six quality gates</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="quality.html#qc-matrix-title"><span class="nav-panel-num">02</span><span data-i18n="nav.idx.quality.2">Inspection matrix</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="quality.html#capa-path"><span class="nav-panel-num">03</span><span data-i18n="nav.idx.quality.3">8D / CAPA path</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="quality.html#reported-performance"><span class="nav-panel-num">04</span><span data-i18n="nav.idx.quality.4">Reported performance</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+          </div>
+        </div>
+        <div class="nav-cluster">
+          <a class="nav-link" href="industries.html"><span class="num">04</span><span data-i18n="nav.industries">Industries</span></a>
+          <div class="nav-panel" role="group" aria-label="Industries index">
+            <p class="nav-panel-head"><span data-i18n="nav.indexLabel">Page index</span><b>04 / 06</b></p>
+            <a href="telecommunication-equipment-pcb.html"><span class="nav-panel-num">01</span><span data-i18n="industry.telecom.title">Telecommunication Equipment PCB</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="industrial-automation-control-pcb.html"><span class="nav-panel-num">02</span><span data-i18n="industry.industrial.title">Industrial Automation &amp; Control PCB</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="medical-electronics-pcb.html"><span class="nav-panel-num">03</span><span data-i18n="industry.medical.title">Medical Electronics PCB</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="iot-electronics-pcb.html"><span class="nav-panel-num">04</span><span data-i18n="industry.iot.title">IoT Electronics PCB</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="consumer-electronics-pcb.html"><span class="nav-panel-num">05</span><span data-i18n="industry.consumer.title">Consumer Electronics PCB</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="automotive-electronics-pcb.html"><span class="nav-panel-num">06</span><span data-i18n="industry.automotive.title">Automotive Electronics PCB</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+          </div>
+        </div>
+        <div class="nav-cluster">
+          <a class="nav-link" href="gallery.html"><span class="num">05</span><span data-i18n="nav.gallery">Gallery</span></a>
+          <div class="nav-panel" role="group" aria-label="Gallery index">
+            <p class="nav-panel-head"><span data-i18n="nav.indexLabel">Page index</span><b>05 / 04</b></p>
+            <a href="gallery.html#work-interra"><span class="nav-panel-num">01</span><span data-i18n="nav.idx.gallery.1">Industrial &amp; motor control</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="gallery.html#work-iot"><span class="nav-panel-num">02</span><span data-i18n="nav.idx.gallery.2">Cellular IoT &amp; RF</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="gallery.html#work-starhub"><span class="nav-panel-num">03</span><span data-i18n="nav.idx.gallery.3">Smart home &amp; audio</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="gallery.html#work-colors"><span class="nav-panel-num">04</span><span data-i18n="nav.idx.gallery.4">Bare-board finishes &amp; flex</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+          </div>
+        </div>
+        <div class="nav-cluster nav-cluster--right">
+          <a class="nav-link" href="about.html"><span class="num">06</span><span data-i18n="nav.about">About</span></a>
+          <div class="nav-panel" role="group" aria-label="About index">
+            <p class="nav-panel-head"><span data-i18n="nav.indexLabel">Page index</span><b>06 / 03</b></p>
+            <a href="about.html#about"><span class="nav-panel-num">01</span><span data-i18n="nav.idx.about.1">Our story</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="about.html#journey-title"><span class="nav-panel-num">02</span><span data-i18n="nav.idx.about.2">Milestones</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="about.html#visit-the-factory"><span class="nav-panel-num">03</span><span data-i18n="nav.idx.about.3">Visit the factory</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+          </div>
+        </div>
+        <div class="nav-cluster nav-cluster--right">
+          <a class="nav-link" href="how-it-works.html"><span class="num">07</span><span data-i18n="nav.howItWorks">How It Works</span></a>
+          <div class="nav-panel" role="group" aria-label="How It Works index">
+            <p class="nav-panel-head"><span data-i18n="nav.indexLabel">Page index</span><b>07 / 06</b></p>
+            <a href="how-it-works.html#how-inquiry"><span class="nav-panel-num">01</span><span data-i18n="how.s1.title">Inquiry</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="how-it-works.html#how-quote"><span class="nav-panel-num">02</span><span data-i18n="how.s2.title">Quote</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="how-it-works.html#how-prototype"><span class="nav-panel-num">03</span><span data-i18n="how.s3.title">Prototype</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="how-it-works.html#how-confirmation"><span class="nav-panel-num">04</span><span data-i18n="how.s4.title">Confirmation</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="how-it-works.html#how-production"><span class="nav-panel-num">05</span><span data-i18n="how.s5.title">Production</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="how-it-works.html#how-shipment"><span class="nav-panel-num">06</span><span data-i18n="how.s6.title">Shipment</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+          </div>
+        </div>
+        <div class="nav-cluster nav-cluster--right">
+          <a class="nav-link" href="faq.html"><span class="num">08</span><span data-i18n="nav.faq">FAQ</span></a>
+          <div class="nav-panel" role="group" aria-label="FAQ index">
+            <p class="nav-panel-head"><span data-i18n="nav.indexLabel">Page index</span><b>08 / 04</b></p>
+            <a href="faq.html#faq-work"><span class="nav-panel-num">01</span><span data-i18n="faq.group1.title">Working with Celine</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="faq.html#faq-files"><span class="nav-panel-num">02</span><span data-i18n="faq.group2.title">Files &amp; engineering</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="faq.html#faq-quality"><span class="nav-panel-num">03</span><span data-i18n="faq.group3.title">Quality &amp; sourcing</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="faq.html#faq-next"><span class="nav-panel-num">04</span><span data-i18n="faq.group4.title">Timing &amp; next steps</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+          </div>
+        </div>
+        <div class="nav-cluster nav-cluster--right">
+          <a class="nav-link" href="shipping.html"><span class="num">09</span><span data-i18n="nav.shipping">Shipping</span></a>
+          <div class="nav-panel" role="group" aria-label="Shipping index">
+            <p class="nav-panel-head"><span data-i18n="nav.indexLabel">Page index</span><b>09 / 04</b></p>
+            <a href="shipping.html#shipping-packaging"><span class="nav-panel-num">01</span><span data-i18n="nav.idx.shipping.1">Packaging</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="shipping.html#shipping-lead-time"><span class="nav-panel-num">02</span><span data-i18n="nav.idx.shipping.2">Lead time</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="shipping.html#shipping-freight"><span class="nav-panel-num">03</span><span data-i18n="nav.idx.shipping.3">Freight &amp; trade terms</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="shipping.html#shipping-tracking"><span class="nav-panel-num">04</span><span data-i18n="nav.idx.shipping.4">Tracking</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+          </div>
+        </div>
+
+        <a class="btn btn-primary btn-sm nav-cta" href="quote.html"><span data-i18n="nav.quote">Get a Quote</span> <svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+      </nav>
+      <div class="header-actions">
+        <div class="language-switcher">
+          <svg class="lang-globe" viewbox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3 3 4.5 6 4.5 9s-1.5 6-4.5 9c-3-3-4.5-6-4.5-9s1.5-6 4.5-9Z"></path></svg>
+          <select id="language-select" aria-label="Interface language" data-i18n-attr="aria-label:ui.language">
+            <option value="en" lang="en">English</option>
+            <option value="zh-CN" lang="zh-CN">简体中文</option>
+            <option value="es" lang="es">Español</option>
+            <option value="de" lang="de">Deutsch</option>
+          </select>
+          <svg class="lang-chevron" viewbox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+        </div>
+        <a class="btn btn-primary btn-sm header-quote" href="quote.html"><span data-i18n="nav.quote">Get a Quote</span> <svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+        <button class="menu-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="Open navigation menu" data-i18n-attr="aria-label:ui.menuOpen">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <div class="reading-progress" data-reading-progress aria-hidden="true"><span></span></div>
+    <section class="page-hero article-hero" id="top" aria-labelledby="page-title">
+      <span class="page-hero-index" aria-hidden="true">J2</span>
+      <div class="container">
+        <nav aria-label="Breadcrumb"><ol class="breadcrumbs"><li><a href="index.html" data-i18n="nav.home">Home</a></li><li><a href="blog.html" data-i18n="page.blog.title">Blog</a></li><li><span aria-current="page" data-i18n="blog.post2.shortTitle">Prototype-to-production handoff</span></li></ol></nav>
+        <p class="article-kicker"><span data-i18n="blog.tag.handoff">Prototype &amp; production</span><i></i><time datetime="2026-12-30" data-i18n="blog.post2.date">December 30, 2026</time></p>
+        <h1 class="page-hero-title" id="page-title" data-i18n="blog.post2.title">From Prototype to Production: The PCB Handoff Checklist That Prevents Rework</h1>
+        <p class="page-hero-lead" data-i18n="blog.post2.summary">A practical checklist for freezing design data, checking the BOM and test coverage, and keeping a validated prototype repeatable in production.</p>
+        <div class="article-byline"><span data-i18n="guide.byline">Celine Engineering</span><i></i><span data-i18n="blog.post2.read">8 min read</span></div>
+      </div>
+    </section>
+    <section class="section article-shell" aria-label="Article">
+      <div class="container">
+        <div class="reader-layout">
+          <aside class="reader-rail" aria-label="Article contents">
+            <div class="reader-rail-sticky">
+              <p class="eyebrow" data-i18n="blog.railLabel">IN THIS ARTICLE</p>
+              <nav class="article-toc" aria-label="Article sections">
+                <a href="#handoff-agreement" data-toc><span>01</span><b data-i18n="blog.post2.s1.title">Prototype is a test; production is an agreement</b></a>
+                <a href="#handoff-revision" data-toc><span>02</span><b data-i18n="blog.post2.s2.title">Freeze one revision</b></a>
+                <a href="#handoff-bom" data-toc><span>03</span><b data-i18n="blog.post2.s3.title">Make sourcing part of the design</b></a>
+                <a href="#handoff-test" data-toc><span>04</span><b data-i18n="blog.post2.s4.title">Agree what “good” means</b></a>
+                <a href="#handoff-change" data-toc><span>05</span><b data-i18n="blog.post2.s5.title">Plan the change from build to build</b></a>
+              </nav>
+              <a class="reader-related" href="design-guides.html"><span data-i18n="blog.railGuide">Design Guides</span><b data-i18n="blog.railGuideLabel">4-layer guide</b></a>
+            </div>
+          </aside>
+          <article class="reader-article" data-article="blog-post-2">
+            <figure class="article-figure">
+              <img src="assets/img/factory-aoi.webp" width="1200" height="674" alt="Operator reviewing a PCB at an automated optical inspection machine" decoding="async">
+              <figcaption data-i18n="blog.post2.figcaption">Inspection is only useful when the drawing, BOM and revision in front of the operator match the design you validated.</figcaption>
+            </figure>
+            <div class="article-intro">
+              <p data-i18n="blog.post2.intro1">A prototype answers questions: Does the circuit work? Does the connector fit? Is the thermal margin real? Moving to production asks different questions. Can another build repeat the same result? Can a new batch of components perform the same way? Can the factory tell whether a board is good before it reaches the next station?</p>
+              <p data-i18n="blog.post2.intro2">Rework often begins long before an operator touches the board. A BOM references a part that changed, a placement file rotates a connector, or a test limit exists only in an email thread. The handoff checklist below keeps those loose ends visible and turns prototype knowledge into a package that another build can follow.</p>
+            </div>
+            <div class="article-takeaways">
+              <p class="eyebrow" data-i18n="blog.post2.take.eyebrow">THE HANDOFF PRINCIPLE</p>
+              <h3 data-i18n="blog.post2.take.title">Write decisions down where the next person will look</h3>
+              <ul>
+                <li data-i18n="blog.post2.take1">One revision controls every fabrication and assembly file.</li>
+                <li data-i18n="blog.post2.take2">The BOM records approved manufacturers, alternates and do-not-populate parts.</li>
+                <li data-i18n="blog.post2.take3">Inspection and test limits are explicit, measurable and tied to the drawing.</li>
+                <li data-i18n="blog.post2.take4">Changes pass through a person who can say what needs to be revalidated.</li>
+              </ul>
+            </div>
+            <section class="article-section" id="handoff-agreement">
+              <p class="article-section-no">01</p>
+              <h2 data-i18n="blog.post2.s1.title">Prototype is a test; production is an agreement</h2>
+              <p data-i18n="blog.post2.s1.p1">During prototyping, it is reasonable to say “build it and let's see.” That latitude helps find problems, but it is a poor foundation for repeat orders. Before volume, write down what you learned: which components were hand-soldered, which values changed, which board revision passed the functional test, and what must never be substituted without review. That record is the real starting point for a manufacturing handoff.</p>
+              <p data-i18n="blog.post2.s1.p2">A second build should not need a private conversation with the person who assembled the first one. The approved drawing, BOM, assembly notes and test specification should carry the context. If a requirement matters—a connector keying, a firmware version, a solder-mask opening, a date code limit—put it somewhere a reviewer can check and an operator can follow.</p>
+            </section>
+            <section class="article-section" id="handoff-revision">
+              <p class="article-section-no">02</p>
+              <h2 data-i18n="blog.post2.s2.title">Freeze one revision</h2>
+              <p data-i18n="blog.post2.s2.p1">A revision number is useful only when every file agrees. Label Gerber layers, drill file, BOM, pickup/placement data, assembly drawing and firmware notes with the same rev and archive them together. Confirm that copper, mask and paste layers were exported from the same layout, that drill units are correct, and that any hand modification is already in the data—not only mentioned in chat.</p>
+              <p data-i18n="blog.post2.s2.p2">Then check the classic silent errors: a mirrored footprint, wrong connector orientation, a blocked test pad, a missing via tenting note or a component with the wrong package. Run ERC/DRC against rules that match fabrication and assembly, not software defaults. A clean report means the rules passed; it does not prove the PCB is correct. The final human review should still trace power, return paths, polarity and mechanical fit.</p>
+              <p data-i18n="blog.post2.s2.p3">Make the package easy to review. Use one file name pattern with project, board name, revision and date. Put fabrication notes on the drawing and assembly notes in a separate document where operators expect them. When a reviewer opens the folder, the files should explain themselves: what each one is, which revision it belongs to and whether it is approved for release.</p>
+            </section>
+            <section class="article-section" id="handoff-bom">
+              <p class="article-section-no">03</p>
+              <h2 data-i18n="blog.post2.s3.title">Make sourcing part of the design</h2>
+              <p data-i18n="blog.post2.s3.p1">A schematic value is not a purchasable part. The production BOM should include reference designator, quantity, manufacturer, manufacturer part number, package and placement side. Mark do-not-populate parts explicitly. State which parts may be substituted and under what tolerance, dielectric or temperature grade; for critical parts, require approval before substitution. Otherwise a sourcing decision becomes an accidental design change.</p>
+              <p data-i18n="blog.post2.s3.p2">Check availability and lifecycle early. A new, single-source or end-of-life part may be fine for a lab prototype yet become the main risk in volume. Planning an approved alternate does not guarantee supply, but it creates a clear path: if a replacement is proposed, compare critical parameters, footprint, thermal performance and test limits before it enters the next build. Ask for consigned, turnkey and partial sourcing options when you need them.</p>
+            </section>
+            <section class="article-section" id="handoff-test">
+              <p class="article-section-no">04</p>
+              <h2 data-i18n="blog.post2.s4.title">Agree what “good” means</h2>
+              <p data-i18n="blog.post2.s4.p1">Define acceptance before inspection begins. A visual workmanship standard and class, solder-mask and silkscreen criteria, thickness and finish tolerances, and any special processes belong on the drawing or in the purchase order. If AOI, X-ray, flying probe, ICT or functional test is required, say which faults or parameters each step is meant to catch and which boards need it.</p>
+              <p data-i18n="blog.post2.s4.p2">For a first production build, a first-article review is more than a photo. Compare dimensions, component values, markings, polarity, solder quality and functional results against the approved prototype. Record the measurements so later builds have a baseline. A test that simply says “pass” without saying what was measured is difficult to repeat when a new batch or supplier arrives.</p>
+              <p data-i18n="blog.post2.s4.p3">The same principle applies to firmware and programming. If a board must be flashed before functional test, record the firmware revision, programming method and any device-specific configuration. A golden sample is valuable only when its hardware revision, component population and firmware state are documented. Keep it labelled, stored safely and compared against the agreed acceptance checklist.</p>
+            </section>
+            <section class="article-section" id="handoff-change">
+              <p class="article-section-no">05</p>
+              <h2 data-i18n="blog.post2.s5.title">Plan the change from build to build</h2>
+              <p data-i18n="blog.post2.s5.p1">Give every engineering change owner: date, reason, affected documents and a person who decides if the circuit needs revalidation. A copper change may affect impedance; a laminate change may alter thickness or thermal behavior; a second-source component may shift a calibration point. Treat all three as engineering changes, not as administrative edits.</p>
+              <p data-i18n="blog.post2.s5.p2">Finally, keep the handoff short enough to use. One folder structure and one concise checklist beat a long manual nobody opens. Archive the approved package, keep one current revision, and tell the manufacturing team who may approve deviations. A repeatable product is built on that traceable line from prototype evidence to production agreement.</p>
+            </section>
+            <div class="how-cta article-cta" data-reveal>
+              <div><p class="eyebrow" data-i18n="blog.post2.cta.eyebrow">READY TO HAND OFF YOUR PROTOTYPE?</p><h2 data-i18n="blog.post2.cta.title">Give the next build a package it can follow.</h2><p data-i18n="blog.post2.cta.lead">Send the current revision, BOM, assembly notes, quantity and target delivery. We'll review what is clear and what still needs to be decided.</p></div>
+              <div class="how-cta-actions"><a class="btn btn-primary" href="quote.html"><span data-i18n="guide.cta.button">Send inquiry</span> <svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a></div>
+            </div>
+            <div class="article-footlinks"><a href="blog.html"><span data-i18n="blog.backAll">All articles</span> <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a><a href="blog-four-layer-vs-six-layer-pcb.html"><span data-i18n="blog.prevArticle">Also read: 4-layer or 6-layer?</span> <svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+    <section class="global-rail" aria-label="Capability quick reference and project toolkit">
+      <div class="container">
+        <div class="rail-top">
+          <p class="eyebrow" data-i18n="rail.eyebrow">CAPABILITY QUICK REFERENCE</p>
+          <p class="rail-note" data-i18n="rail.note">From the supplied capability profile. Final build details are confirmed at DFM and quotation.</p>
+        </div>
+        <div class="rail-grid">
+          <div class="rail-item"><strong>2–32</strong><span data-i18n="rail.layers">Layers</span></div>
+          <div class="rail-item"><strong>3/3 mil</strong><span data-i18n="rail.trace">Fine-pitch HDI trace / space</span></div>
+          <div class="rail-item"><strong>0.3 mm</strong><span data-i18n="rail.thickness">Min board thickness (HDI)</span></div>
+          <div class="rail-item"><strong>80,000 CPH</strong><span data-i18n="rail.cph">High-speed placement (ASM X4iS)</span></div>
+          <div class="rail-item"><strong>6+</strong><span data-i18n="rail.finishes">Surface finishes: ENIG, HASL, OSP, ImAg, ImSn, gold</span></div>
+          <div class="rail-item"><strong>100%</strong><span data-i18n="rail.aoi">AOI on SMT lines</span></div>
+        </div>
+        <div class="rail-links">
+          <div class="rail-link-group">
+            <span class="rail-label" data-i18n="rail.toolkit">Project toolkit</span>
+            <a href="downloads/celine-capability-statement.pdf" download><span data-i18n="resources.dl1.title">Capability Statement</span> <b>PDF</b></a>
+            <a href="downloads/celine-dfm-checklist.pdf" download><span data-i18n="resources.dl2.title">DFM Checklist</span> <b>PDF</b></a>
+            <a href="downloads/celine-bom-template.xlsx" download><span data-i18n="resources.dl3.title">BOM Template</span> <b>XLSX</b></a>
+            <a href="downloads/celine-standards-compliance-overview.pdf" download><span data-i18n="resources.dl4.title">Standards &amp; Compliance Overview</span> <b>PDF</b></a>
+            <a href="faq.html"><span data-i18n="nav.faq">FAQ</span></a>
+          </div>
+          <a class="rail-response" href="quote.html"><span data-i18n="rail.response">Have Gerber + BOM? Ask for a complimentary DFM review.</span> <svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+        </div>
+      </div>
+    </section>
+
+  <footer class="site-footer">
+    <div class="footer-mark" aria-hidden="true">CELINE</div>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="brand-word">Celine<span class="brand-dot">.</span></span>
+          <p data-i18n="footer.about">An integrated PCB and PCBA manufacturing partner. From bare board to finished assembly, we bring complex processes into one controlled, traceable chain.</p>
+          <p class="footer-tagline" data-i18n="footer.tagline">PRECISION, ENGINEERED. / Built to be inspected.</p>
+        </div>
+        <div class="footer-col">
+          <h3 data-i18n="footer.explore">EXPLORE</h3>
+          <ul>
+            <li><a href="capabilities.html" data-i18n="nav.capabilities">Capabilities</a></li>
+            <li><a href="process.html" data-i18n="nav.process">Process</a></li>
+            <li><a href="quality.html" data-i18n="nav.quality">Quality</a></li>
+            <li><a href="industries.html" data-i18n="nav.industries">Industries</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 data-i18n="footer.more">MORE</h3>
+          <ul>
+            <li><a href="gallery.html" data-i18n="footer.galleryLink">Board Gallery</a></li>
+            <li><a href="about.html" data-i18n="footer.aboutLink">About Celine</a></li>
+            <li><a href="how-it-works.html" data-i18n="nav.howItWorks">How It Works</a></li>
+            <li><a href="faq.html" data-i18n="nav.faq">FAQ</a></li>
+            <li><a href="shipping.html" data-i18n="nav.shipping">Shipping</a></li>
+            <li><a href="resources.html" data-i18n="nav.resources">Resources</a></li>
+            <li><a href="design-guides.html" data-i18n="nav.designGuides">Design Guides</a></li>
+            <li><a href="blog.html" data-i18n="nav.blog">Blog</a></li>
+            <li><a href="certifications.html" data-i18n="nav.certifications">Certifications</a></li>
+            <li><a href="quote.html" data-i18n="footer.startLink">Start a Project</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 data-i18n="footer.glance">AT A GLANCE</h3>
+          <ul>
+            <li data-i18n="footer.g1">Shenzhen · Fuyong · 45,000 m²</li>
+            <li data-i18n="footer.g2">9 SMT lines · 4 DIP lines</li>
+            <li data-i18n="footer.g3">PCB fabrication · SMT · DIP · Testing &amp; box build</li>
+            <li>IATF 16949 · ISO 9001 · UL 796</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-bottom-left">
+          <span>© 2026 Celine. All rights reserved.</span>
+          <i></i>
+          <span>SHENZHEN · FUYONG / CHINA</span>
+        </div>
+        <a class="to-top" href="#top"><span data-i18n="footer.toTop">Back to Top</span> <svg aria-hidden="true"><use href="#i-arrow-up"></use></svg></a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

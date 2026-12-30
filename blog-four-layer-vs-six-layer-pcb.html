@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#050b0f">
+  <title>4-Layer or 6-Layer PCB? A Practical Decision Guide | Celine</title>
+  <meta name="description" content="Four layers or six? Compare return paths, routing, power delivery, cost and risk—and know when an extra pair of layers earns its place.">
+  <meta property="og:title" content="4-Layer or 6-Layer PCB? A Practical Decision Guide | Celine">
+  <meta property="og:description" content="Four layers or six? Compare return paths, routing, power delivery, cost and risk—and know when an extra pair of layers earns its place.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preload" href="assets/fonts/NotoSansSC.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/i18n.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://celine-clin.github.io/blog-four-layer-vs-six-layer-pcb.html">
+  <meta property="og:url" content="https://celine-clin.github.io/blog-four-layer-vs-six-layer-pcb.html">
+  <meta property="og:site_name" content="Celine">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://celine-clin.github.io/assets/img/og-celine.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Celine — Made to be inspected. Integrated PCB and PCBA manufacturing.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="4-Layer or 6-Layer PCB? A Practical Decision Guide | Celine">
+  <meta name="twitter:description" content="Four layers or six? Compare return paths, routing, power delivery, cost and risk—and know when an extra pair of layers earns its place.">
+  <meta name="twitter:image" content="https://celine-clin.github.io/assets/img/og-celine.jpg">
+  <meta name="twitter:image:alt" content="Celine — Made to be inspected. Integrated PCB and PCBA manufacturing.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","@id":"https://celine-clin.github.io/blog-four-layer-vs-six-layer-pcb.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://celine-clin.github.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://celine-clin.github.io/blog.html"},{"@type":"ListItem","position":3,"name":"4-Layer or 6-Layer PCB? A Practical Decision Guide","item":"https://celine-clin.github.io/blog-four-layer-vs-six-layer-pcb.html"}]},{"@type":"BlogPosting","headline":"4-Layer or 6-Layer PCB? A Practical Decision Guide","description":"Four layers or six? Compare return paths, routing, power delivery, cost and risk—and know when an extra pair of layers earns its place.","datePublished":"2026-12-23","dateModified":"2026-12-30","inLanguage":"en","author":{"@type":"Organization","name":"Celine Engineering"},"publisher":{"@type":"Organization","name":"Celine"},"mainEntityOfPage":"https://celine-clin.github.io/blog-four-layer-vs-six-layer-pcb.html","image":"https://celine-clin.github.io/assets/img/og-celine.jpg"}]}</script>
+</head>
+<body data-page="blog-four-layer-vs-six-layer-pcb">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-arrow-ne" viewbox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></symbol>
+      <symbol id="i-arrow-right" viewbox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></symbol>
+      <symbol id="i-arrow-down" viewbox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></symbol>
+      <symbol id="i-arrow-up" viewbox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></symbol>
+      <symbol id="i-close" viewbox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></symbol>
+      <symbol id="i-left" viewbox="0 0 24 24"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></symbol>
+      <symbol id="i-right" viewbox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></symbol>
+      <symbol id="i-expand" viewbox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M21 16v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></symbol>
+      <symbol id="i-info" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"></circle><path d="M12 11v6M12 7.5h.01" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"></path></symbol>
+      <symbol id="i-star4" viewbox="0 0 24 24"><path d="M12 0c.88 7.12 4.88 11.12 12 12-7.12.88-11.12 4.88-12 12C11.12 16.88 7.12 12.88 0 12 7.12 11.12 11.12 7.12 12 0Z" fill="currentColor"></path></symbol>
+    </defs>
+  </svg>
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Celine — home" data-i18n-attr="aria-label:ui.brandHome">
+        <span class="brand-word">Celine<span class="brand-dot">.</span></span>
+      </a>
+            <nav class="primary-nav" id="primary-nav" aria-label="Main navigation" data-i18n-attr="aria-label:ui.mainNav">
+        <div class="nav-cluster">
+          <a class="nav-link" href="capabilities.html"><span class="num">01</span><span data-i18n="nav.capabilities">Capabilities</span></a>
+          <div class="nav-panel" role="group" aria-label="Capabilities index">
+            <p class="nav-panel-head"><span data-i18n="nav.indexLabel">Page index</span><b>01 / 04</b></p>
+            <a href="capabilities.html#capabilities"><span class="nav-panel-num">01</span><span data-i18n="nav.idx.cap.1">Process overview</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="capabilities.html#technical-details"><span class="nav-panel-num">02</span><span data-i18n="nav.idx.cap.2">Capability tables</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="capabilities.html#equipment-platforms"><span class="nav-panel-num">03</span><span data-i18n="nav.idx.cap.3">Equipment platforms</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="capabilities.html#surface-finishes"><span class="nav-panel-num">04</span><span data-i18n="nav.idx.cap.4">Surface finishes</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+          </div>
+        </div>
+        <div class="nav-cluster">
+          <a class="nav-link" href="process.html"><span class="num">02</span><span data-i18n="nav.process">Process</span></a>
+          <div class="nav-panel" role="group" aria-label="Process index">
+            <p class="nav-panel-head"><span data-i18n="nav.indexLabel">Page index</span><b>02 / 04</b></p>
+            <a href="process.html#process"><span class="nav-panel-num">01</span><span data-i18n="nav.idx.process.1">Five factory gates</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="process.html#process-detail-title"><span class="nav-panel-num">02</span><span data-i18n="nav.idx.process.2">Inputs &amp; handoffs</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="process.html#pre-handoff-checklist"><span class="nav-panel-num">03</span><span data-i18n="nav.idx.process.3">Pre-handoff checklist</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="process.html#process-failure-points"><span class="nav-panel-num">04</span><span data-i18n="nav.idx.process.4">Common failure points</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+          </div>
+        </div>
+        <div class="nav-cluster">
+          <a class="nav-link" href="quality.html"><span class="num">03</span><span data-i18n="nav.quality">Quality</span></a>
+          <div class="nav-panel" role="group" aria-label="Quality index">
+            <p class="nav-panel-head"><span data-i18n="nav.indexLabel">Page index</span><b>03 / 04</b></p>
+            <a href="quality.html#quality"><span class="nav-panel-num">01</span><span data-i18n="nav.idx.quality.1">Six quality gates</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="quality.html#qc-matrix-title"><span class="nav-panel-num">02</span><span data-i18n="nav.idx.quality.2">Inspection matrix</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="quality.html#capa-path"><span class="nav-panel-num">03</span><span data-i18n="nav.idx.quality.3">8D / CAPA path</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="quality.html#reported-performance"><span class="nav-panel-num">04</span><span data-i18n="nav.idx.quality.4">Reported performance</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+          </div>
+        </div>
+        <div class="nav-cluster">
+          <a class="nav-link" href="industries.html"><span class="num">04</span><span data-i18n="nav.industries">Industries</span></a>
+          <div class="nav-panel" role="group" aria-label="Industries index">
+            <p class="nav-panel-head"><span data-i18n="nav.indexLabel">Page index</span><b>04 / 06</b></p>
+            <a href="telecommunication-equipment-pcb.html"><span class="nav-panel-num">01</span><span data-i18n="industry.telecom.title">Telecommunication Equipment PCB</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="industrial-automation-control-pcb.html"><span class="nav-panel-num">02</span><span data-i18n="industry.industrial.title">Industrial Automation &amp; Control PCB</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="medical-electronics-pcb.html"><span class="nav-panel-num">03</span><span data-i18n="industry.medical.title">Medical Electronics PCB</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="iot-electronics-pcb.html"><span class="nav-panel-num">04</span><span data-i18n="industry.iot.title">IoT Electronics PCB</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="consumer-electronics-pcb.html"><span class="nav-panel-num">05</span><span data-i18n="industry.consumer.title">Consumer Electronics PCB</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="automotive-electronics-pcb.html"><span class="nav-panel-num">06</span><span data-i18n="industry.automotive.title">Automotive Electronics PCB</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+          </div>
+        </div>
+        <div class="nav-cluster">
+          <a class="nav-link" href="gallery.html"><span class="num">05</span><span data-i18n="nav.gallery">Gallery</span></a>
+          <div class="nav-panel" role="group" aria-label="Gallery index">
+            <p class="nav-panel-head"><span data-i18n="nav.indexLabel">Page index</span><b>05 / 04</b></p>
+            <a href="gallery.html#work-interra"><span class="nav-panel-num">01</span><span data-i18n="nav.idx.gallery.1">Industrial &amp; motor control</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="gallery.html#work-iot"><span class="nav-panel-num">02</span><span data-i18n="nav.idx.gallery.2">Cellular IoT &amp; RF</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="gallery.html#work-starhub"><span class="nav-panel-num">03</span><span data-i18n="nav.idx.gallery.3">Smart home &amp; audio</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="gallery.html#work-colors"><span class="nav-panel-num">04</span><span data-i18n="nav.idx.gallery.4">Bare-board finishes &amp; flex</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+          </div>
+        </div>
+        <div class="nav-cluster nav-cluster--right">
+          <a class="nav-link" href="about.html"><span class="num">06</span><span data-i18n="nav.about">About</span></a>
+          <div class="nav-panel" role="group" aria-label="About index">
+            <p class="nav-panel-head"><span data-i18n="nav.indexLabel">Page index</span><b>06 / 03</b></p>
+            <a href="about.html#about"><span class="nav-panel-num">01</span><span data-i18n="nav.idx.about.1">Our story</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="about.html#journey-title"><span class="nav-panel-num">02</span><span data-i18n="nav.idx.about.2">Milestones</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="about.html#visit-the-factory"><span class="nav-panel-num">03</span><span data-i18n="nav.idx.about.3">Visit the factory</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+          </div>
+        </div>
+        <div class="nav-cluster nav-cluster--right">
+          <a class="nav-link" href="how-it-works.html"><span class="num">07</span><span data-i18n="nav.howItWorks">How It Works</span></a>
+          <div class="nav-panel" role="group" aria-label="How It Works index">
+            <p class="nav-panel-head"><span data-i18n="nav.indexLabel">Page index</span><b>07 / 06</b></p>
+            <a href="how-it-works.html#how-inquiry"><span class="nav-panel-num">01</span><span data-i18n="how.s1.title">Inquiry</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="how-it-works.html#how-quote"><span class="nav-panel-num">02</span><span data-i18n="how.s2.title">Quote</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="how-it-works.html#how-prototype"><span class="nav-panel-num">03</span><span data-i18n="how.s3.title">Prototype</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="how-it-works.html#how-confirmation"><span class="nav-panel-num">04</span><span data-i18n="how.s4.title">Confirmation</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="how-it-works.html#how-production"><span class="nav-panel-num">05</span><span data-i18n="how.s5.title">Production</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="how-it-works.html#how-shipment"><span class="nav-panel-num">06</span><span data-i18n="how.s6.title">Shipment</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+          </div>
+        </div>
+        <div class="nav-cluster nav-cluster--right">
+          <a class="nav-link" href="faq.html"><span class="num">08</span><span data-i18n="nav.faq">FAQ</span></a>
+          <div class="nav-panel" role="group" aria-label="FAQ index">
+            <p class="nav-panel-head"><span data-i18n="nav.indexLabel">Page index</span><b>08 / 04</b></p>
+            <a href="faq.html#faq-work"><span class="nav-panel-num">01</span><span data-i18n="faq.group1.title">Working with Celine</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="faq.html#faq-files"><span class="nav-panel-num">02</span><span data-i18n="faq.group2.title">Files &amp; engineering</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="faq.html#faq-quality"><span class="nav-panel-num">03</span><span data-i18n="faq.group3.title">Quality &amp; sourcing</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="faq.html#faq-next"><span class="nav-panel-num">04</span><span data-i18n="faq.group4.title">Timing &amp; next steps</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+          </div>
+        </div>
+        <div class="nav-cluster nav-cluster--right">
+          <a class="nav-link" href="shipping.html"><span class="num">09</span><span data-i18n="nav.shipping">Shipping</span></a>
+          <div class="nav-panel" role="group" aria-label="Shipping index">
+            <p class="nav-panel-head"><span data-i18n="nav.indexLabel">Page index</span><b>09 / 04</b></p>
+            <a href="shipping.html#shipping-packaging"><span class="nav-panel-num">01</span><span data-i18n="nav.idx.shipping.1">Packaging</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="shipping.html#shipping-lead-time"><span class="nav-panel-num">02</span><span data-i18n="nav.idx.shipping.2">Lead time</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="shipping.html#shipping-freight"><span class="nav-panel-num">03</span><span data-i18n="nav.idx.shipping.3">Freight &amp; trade terms</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+            <a href="shipping.html#shipping-tracking"><span class="nav-panel-num">04</span><span data-i18n="nav.idx.shipping.4">Tracking</span><svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+          </div>
+        </div>
+
+        <a class="btn btn-primary btn-sm nav-cta" href="quote.html"><span data-i18n="nav.quote">Get a Quote</span> <svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+      </nav>
+      <div class="header-actions">
+        <div class="language-switcher">
+          <svg class="lang-globe" viewbox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3 3 4.5 6 4.5 9s-1.5 6-4.5 9c-3-3-4.5-6-4.5-9s1.5-6 4.5-9Z"></path></svg>
+          <select id="language-select" aria-label="Interface language" data-i18n-attr="aria-label:ui.language">
+            <option value="en" lang="en">English</option>
+            <option value="zh-CN" lang="zh-CN">简体中文</option>
+            <option value="es" lang="es">Español</option>
+            <option value="de" lang="de">Deutsch</option>
+          </select>
+          <svg class="lang-chevron" viewbox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+        </div>
+        <a class="btn btn-primary btn-sm header-quote" href="quote.html"><span data-i18n="nav.quote">Get a Quote</span> <svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+        <button class="menu-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="Open navigation menu" data-i18n-attr="aria-label:ui.menuOpen">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <div class="reading-progress" data-reading-progress aria-hidden="true"><span></span></div>
+    <section class="page-hero article-hero" id="top" aria-labelledby="page-title">
+      <span class="page-hero-index" aria-hidden="true">J1</span>
+      <div class="container">
+        <nav aria-label="Breadcrumb"><ol class="breadcrumbs"><li><a href="index.html" data-i18n="nav.home">Home</a></li><li><a href="blog.html" data-i18n="page.blog.title">Blog</a></li><li><span aria-current="page" data-i18n="blog.post1.shortTitle">4-layer or 6-layer PCB?</span></li></ol></nav>
+        <p class="article-kicker"><span data-i18n="blog.tag.design">Design strategy</span><i></i><time datetime="2026-12-23" data-i18n="blog.post1.date">December 23, 2026</time></p>
+        <h1 class="page-hero-title" id="page-title" data-i18n="blog.post1.title">4-Layer or 6-Layer PCB? A Practical Decision Guide</h1>
+        <p class="page-hero-lead" data-i18n="blog.post1.summary">Four layers are enough for many boards—until they are not. How to judge when an extra pair of layers earns its cost.</p>
+        <div class="article-byline"><span data-i18n="guide.byline">Celine Engineering</span><i></i><span data-i18n="blog.post1.read">7 min read</span></div>
+      </div>
+    </section>
+    <section class="section article-shell" aria-label="Article">
+      <div class="container">
+        <div class="reader-layout">
+          <aside class="reader-rail" aria-label="Article contents">
+            <div class="reader-rail-sticky">
+              <p class="eyebrow" data-i18n="blog.railLabel">IN THIS ARTICLE</p>
+              <nav class="article-toc" aria-label="Article sections">
+                <a href="#layers-constraints" data-toc><span>01</span><b data-i18n="blog.post1.s1.title">Start with the constraints</b></a>
+                <a href="#layers-four" data-toc><span>02</span><b data-i18n="blog.post1.s2.title">What four layers do well</b></a>
+                <a href="#layers-six" data-toc><span>03</span><b data-i18n="blog.post1.s3.title">When six layers earn their place</b></a>
+                <a href="#layers-cost" data-toc><span>04</span><b data-i18n="blog.post1.s4.title">Compare total cost and risk</b></a>
+                <a href="#layers-decide" data-toc><span>05</span><b data-i18n="blog.post1.s5.title">Decide before fanout</b></a>
+              </nav>
+              <a class="reader-related" href="design-guides.html"><span data-i18n="blog.railGuide">Design Guides</span><b data-i18n="blog.railGuideLabel">4-layer guide</b></a>
+            </div>
+          </aside>
+          <article class="reader-article" data-article="blog-post-1">
+            <figure class="article-figure">
+              <img src="assets/img/work-ti-black.webp" width="1192" height="730" alt="Black TI AM3359 industrial communication board with connectors and a communication module" decoding="async">
+              <figcaption data-i18n="blog.post1.figcaption">The right layer count is the one that serves the circuit: return paths, routing channels, power delivery and thermal path all share the same stackup.</figcaption>
+            </figure>
+            <div class="article-intro">
+              <p data-i18n="blog.post1.intro1">Layer count is one of the earliest and hardest-to-change decisions in a PCB project. Four layers may be a sensible default; six may look like a safe upgrade. Neither number describes performance by itself. What matters is how well the layers supply clean references, enough routing channels, power distribution and thermal paths for this circuit.</p>
+              <p data-i18n="blog.post1.intro2">This guide compares the two as engineering strategies rather than a price table. The right choice depends on signal edges, power integrity, package pitch, dielectric thickness, assembly complexity and how long the product must remain in production.</p>
+            </div>
+            <section class="article-section" id="layers-constraints">
+              <p class="article-section-no">01</p>
+              <h2 data-i18n="blog.post1.s1.title">Start with the constraints</h2>
+              <p data-i18n="blog.post1.s1.p1">Write down the fastest edge rate, not just the clock frequency. Rise time matters because fast edges make return-current paths and via transitions behave like transmission lines. Then add supply rails and their currents, maximum board height, connector positions, heat sources, package pitch, layer-specific impedance targets and any EMC or isolation requirement. These facts reveal what each layer must do.</p>
+              <p data-i18n="blog.post1.s1.p2">Two layers can work when routing is modest and a ground pour gives every signal a short return. Four layers become attractive when you need a continuous ground reference, a separate power layer, easier escape from a medium-pin-count package, or predictable impedance across a bus. If your list already includes many rails, dense BGA fanout or several impedance-controlled interfaces, a four-layer board may be asked to do too much.</p>
+            </section>
+            <section class="article-section" id="layers-four">
+              <p class="article-section-no">02</p>
+              <h2 data-i18n="blog.post1.s2.title">What four layers do well</h2>
+              <p data-i18n="blog.post1.s2.p1">A familiar four-layer arrangement is signal / ground / power / signal. It gives most designers two routing layers beside inner planes, a solid ground for return current and a practical power distribution layer. Microcontrollers, industrial I/O, sensor front ends, automotive control modules and power-control boards often fit this pattern—provided electrical and thermal margins are checked properly.</p>
+              <p data-i18n="blog.post1.s2.p2">The strength is not simply “two more layers”. It is the relationship between layers. An outer trace tightly coupled to the ground plane below behaves more predictably than a trace on a board with a broken return. The arrangement also lets you assign noisy switching currents to short loops near the power input and keep sensitive signals over quieter copper. Use that control deliberately: maintain plane continuity, give critical nets nearby return vias and do not treat a split plane as an insulating wall.</p>
+              <p data-i18n="blog.post1.s2.p3">A practical way to decide is to draw the current paths. Mark every supply input and return, every high-speed or clock-like net, and every connector that carries signals off-board. If those paths demand different planes or conflict in the same area, four layers may still work with careful partitioning—but the drawing shows you why. If the marks cover more than two routing layers or need three separate voltage islands, six layers becomes a serious candidate.</p>
+              <div class="article-callout"><span data-i18n="blog.callout.label">FIELD NOTE</span><p data-i18n="blog.post1.callout">A four-layer board with a well-managed ground reference can outperform a six-layer board whose stackup was never tied to the layout.</p></div>
+            </section>
+            <section class="article-section" id="layers-six">
+              <p class="article-section-no">03</p>
+              <h2 data-i18n="blog.post1.s3.title">When six layers earn their place</h2>
+              <p data-i18n="blog.post1.s3.p1">Six layers give more freedom to separate routing, ground and power. That can help when several high-speed buses need reference planes, when a large BGA needs more escape channels, or when analog, digital and switching power sections must coexist on one crowded board. Extra inner layers can also make room for more than one power domain without asking a single plane to serve incompatible currents.</p>
+              <p data-i18n="blog.post1.s3.p2">More layers are not a free fix. A poor pinout, missing return vias or an unplanned split will still cause trouble on an eight-layer board. Six layers also mean more copper and dielectric to buy, more drill and lamination steps to control, and more opportunities for stackup asymmetry. If the only goal is to avoid cleaning up placement or checking reference paths, adding layers can turn a simple problem into a longer, more expensive one.</p>
+            </section>
+            <section class="article-section" id="layers-cost">
+              <p class="article-section-no">04</p>
+              <h2 data-i18n="blog.post1.s4.title">Compare total cost and risk</h2>
+              <p data-i18n="blog.post1.s4.p1">Start with the bare-board quotation, but do not stop there. A six-layer build typically consumes more laminate, drill time and process steps. It may also change impedance widths, via size, lead time and minimum quantity. On the other hand, a four-layer board that must be re-spun because of crosstalk or an impossible fanout is expensive in engineering time, missed milestones and lost confidence.</p>
+              <p data-i18n="blog.post1.s4.p2">Ask your fabricator to quote both options with the same dimensions, finish, solder mask, delivery target and testing assumptions. Then compare failure risk: which option removes a real bottleneck, and which simply moves uncertainty somewhere else? If a four-layer board is adequate for a first prototype, you can validate the circuit and revisit layer count for volume only after measured performance and real component availability are known.</p>
+              <p data-i18n="blog.post1.s4.p3">It also helps to separate the prototype question from the production question. A prototype is trying to prove electrical function and mechanical fit; a production board must also be repeatable, testable and sourceable. A four-layer prototype can validate the circuit before committing to a more complex volume stackup. Document what you learned so the second decision rests on measurements instead of assumptions.</p>
+            </section>
+            <section class="article-section" id="layers-decide">
+              <p class="article-section-no">05</p>
+              <h2 data-i18n="blog.post1.s5.title">Decide before fanout</h2>
+              <p data-i18n="blog.post1.s5.p1">Choose a stackup early enough to affect pin swaps, decoupling placement, via strategy and connector orientation. A stackup chosen after routing usually forces compromises onto traces that are already fixed. Draw the layer roles on one page and review them with the schematic and floor plan: where does each high-speed bus reference? Where does each motor or switching stage return? Which plane changes are allowed near the edge of the board?</p>
+              <p data-i18n="blog.post1.s5.p2">When the answers are clear, the layer count usually becomes obvious. If you are still undecided, build a short list and send it with the Gerber, schematic notes and BOM. A fabricator's DFM review cannot replace your circuit design, but it can point out where a chosen stackup makes manufacture harder or more expensive—before you commit to a build.</p>
+            </section>
+            <div class="how-cta article-cta" data-reveal>
+              <div><p class="eyebrow" data-i18n="blog.post1.cta.eyebrow">STILL WEIGHING FOUR AGAINST SIX?</p><h2 data-i18n="blog.post1.cta.title">Put the two options beside your actual design.</h2><p data-i18n="blog.post1.cta.lead">Share the Gerber, stackup notes, quantity and target delivery. We'll help you see which questions need an answer before the next build.</p></div>
+              <div class="how-cta-actions"><a class="btn btn-primary" href="quote.html"><span data-i18n="guide.cta.button">Send inquiry</span> <svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a></div>
+            </div>
+            <div class="article-footlinks"><a href="blog.html"><span data-i18n="blog.backAll">All articles</span> <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a><a href="design-guides.html"><span data-i18n="blog.nextGuide">Next: 4-layer Design Guide</span> <svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+    <section class="global-rail" aria-label="Capability quick reference and project toolkit">
+      <div class="container">
+        <div class="rail-top">
+          <p class="eyebrow" data-i18n="rail.eyebrow">CAPABILITY QUICK REFERENCE</p>
+          <p class="rail-note" data-i18n="rail.note">From the supplied capability profile. Final build details are confirmed at DFM and quotation.</p>
+        </div>
+        <div class="rail-grid">
+          <div class="rail-item"><strong>2–32</strong><span data-i18n="rail.layers">Layers</span></div>
+          <div class="rail-item"><strong>3/3 mil</strong><span data-i18n="rail.trace">Fine-pitch HDI trace / space</span></div>
+          <div class="rail-item"><strong>0.3 mm</strong><span data-i18n="rail.thickness">Min board thickness (HDI)</span></div>
+          <div class="rail-item"><strong>80,000 CPH</strong><span data-i18n="rail.cph">High-speed placement (ASM X4iS)</span></div>
+          <div class="rail-item"><strong>6+</strong><span data-i18n="rail.finishes">Surface finishes: ENIG, HASL, OSP, ImAg, ImSn, gold</span></div>
+          <div class="rail-item"><strong>100%</strong><span data-i18n="rail.aoi">AOI on SMT lines</span></div>
+        </div>
+        <div class="rail-links">
+          <div class="rail-link-group">
+            <span class="rail-label" data-i18n="rail.toolkit">Project toolkit</span>
+            <a href="downloads/celine-capability-statement.pdf" download><span data-i18n="resources.dl1.title">Capability Statement</span> <b>PDF</b></a>
+            <a href="downloads/celine-dfm-checklist.pdf" download><span data-i18n="resources.dl2.title">DFM Checklist</span> <b>PDF</b></a>
+            <a href="downloads/celine-bom-template.xlsx" download><span data-i18n="resources.dl3.title">BOM Template</span> <b>XLSX</b></a>
+            <a href="downloads/celine-standards-compliance-overview.pdf" download><span data-i18n="resources.dl4.title">Standards &amp; Compliance Overview</span> <b>PDF</b></a>
+            <a href="faq.html"><span data-i18n="nav.faq">FAQ</span></a>
+          </div>
+          <a class="rail-response" href="quote.html"><span data-i18n="rail.response">Have Gerber + BOM? Ask for a complimentary DFM review.</span> <svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+        </div>
+      </div>
+    </section>
+
+  <footer class="site-footer">
+    <div class="footer-mark" aria-hidden="true">CELINE</div>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="brand-word">Celine<span class="brand-dot">.</span></span>
+          <p data-i18n="footer.about">An integrated PCB and PCBA manufacturing partner. From bare board to finished assembly, we bring complex processes into one controlled, traceable chain.</p>
+          <p class="footer-tagline" data-i18n="footer.tagline">PRECISION, ENGINEERED. / Built to be inspected.</p>
+        </div>
+        <div class="footer-col">
+          <h3 data-i18n="footer.explore">EXPLORE</h3>
+          <ul>
+            <li><a href="capabilities.html" data-i18n="nav.capabilities">Capabilities</a></li>
+            <li><a href="process.html" data-i18n="nav.process">Process</a></li>
+            <li><a href="quality.html" data-i18n="nav.quality">Quality</a></li>
+            <li><a href="industries.html" data-i18n="nav.industries">Industries</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 data-i18n="footer.more">MORE</h3>
+          <ul>
+            <li><a href="gallery.html" data-i18n="footer.galleryLink">Board Gallery</a></li>
+            <li><a href="about.html" data-i18n="footer.aboutLink">About Celine</a></li>
+            <li><a href="how-it-works.html" data-i18n="nav.howItWorks">How It Works</a></li>
+            <li><a href="faq.html" data-i18n="nav.faq">FAQ</a></li>
+            <li><a href="shipping.html" data-i18n="nav.shipping">Shipping</a></li>
+            <li><a href="resources.html" data-i18n="nav.resources">Resources</a></li>
+            <li><a href="design-guides.html" data-i18n="nav.designGuides">Design Guides</a></li>
+            <li><a href="blog.html" data-i18n="nav.blog">Blog</a></li>
+            <li><a href="certifications.html" data-i18n="nav.certifications">Certifications</a></li>
+            <li><a href="quote.html" data-i18n="footer.startLink">Start a Project</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 data-i18n="footer.glance">AT A GLANCE</h3>
+          <ul>
+            <li data-i18n="footer.g1">Shenzhen · Fuyong · 45,000 m²</li>
+            <li data-i18n="footer.g2">9 SMT lines · 4 DIP lines</li>
+            <li data-i18n="footer.g3">PCB fabrication · SMT · DIP · Testing &amp; box build</li>
+            <li>IATF 16949 · ISO 9001 · UL 796</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-bottom-left">
+          <span>© 2026 Celine. All rights reserved.</span>
+          <i></i>
+          <span>SHENZHEN · FUYONG / CHINA</span>
+        </div>
+        <a class="to-top" href="#top"><span data-i18n="footer.toTop">Back to Top</span> <svg aria-hidden="true"><use href="#i-arrow-up"></use></svg></a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

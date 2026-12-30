@@ -1,17 +1,17 @@
 # Celine 官网（深空光刻 / Dark Fab）
 
-英文默认、可切换语言的 B2B 官网，基于选定风格卡 **B · 深空光刻** 实现。**线上是轻量的多页静态版**：GitHub Pages 根地址直接提供 `site/` 的十九份 HTML，CSS、JS、字体和图片按需加载。`Celine.html` 保留为 19 视图单文件离线备份，不再作为线上入口，避免用户每次先下载整包才看到首页。
+英文默认、可切换语言的 B2B 官网，基于选定风格卡 **B · 深空光刻** 实现。**线上是轻量的多页静态版**：GitHub Pages 根地址直接提供 `site/` 的二十三份 HTML，CSS、JS、字体和图片按需加载。`Celine.html` 保留为 23 视图单文件离线备份，不再作为线上入口，避免用户每次先下载整包才看到首页。
 
 ## 线上地址
 
 - **正式站点（GitHub Pages）：** https://celine-clin.github.io/
 - **GitHub 仓库：** https://github.com/Celine-clin/celine-clin.github.io
-- **部署方式：** `main` 分支根目录直接放 `site/` 的静态多页源码（19 个 HTML、`assets/`、`downloads/`、`robots.txt`、`sitemap.xml`），另有 `.nojekyll`、项目 `README.md`；GitHub Pages 自动构建，HTTPS 已启用。旧 `?page=` 分享链接由根 `index.html` 最前面的 `hosted-route-shim` 脚本转到对应的 `.html` 页面（保留 `lang` 与 `#hash`）；离线单文件在构建时会剥掉这个 shim。
+- **部署方式：** `main` 分支根目录直接放 `site/` 的静态多页源码（23 个 HTML、`assets/`、`downloads/`、`robots.txt`、`sitemap.xml`），另有 `.nojekyll`、项目 `README.md`；GitHub Pages 自动构建，HTTPS 已启用。旧 `?page=` 分享链接由根 `index.html` 最前面的 `hosted-route-shim` 脚本转到对应的 `.html` 页面（保留 `lang` 与 `#hash`）；离线单文件在构建时会剥掉这个 shim。
 
 ## 立即查看
 
 - 在线访问：https://celine-clin.github.io/ （轻量多页首页；例如 `/shipping.html`、`/quote.html` 或兼容的 `/?page=shipping`、`/?page=quote`）
-- **离线单文件备份：** [Celine.html](Celine.html)（约 7.23 MB，双击即可离线打开；19 个页面视图、4 种语言、CSS/JS/字体/图片/下载文件全部内嵌）
+- **离线单文件备份：** [Celine.html](Celine.html)（约 8.24 MB，双击即可离线打开；23 个页面视图、4 种语言、CSS/JS/字体/图片/下载文件全部内嵌）
 - 多页本地预览：在 `site/` 启动静态服务（例如 `python -m http.server 4173 --directory site`），然后访问 `http://127.0.0.1:4173/`；这就是当前线上的同款轻量结构。
 - 英文桌面预览：[previews/celine-desktop-hero.png](previews/celine-desktop-hero.png)、[previews/celine-desktop-full.png](previews/celine-desktop-full.png)
 - 英文移动端预览：[previews/celine-mobile-hero.png](previews/celine-mobile-hero.png)、[previews/celine-mobile-full.png](previews/celine-mobile-full.png)
@@ -23,10 +23,12 @@
 - **2026-12-26 线上加载修复验证：** 轻量多页与原单文件离线路由回归 **20 项通过、0 失败**；覆盖 13 个旧 `?page=` 兼容跳转、保留 `lang` + `hash`、旧 `contact` 转 `quote`、未知 page 留在首页、`Celine.html` 不被宿主 shim 重定向。真实 Chrome 冷缓存实测线上最终版：旧 `/?page=shipping` 与 `/?page=quote` 分别跳到 `/shipping.html`、`/quote.html`，约 **1.4 秒**已 parsed/DOM interactive 并读出正确 H1；全部资源约 **24.6–25.3 秒** complete（约435 KB传输，最大是282 KB Noto字体但 `font-display: swap` 不阻塞文字显示）；原单文件 6.2 MB（gzip 4.4 MB）在 40 秒内只下到 0.4–0.9 MB、无法完整打开。
 - **2026-12-29 Day-3 最终预览（六行业 v2）：** [Industries We Serve 桌面整页](previews/industries-desktop-full.png)、[手机整页](previews/industries-mobile-full.png)、[Industries 下拉索引](previews/nav-industries-dropdown.png)；六个子页各有 `previews/<slug>-desktop-full.png` 与 `*-mobile-full.png`。最终六张无水印裁切图核对表：[day3-clean-images-check.jpg](previews/day3-clean-images-check.jpg)。
 - **2026-12-29 Day-3 最终浏览器回归（六行业 v2）：** [previews/site-day3-qa.json](previews/site-day3-qa.json) 共 **132 项通过、0 失败、0 未捕获异常**。覆盖六卡片/六子页、6张1600×800无水印派生图、四语言、响应式、手机懒加载、hosted-shim 新6路由与旧3路由退休、19个单文件路由等。
+- **2026-12-30 Day-4 新增预览：** [Design Guides 桌面首屏](previews/design-guides-desktop-top.png)、[设计指南桌面整页](previews/design-guides-desktop-full.png)、[设计指南手机整页](previews/design-guides-mobile-full.png)、[Blog 桌面整页](previews/blog-desktop-full.png)、[Blog 手机整页](previews/blog-mobile-full.png)、[4层/6层文章桌面整页](previews/blog-four-layer-vs-six-layer-pcb-desktop-full.png)、[原型转量产文章桌面整页](previews/blog-prototype-to-production-handoff-desktop-full.png)、[原型转量产文章手机整页](previews/blog-prototype-to-production-handoff-mobile-full.png)。
+- **2026-12-30 Day-4 浏览器回归：** [previews/site-day4-qa.json](previews/site-day4-qa.json) 共 **89 项通过、0 失败、0 未捕获异常**。覆盖长文长度/章节、叠层选择器点击与方向键、8项清单勾选/完成/重置、TOC 点击与滚动进度、Blog 分类筛选、中文全文、23 页面 smoke、hosted-shim 新4路由、23 单文件路由等。
 - 当前线上同版源码压缩包：[Celine-Website.zip](Celine-Website.zip)
 - Claude SEO 初筛报告：[seo-audit/CLAUDE-SEO-AUDIT.md](seo-audit/CLAUDE-SEO-AUDIT.md)、[部署后修复记录](seo-audit/POST-FIX-NOTES.md)；豆包建议数据核对：[seo-audit/DOUBAO-DATA-REVIEW.md](seo-audit/DOUBAO-DATA-REVIEW.md)
 
-## 19 个页面与多页源码
+## 23 个页面与多页源码
 
 | 页面视图 | `site/` 源码文件 | 内容 |
 |---|---|---|
@@ -49,12 +51,16 @@
 | Resources | `resources.html` | 4 个真实可下载资源、5 篇工程指南、5 条 FAQ、HDI / ENIG / AOI / ICT / DIP 术语表 |
 | Standards & Certifications | `certifications.html` | 六项标准解读、需要核实的证书范围、对素材中历史扫描件的诚实说明 |
 | Get a Quote | `quote.html` | 一页式报价表单：数量、层数、板卡尺寸、板厚、表面处理、目标交期、Gerber 文件状态、邮箱为必填；另保留项目类型、元件采购、测试、附件名、摘要与双通道提交 |
+| Design Guides | `design-guides.html` | 大标题 Design Guides + 1 篇长文（H2/H3 五章节，约1380词）+ 左侧目录/阅读进度 + 交互式叠层选择器 + 8项本地预检清单 + 文末 Send inquiry |
+| Blog | `blog.html` | 大标题 Blog；两篇文章卡（标题+日期+一句摘要+配图）+ 分类筛选 + 三个写作主题 + Design Guides 导流 + Send inquiry |
+| Blog · 4层还是6层 | `blog-four-layer-vs-six-layer-pcb.html` | 日期 2026-12-23；5个带小标题章节，约1015词；目录、进度条、末尾 Send inquiry |
+| Blog · 原型转量产 | `blog-prototype-to-production-handoff.html` | 日期 2026-12-30；5个带小标题章节，约986词；目录、进度条、末尾 Send inquiry |
 
 补充：
 
-- 线上规范地址是独立页面：`/industries.html`、`/telecommunication-equipment-pcb.html`、`/industrial-automation-control-pcb.html`、`/medical-electronics-pcb.html`、`/iot-electronics-pcb.html`、`/consumer-electronics-pcb.html`、`/automotive-electronics-pcb.html`、`/shipping.html`、`/quote.html` 等 19 个；旧链接 `/?page=shipping` 等会在解析 CSS 前转到对应 `.html`。新子页也可用 `/?page=telecommunication-equipment-pcb` 等兼容地址。离线 `Celine.html` 内仍用 `?page=` 切换视图。
+- 线上规范地址是独立页面：`/design-guides.html`、`/blog.html`、`/blog-four-layer-vs-six-layer-pcb.html`、`/blog-prototype-to-production-handoff.html` 以及先前的行业、报价、运输等，共 23 个；旧链接 `/?page=shipping` 等会在解析 CSS 前转到对应 `.html`。新页面也可用 `/?page=design-guides` 等兼容地址。离线 `Celine.html` 内仍用 `?page=` 切换视图。
 - 主导航会高亮当前 `.html` 页面；多语言是客户端切换，语言参数由站内链接和 `localStorage` 携带，不另生成语言 URL。
-- `404.html` 随轻量线上版一起部署；`sitemap.xml` 列出 19 个页面，`robots.txt` 指向该 sitemap。
+- `404.html` 随轻量线上版一起部署；`sitemap.xml` 列出 23 个页面，`robots.txt` 指向该 sitemap。
 
 ## 全站通用模块
 
@@ -66,7 +72,7 @@
 
 ## 离线单文件版（Celine.html；线上使用轻量多页）
 
-- 由 `source/build-single.py` 从当前 `site/` 的 19 个页面生成，当前 **7,577,031 字节**。它用于下载后离线打开；GitHub Pages 根 `index.html` 现在是 `site/index.html`（约 40 KB），不再上传这个大型单文件。构建会自动移除只给宿主用的 `hosted-route-shim`，所以离线版仍能在同一文件里切视图；六个行业子页路由会让主导航 Industries 保持高亮。
+- 由 `source/build-single.py` 从当前 `site/` 的 23 个页面生成，当前 **8,638,550 字节**。它用于下载后离线打开；GitHub Pages 根 `index.html` 现在是 `site/index.html`（约 40 KB），不再上传这个大型单文件。构建会自动移除只给宿主用的 `hosted-route-shim`，所以离线版仍能在同一文件里切视图；六个行业子页路由会让主导航 Industries 保持高亮。
 - 所有页面位于同一个 HTML 内：顶部导航、页脚按钮、首页入口和 CTA 使用 `?page=capabilities` / `?page=how-it-works` / `?page=faq` 等内部查询参数切换视图；只需要这一个文件，不需要旁边的资源文件夹。
 - 原页面里的 `#quality` 等旧锚点也会转发到对应的单文件视图；语言链接写成 `?page=process&lang=es` 这样的自包含地址。
 - CSS、JS、i18n 译文、4 个 WOFF2 字体、所有 WebP/PNG/SVG 图片、4 个 PDF/XLSX 下载文件均以 data URI 内嵌；离线打开时不会请求任何外部主机，线上也不需要旁边任何资源目录。
@@ -89,13 +95,13 @@
 ## SEO / 分享（轻量多页线上结构）
 
 - 每个 `.html` 页面保留自己的 canonical、`index, follow`、Open Graph（含 1200×630 分享图）与 Twitter Card；旧 `?page=` 链接跳到规范 `.html` 后使用对应页面的 metadata。
-- 首页有 Organization + WebSite JSON-LD，其余页面有各页 BreadcrumbList。`robots.txt` 指向 `sitemap.xml`，sitemap 列 19 个线上 URL。
+- 首页有 Organization + WebSite JSON-LD，其余页面有各页 BreadcrumbList；Design Guides 加 TechArticle，Blog 加 Blog，两篇文章加 BlogPosting 结构化数据。`robots.txt` 指向 `sitemap.xml`，sitemap 列 23 个线上 URL。
 - 首页首屏板卡图已从 467KB PNG 换成 73.6KB WebP，并保留原 PNG 源文件。
-- 多语言仍是客户端切换，没有独立语言 URL/hreflang；但 19 个页面现在各自有独立 URL/canonical，搜索可见性比原单文件切换视图更好。
+- 多语言仍是客户端切换，没有独立语言 URL/hreflang；23 个页面各有独立 URL/canonical。Day-4 新长文有完整中文版（zh-CN 共973条）；Español/Deutsch 对 Day-4 内容采用 inline English fallback（两包各792条），原有页面的西/德翻译不变。
 
 ## 语言与交互
 
-- 英文为默认语言，右上角语言选择器支持 English / 简体中文 / Español / Deutsch；每个语言包 **792 条**，覆盖六行业总页与六个子页的完整四语内容。
+- 英文为默认语言，右上角语言选择器支持 English / 简体中文 / Español / Deutsch；zh-CN **973条**，es/de 各 **792条**（Day-4长文用英文原文回退）。六行业及此前所有页面四语完整。
 - 语言选择保存在 `localStorage` 并同步到 URL（如 `?lang=es`、`?lang=de`、`?lang=zh-CN`），站内页面链接自动携带语言参数。
 - 移动菜单、五阶段制程 Tabs、键盘方向键、案例筛选、灯箱、FAQ 展开、报价表单扩展字段、摘要生成/复制/重置均可用。
 - 响应式已在 1440、1120、900、700、420、390 宽度规则下适配；宽表在小屏内横向滚动，不产生整页横向溢出。
@@ -160,6 +166,18 @@
 - 最终截图（全部重拍，不带旧图/旧页）：`industries-desktop-top.png`1440×1000、`industries-desktop-full.png`1440×4350、`industries-mobile-full.png`390×7374、`nav-industries-dropdown.png`；六个子页各有 `<slug>-desktop-full.png` 约1440×2699–2765 与 `<slug>-mobile-full.png` 约390×3986–4116。人工看总页桌面/移动和 Telecommunication、Industrial Automation 两个重点子页完整截图，卡片/图片/矩阵完整，无横向溢出，无水印；其余四页同模板自动校验。
 - 最终回复将**只给前两个子页链接**（Telecommunication equipment、Industrial automation & control）加总页/Prompt可用入口，不在正文罗列其余4个子页链接；用户已明确“前两个子页链接就好”。最终部署 commit、Pages build 与线上 HTTP核对以复盘第十三节和 GitHub main 实际记录为准。
 
+## 2026-12-30 · Day 4：Design Guides + Blog + 两篇长文
+
+- 读了 Day-4 作业和五个参考页/栏：Sierra Circuits `protoexpress.com/pcb-design-guides/`（教育指南库里按主题分册、每册列出章节/页数/阅读时间）、Altium `altium.com/pcb-design`（系统化的 PCB 设计流程知识中心）、PCBWay `/blog/`（分类 + 作者 + 日期 + 浏览 + 摘要列表）、AdvancedPCB `/resources/blog/`（编辑精选 + 最新文章列表）、NextPCB `/blog`（主题/标签/搜索式内容列表）。只借鉴知识中心与 editorial list 的结构，不搬其数据、客户、认证或作者。自己的 [`Day4-提示词.md`](Day4-提示词.md) 记录实际设计。
+- **页面1 `design-guides.html`（H1 Design Guides）**：大标题下直接放一篇原创深度指南《How to Choose a 4-Layer PCB Stackup and Ship a Cleaner Prototype》约1380词。文章 H2 + 五个带编号与 H3 小标题的章节：① Start with the job the board has to do（先明确板卡任务）② Build the stackup from the inside out（对称叠层、参考平面、板厂确认）③ Route with the return current（回流路径、过孔换层、DRC规则）④ Choose materials and finishes as one system（FR-4/高Tg、铜重、Dk/Df、ENIG/HASL/OSP等）⑤ Release a prototype package that can be checked（Gerber/钻孔/BOM/贴片数据/测试）。每节≥2段；开头有6条要点摘要、作者/更新时间/阅读时间、站内现有板卡照片和图注、相关 DFM PDF 下载；末尾唯一 **Send inquiry** 主按钮→quote.html。
+- **设计感+互动**：指南/文章有左边粘性目录 `.article-toc`（≤1120变横向滚动）、顶部阅读进度条 `.reading-progress`、滚动时高亮当前章节、点击平滑滚到节标题；文章内部有 **Interactive · Stackup Starter** 三选项 tabs（Balanced digital / Impedance-controlled / Power & thermal），可用鼠标点击或 ←/→/Home/End，切换推荐文字面板；有4层示意图（L1 Signal/Components / L2 Continuous ground / L3 Power plane / L4 Signal/Components）。另有 **Interactive · Pre-flight Checklist**：8个可勾选项、0/8计数、勾满后显示完成提示、Reset 按钮；全部为本地原生 checkbox/JS，不上传不存储。文末还有 “More from the Journal” 和 DFM checklist 链接。
+- **页面2 `blog.html`（H1 Blog）**：两篇带真实站内配图的可筛选文章卡（整卡含标题、日期、阅读时间、一摘要、Read article）：`4-Layer or 6-Layer PCB? A Practical Decision Guide`（2026-12-23，Design strategy，约1015词），`From Prototype to Production: The PCB Handoff Checklist That Prevents Rework`（2026-12-30，Prototype & production，约986词）。页首有编辑式大标题与导语，下面 `All notes 2 / Design strategy 1 / Prototype & production 1` 分类按钮，实际过滤两卡并更新显示数量和 aria-pressed；随后是 Three questions behind every build 三个写作主题卡、Start with the Guide 导流卡、最后 Send inquiry CTA。全部用英文默认，关键按钮/标题/摘要与全文中文都有（见下）。
+- **两篇文章**：`blog-four-layer-vs-six-layer-pcb.html` / `blog-prototype-to-production-handoff.html` 各有独立 hero H1、语义 `<time datetime>` 日期、作者 Celine Engineering、约7/8分钟、站内板卡或 AOI 图。每篇5个带编号 H2 小标题的章节（正文≥2段/节），文末唯一 Send inquiry→quote.html，另有回 Blog 与下一篇/另一篇的文本链接。文章1 先约束→四层擅长→六层何时值得→成本风险→扇出前决定；文章2 原型→量产约定→冻结同一版本→BOM/采购→定义验收测试→每次变化可追溯。所有技术陈述为一般工程实践、不宣称保证成功；没有编造客户、业绩、固定节省、认证、价格。现有四张站内照片（work-interra、work-ti-black、factory-aoi）复用，无需用户再生成新图；新增纯 CSS/SVG 叠层图与所有界面图标。
+- **SEO/数据**：Guide 用 TechArticle、Blog 用 Blog、两文用 BlogPosting 加 Breadcrumb 的 `@graph` JSON-LD、各自 canonical/OG/Twitter/meta；所有页脚（23真实页）More 加 Design Guides 与 Blog；homepage / top nav不变（9集群），通过 footer、Resources邻域与文章 cross-link 发现。hosted-route-shim新增4路由（`?page=design-guides`、`blog`、两篇slug，保留lang/hash），旧页不受影响；sitemap23 URL。`build-single.py` PAGES/ROUTES 19→**23**，DOCTYPE23 views；新页面无锚点伪装成单页，离线路由正常。
+- **翻译范围透明**：Day-4四页英文原文约3,600词；已完整人工翻译 **zh-CN 全177个新增/更新键**（中文合计973 keys），所有标题/正文/摘要/按钮/清单/错误说明/ARIA可读文本均中文。Español/Deutsch 的原有792条不变；新增Day-4键在 es/de 暂用 **inline English fallback**（`applyLanguage` 无译文时展示原文，不会露出键名），所以这两语的指南/博客正文目前是英文。不是内容缺失/不显示，但不同于此前页面的四语覆盖；README/复盘如实记录，若后续要三语长文需补 es/de 各177条。
+- **最终数据**：离线 `Celine.html` **8,638,550 bytes（约8.24MB）**；`Celine-Website.zip` **4,089,129 bytes**；`site/` **73 files ≈5,167,755 bytes**；`site/assets/css/site.css`179,537 bytes；`i18n.js`329,785 bytes。线上仍是轻量多页，新增长文页首屏只加载自己的 HTML/CSS/JS/i18n/图片，不增加其他页面首屏大包。
+- **最终验证**：[previews/site-day4-qa.json](previews/site-day4-qa.json) **89 passed /0 failed /0 uncaught JS**，真实Chrome，使用workspace-write升级后的Chrome临时profile启动（普通sandbox中Chrome crashpad被拒绝，申请一次更宽权限后QA正常运行；非站点问题）。测试：Design Guides H1 Design Guides、文章H2+5节各2段+>1200词+底部唯一Send inquiry→quote；叠层tabs点击与方向键切panel；清单0→3→8→Reset；TOC点击滚动到 guide-materials、当前项is-active、进度条scaleX非0；Blog H1 +2卡真实日期/摘要/href/图片；filter design/handoff/all显示数1/1/2；两篇H1/日期/5节>950词/单CTA/阅读进度；中文四页H1/正文/无缺失；es/de fallback页正常渲染长度>5000无空；6宽度(1920/1440/1120/900/700/390)×4页无横向溢出、desktop侧目录；390筛选按钮≥40px、文章卡上下堆叠；23真实源页smoke（一h1/页脚两链接/9 nav cluster/no overflow）；Day3六行业/Day2表单回归；4新hosted-shim中文H1/path；离线23路由全一view/id/title，single-file的guide tabs/checklist和blog筛选存在可操作；0 JS异常。截图：guide desktop top/full 1440×1000/6912、mobile full390×9756；blog desktop full1440×3478、mobile390×5167；post1 desktop1440×5375；post2 desktop1440×5528、mobile390×7502。旧的空白交互预览未采用/删除。
+
 ## 重要说明：哪些数据没有编造
 
 1. **认证扫描件**：素材里的 ISO 9001:2008 证书有效期至 2018-06-01，CE/RoHS 是 2014 年、旧公司名/特定测试型号文件。因此没有把这些旧件包装成当前证书，而是创建 Standards 页面解释标准、证书核实项与文档状态。等拿到当前证书后替换即可。
@@ -174,22 +192,22 @@
 ```text
 GitHub main / GitHub Pages 根（当前线上）
   index.html                 轻量首页（含 hosted-route-shim，不等于离线大包）
-  其它 18 个 .html            12 个原有页面 + 6 个行业子页，共 19 个页面
+  其它 22 个 .html            12 个原有页面 + 6 个行业子页 + 4 个 Day-4 编辑页，共 23 个页面
   assets/                    CSS、JS、字体、图片按需加载
   downloads/                 4 个可下载资源
-  robots.txt / sitemap.xml   指向 19 个线上页面
+  robots.txt / sitemap.xml   指向 23 个线上页面
   404.html / contact.html    品牌化 404 与旧联系页兼容
   .nojekyll / README.md      GitHub Pages 配置与说明
 
 本地工作区
-Celine.html                  19 视图离线单文件备份（不再作为线上根）
+Celine.html                  23 视图离线单文件备份（不再作为线上根）
 Celine-Website.zip           当前线上同版的多页源码打包
 site/
   index.html                 首页
   capabilities.html          制造能力
   process.html               制程工艺
   quality.html               质量体系
-  industries.html            Industries We Serve 总页（3 张可点卡片）
+  industries.html            Industries We Serve 总页（6 张可点卡片 + 4 服务卡 + 行业对比表）
   telecommunication-equipment-pcb.html  通信设备子页
   industrial-automation-control-pcb.html  工业自动化与控制子页
   medical-electronics-pcb.html  医疗电子子页
@@ -203,6 +221,10 @@ site/
   shipping.html              运输与交期（Day 2 新增）
   quote.html                 报价表单（原 contact 内容升级）
   resources.html             资源与下载 + 指南 + FAQ + 术语
+  design-guides.html         Design Guides：5章四层板指南 + 叠层选择器 + 互动清单
+  blog.html                  Blog：两篇文章卡、分类筛选、写作主题、导流
+  blog-four-layer-vs-six-layer-pcb.html  博客：4层还是6层
+  blog-prototype-to-production-handoff.html  博客：原型转量产交接
   certifications.html        标准与认证说明
   contact.html               旧地址 → quote.html 的兼容跳转
   404.html                   品牌化 404
