@@ -2201,37 +2201,3 @@ html[lang="de"] .cap-small h3 { font-size: 27px; letter-spacing: -.025em; }
   .journal-card:hover .journal-media img { transform: none; }
   .journal-card:hover .journal-read svg { transform: none; }
 }
-
-/* --------------------------------------------------------------------------
-   2026-12-30 · Homepage editorial entrances (Design Guides + Blog)
-   -------------------------------------------------------------------------- */
-.portal-card.portal-feature { grid-column: span 2; min-height: 272px; padding: 29px 31px 30px; border-color: rgba(197, 243, 106, .2); background: radial-gradient(ellipse 75% 120% at 100% 100%, rgba(197, 243, 106, .09), transparent 62%), linear-gradient(122deg, rgba(18, 43, 49, .97), rgba(7, 18, 25, .96) 56%, rgba(10, 24, 26, .98)); }
-.portal-card.portal-feature--blog { border-color: rgba(88, 194, 220, .22); background: radial-gradient(ellipse 75% 120% at 100% 100%, rgba(44, 149, 201, .17), transparent 62%), linear-gradient(122deg, rgba(17, 39, 49, .97), rgba(7, 18, 25, .96) 56%, rgba(10, 22, 32, .98)); }
-.portal-feature > * { position: relative; z-index: 1; }
-.portal-feature::after { content: attr(data-index); position: absolute; right: 18px; bottom: -.28em; color: rgba(197, 243, 106, .055); font-family: var(--font-latin); font-size: clamp(140px, 16vw, 230px); font-weight: 900; line-height: 1; letter-spacing: -.08em; pointer-events: none; transition: color .36s, transform .5s var(--ease); }
-.portal-feature--blog::after { color: rgba(88, 194, 220, .07); }
-.portal-feature h3 { padding-top: 24px; font-size: clamp(27px, 2.6vw, 36px); }
-.portal-feature p { max-width: 500px; font-size: 15px; }
-.portal-feature-meta { display: inline-flex; align-self: flex-start; align-items: center; margin-top: 16px; padding: 7px 10px; color: var(--signal); font-family: var(--font-mono); font-size: 9px; line-height: 1.45; letter-spacing: .065em; text-transform: uppercase; border: 1px solid rgba(197, 243, 106, .2); border-radius: 2px; background: rgba(197, 243, 106, .045); }
-.portal-feature--blog .portal-feature-meta { color: #8fe2ef; border-color: rgba(88, 194, 220, .25); background: rgba(44, 149, 201, .08); }
-.portal-card.portal-feature:hover { border-color: rgba(197, 243, 106, .5); background: radial-gradient(ellipse 75% 120% at 100% 100%, rgba(197, 243, 106, .16), transparent 62%), linear-gradient(122deg, rgba(22, 50, 54, .99), rgba(8, 22, 27, .98) 56%, rgba(13, 29, 27, .99)); }
-.portal-card.portal-feature--blog:hover { border-color: rgba(88, 194, 220, .5); background: radial-gradient(ellipse 75% 120% at 100% 100%, rgba(44, 149, 201, .24), transparent 62%), linear-gradient(122deg, rgba(18, 43, 55, .99), rgba(8, 22, 28, .98) 56%, rgba(11, 26, 38, .99)); }
-.portal-feature:hover::after { transform: translateY(-4px); }
-
-@media (max-width: 1120px) {
-  .portal-card.portal-feature { min-height: 238px; padding: 27px 27px 28px; }
-  .portal-feature p { max-width: 620px; }
-}
-
-@media (max-width: 700px) {
-  .portal-card.portal-feature { grid-column: 1 / -1; min-height: 0; padding: 24px 21px 25px; }
-  .portal-feature h3 { padding-top: 25px; font-size: 28px; }
-  .portal-feature p { max-width: 330px; font-size: 14px; }
-  .portal-feature-meta { margin-top: 15px; padding: 7px 8px; font-size: 8px; }
-  .portal-feature::after { right: 10px; font-size: 150px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .portal-feature::after { transition: none; }
-  .portal-feature:hover::after { transform: none; }
-}

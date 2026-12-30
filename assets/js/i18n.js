@@ -793,12 +793,12 @@ window.CELINE_I18N = {
     "meta.consumer-electronics-pcb.desc": "Celine 消费电子 PCB 制造：智能家居、音视频、可穿戴与互联家电，关注高密度装配、热与 EMI、成本及新品导入速度。",
     "meta.automotive-electronics-pcb.title": "汽车电子 PCB｜Celine PCB 与 PCBA 制造",
     "meta.automotive-electronics-pcb.desc": "Celine 汽车电子 PCB 制造：电池管理、车载充电、电机控制、ADAS 与车身电子，关注热循环、振动、大电流、可追溯性与文档。",
-    "nav.designGuides": "设计指南",
+    "nav.designGuides": "选型指南",
     "nav.blog": "博客",
-    "page.designGuides.title": "设计指南",
+    "page.designGuides.title": "选型指南",
     "page.designGuides.lead": "为硬件团队准备的一篇深度指南：四层叠层能带来什么、什么时候值得选，以及如何准备一套让板厂无需猜测的原型资料。",
-    "meta.design-guides.title": "设计指南｜四层板叠层、选材与打样资源｜Celine",
-    "meta.design-guides.desc": "Celine 设计指南：如何选择四层 PCB 叠层、控制回流路径、指定材料与表面处理，并整理可供 DFM 评审的打样资料。",
+    "meta.design-guides.title": "选型指南｜四层板叠层、选材与打样资源｜Celine",
+    "meta.design-guides.desc": "Celine 选型指南：如何选择四层 PCB 叠层、控制回流路径、指定材料与表面处理，并整理可供 DFM 评审的打样资料。",
     "page.blog.title": "博客",
     "page.blog.lead": "来自 Celine 的一线笔记：关于 PCB 设计、DFM，以及从原型走向可重复量产的那些工作。",
     "meta.blog.title": "博客｜PCB 设计、DFM 与制造笔记｜Celine",
@@ -909,16 +909,16 @@ window.CELINE_I18N = {
     "blog.topic3.body": "当数量、供应来源和检验要求变化时，如何让已经验证过的原型持续可重复。",
     "blog.cross.eyebrow": "从指南开始",
     "blog.cross.title": "正在选第一块四层板？",
-    "blog.cross.lead": "我们的设计指南用五个详细章节讲清叠层、回流路径、材料与原型发布包，并附带叠层选择器和预检清单。",
-    "blog.cross.button": "打开设计指南",
+    "blog.cross.lead": "我们的选型指南用五个详细章节讲清叠层、回流路径、材料与原型发布包，并附带叠层选择器和预检清单。",
+    "blog.cross.button": "打开选型指南",
     "blog.cta.eyebrow": "你的项目也有问题？",
     "blog.cta.title": "把板卡交给我们，把问题留给我们。",
     "blog.cta.lead": "发送 Gerber、BOM、数量和目标交期，也告诉我们哪篇文章有帮助、设计中还有哪里不清楚。",
     "blog.railLabel": "本文目录",
-    "blog.railGuide": "设计指南",
+    "blog.railGuide": "选型指南",
     "blog.railGuideLabel": "四层板指南",
     "blog.backAll": "全部文章",
-    "blog.nextGuide": "下一篇：四层板设计指南",
+    "blog.nextGuide": "下一篇：四层板选型指南",
     "blog.prevArticle": "延伸阅读：4 层还是 6 层？",
     "blog.callout.label": "一线提示",
     "blog.post1.callout": "四层板只要管理好地参考，实际表现可能优于叠层从未与布局匹配的六层板。",
@@ -975,9 +975,9 @@ window.CELINE_I18N = {
     "blog.post2.s2.p3": "资料包还要容易评审。统一文件名格式，包含项目、板名、版本和日期。制造说明写在图纸上，组装说明放在操作员预期能找到的单独文件里。评审者打开目录时，文件应该能够自解释：它是什么、属于哪个版本、是否已批准发布。",
     "blog.post2.s4.p3": "同样的原则适用于固件与烧录。如果板卡必须在功能测试前烧录程序，应记录固件版本、烧录方法和任何器件专属配置。黄金样板只有在硬件版本、器件装配状态与固件状态都被记录时才有价值。给它清晰标签、妥善保管，并按双方认可的验收清单对比。",
     "home.card.guides": "如何选择四层板叠层、把材料与表面处理一次说清，并整理出一套可供评审的打样资料。",
-    "home.card.guidesMeta": "5 章指南 · 叠层选择器 · 8 项预检清单",
     "home.card.blog": "关于四层与六层设计、DFM，以及原型转量产交接的一线笔记。",
-    "home.card.blogMeta": "2 篇长文 · 2026 年 12 月更新"
+    "home.card.shipping": "从样品到量产发货，说明包装、物流跟踪与交付安排。",
+    "home.card.resources": "下载资料、DFM 检查清单、常见问题与术语，一站查看。"
   },
   "es": {
     "meta.title": "Celine | Fabricación integrada de PCB y PCBA",
@@ -1775,9 +1775,9 @@ window.CELINE_I18N = {
     "nav.designGuides": "Guías de diseño",
     "nav.blog": "Blog",
     "home.card.guides": "Cómo elegir una pila de cuatro capas, definir materiales con seguridad y preparar un paquete de prototipo listo para revisar.",
-    "home.card.guidesMeta": "5 capítulos · Selector de pila · Lista de 8 puntos",
     "home.card.blog": "Notas prácticas sobre diseño de cuatro y seis capas, DFM y un traspaso más limpio del prototipo a la producción.",
-    "home.card.blogMeta": "2 lecturas largas · Diciembre de 2026"
+    "home.card.shipping": "Embalaje, seguimiento y opciones de entrega, de las muestras a los envíos de producción.",
+    "home.card.resources": "Descargas, lista de verificación DFM, preguntas frecuentes y glosario en un solo lugar."
   },
   "de": {
     "meta.title": "Celine | Integrierte PCB- und PCBA-Fertigung",
@@ -2575,8 +2575,8 @@ window.CELINE_I18N = {
     "nav.designGuides": "Designleitfäden",
     "nav.blog": "Blog",
     "home.card.guides": "Wie Sie einen Vierschicht-Aufbau auswählen, Materialien sicher festlegen und ein prüffähiges Prototyp-Paket vorbereiten.",
-    "home.card.guidesMeta": "5 Kapitel · Aufbau-Auswahl · 8-Punkte-Checkliste",
     "home.card.blog": "Praxisnotizen zu Vier- und Sechsschicht-Design, DFM und einer saubereren Übergabe vom Prototyp in die Serie.",
-    "home.card.blogMeta": "2 ausführliche Artikel · Dezember 2026"
+    "home.card.shipping": "Verpackung, Sendungsverfolgung und Lieferoptionen – von Musterlieferungen bis zu Serienversänden.",
+    "home.card.resources": "Downloads, DFM-Checkliste, FAQ und Fachbegriffe an einem Ort."
   }
 };
