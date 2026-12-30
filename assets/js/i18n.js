@@ -973,7 +973,11 @@ window.CELINE_I18N = {
     "blog.post1.s2.p3": "一个实用的判断方法是画出电流路径：标注每个电源入口与回流、每组高速或类时钟网络，以及每个把信号带出板外的连接器。如果这些路径需要不同平面，或在同一区域相互冲突，四层板经过谨慎分区仍可能解决，但图会告诉你原因。若标注已经超过两层布线，或需要三个彼此独立的电压岛，六层就值得认真考虑。",
     "blog.post1.s4.p3": "还要把原型的问题与量产的问题分开。原型是在验证电气功能和机械配合；量产板还必须可重复、可测试、可采购。四层原型可以先证明电路，再决定是否采用更复杂的量产叠层。把学到的内容记录下来，让第二次选择基于测量结果，而不是假设。",
     "blog.post2.s2.p3": "资料包还要容易评审。统一文件名格式，包含项目、板名、版本和日期。制造说明写在图纸上，组装说明放在操作员预期能找到的单独文件里。评审者打开目录时，文件应该能够自解释：它是什么、属于哪个版本、是否已批准发布。",
-    "blog.post2.s4.p3": "同样的原则适用于固件与烧录。如果板卡必须在功能测试前烧录程序，应记录固件版本、烧录方法和任何器件专属配置。黄金样板只有在硬件版本、器件装配状态与固件状态都被记录时才有价值。给它清晰标签、妥善保管，并按双方认可的验收清单对比。"
+    "blog.post2.s4.p3": "同样的原则适用于固件与烧录。如果板卡必须在功能测试前烧录程序，应记录固件版本、烧录方法和任何器件专属配置。黄金样板只有在硬件版本、器件装配状态与固件状态都被记录时才有价值。给它清晰标签、妥善保管，并按双方认可的验收清单对比。",
+    "home.card.guides": "如何选择四层板叠层、把材料与表面处理一次说清，并整理出一套可供评审的打样资料。",
+    "home.card.guidesMeta": "5 章指南 · 叠层选择器 · 8 项预检清单",
+    "home.card.blog": "关于四层与六层设计、DFM，以及原型转量产交接的一线笔记。",
+    "home.card.blogMeta": "2 篇长文 · 2026 年 12 月更新"
   },
   "es": {
     "meta.title": "Celine | Fabricación integrada de PCB y PCBA",
@@ -1767,7 +1771,13 @@ window.CELINE_I18N = {
     "meta.consumer-electronics-pcb.title": "PCB para electrónica de consumo | Fabricación de PCB y PCBA | Celine",
     "meta.consumer-electronics-pcb.desc": "PCB para electrónica de consumo en Celine: smart home, audio/vídeo, vestibles y electrodomésticos; alta densidad, térmica, EMI, coste y velocidad de NPI.",
     "meta.automotive-electronics-pcb.title": "PCB para electrónica automotriz | Fabricación de PCB y PCBA | Celine",
-    "meta.automotive-electronics-pcb.desc": "PCB para electrónica automotriz en Celine: gestión de batería, carga a bordo, motor, ADAS y carrocería; ciclos térmicos, vibración, alta corriente, trazabilidad y documentación."
+    "meta.automotive-electronics-pcb.desc": "PCB para electrónica automotriz en Celine: gestión de batería, carga a bordo, motor, ADAS y carrocería; ciclos térmicos, vibración, alta corriente, trazabilidad y documentación.",
+    "nav.designGuides": "Guías de diseño",
+    "nav.blog": "Blog",
+    "home.card.guides": "Cómo elegir una pila de cuatro capas, definir materiales con seguridad y preparar un paquete de prototipo listo para revisar.",
+    "home.card.guidesMeta": "5 capítulos · Selector de pila · Lista de 8 puntos",
+    "home.card.blog": "Notas prácticas sobre diseño de cuatro y seis capas, DFM y un traspaso más limpio del prototipo a la producción.",
+    "home.card.blogMeta": "2 lecturas largas · Diciembre de 2026"
   },
   "de": {
     "meta.title": "Celine | Integrierte PCB- und PCBA-Fertigung",
@@ -2561,6 +2571,12 @@ window.CELINE_I18N = {
     "meta.consumer-electronics-pcb.title": "PCB für Unterhaltungselektronik | PCB- und PCBA-Fertigung | Celine",
     "meta.consumer-electronics-pcb.desc": "PCB für Unterhaltungselektronik bei Celine: Smart Home, Audio/Video, Wearables und Haushaltsgeräte; hohe Dichte, Thermik, EMI, Kosten und NPI-Tempo.",
     "meta.automotive-electronics-pcb.title": "PCB für Automobilelektronik | PCB- und PCBA-Fertigung | Celine",
-    "meta.automotive-electronics-pcb.desc": "PCB für Automobilelektronik bei Celine: Batteriemanagement, Onboard-Laden, Motor, ADAS und Karosserie; Temperaturwechsel, Vibration, Hochstrom, Rückverfolgbarkeit und Dokumentation."
+    "meta.automotive-electronics-pcb.desc": "PCB für Automobilelektronik bei Celine: Batteriemanagement, Onboard-Laden, Motor, ADAS und Karosserie; Temperaturwechsel, Vibration, Hochstrom, Rückverfolgbarkeit und Dokumentation.",
+    "nav.designGuides": "Designleitfäden",
+    "nav.blog": "Blog",
+    "home.card.guides": "Wie Sie einen Vierschicht-Aufbau auswählen, Materialien sicher festlegen und ein prüffähiges Prototyp-Paket vorbereiten.",
+    "home.card.guidesMeta": "5 Kapitel · Aufbau-Auswahl · 8-Punkte-Checkliste",
+    "home.card.blog": "Praxisnotizen zu Vier- und Sechsschicht-Design, DFM und einer saubereren Übergabe vom Prototyp in die Serie.",
+    "home.card.blogMeta": "2 ausführliche Artikel · Dezember 2026"
   }
 };
