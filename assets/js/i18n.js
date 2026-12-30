@@ -976,8 +976,7 @@ window.CELINE_I18N = {
     "blog.post2.s4.p3": "同样的原则适用于固件与烧录。如果板卡必须在功能测试前烧录程序，应记录固件版本、烧录方法和任何器件专属配置。黄金样板只有在硬件版本、器件装配状态与固件状态都被记录时才有价值。给它清晰标签、妥善保管，并按双方认可的验收清单对比。",
     "home.card.guides": "如何选择四层板叠层、把材料与表面处理一次说清，并整理出一套可供评审的打样资料。",
     "home.card.blog": "关于四层与六层设计、DFM，以及原型转量产交接的一线笔记。",
-    "home.card.shipping": "从样品到量产发货，说明包装、物流跟踪与交付安排。",
-    "home.card.resources": "下载资料、DFM 检查清单、常见问题与术语，一站查看。"
+    "home.card.shipping": "从样品到量产发货，说明包装、物流跟踪与交付安排。"
   },
   "es": {
     "meta.title": "Celine | Fabricación integrada de PCB y PCBA",
@@ -1776,8 +1775,7 @@ window.CELINE_I18N = {
     "nav.blog": "Blog",
     "home.card.guides": "Cómo elegir una pila de cuatro capas, definir materiales con seguridad y preparar un paquete de prototipo listo para revisar.",
     "home.card.blog": "Notas prácticas sobre diseño de cuatro y seis capas, DFM y un traspaso más limpio del prototipo a la producción.",
-    "home.card.shipping": "Embalaje, seguimiento y opciones de entrega, de las muestras a los envíos de producción.",
-    "home.card.resources": "Descargas, lista de verificación DFM, preguntas frecuentes y glosario en un solo lugar."
+    "home.card.shipping": "Embalaje, seguimiento y opciones de entrega, de las muestras a los envíos de producción."
   },
   "de": {
     "meta.title": "Celine | Integrierte PCB- und PCBA-Fertigung",
@@ -2576,7 +2574,6 @@ window.CELINE_I18N = {
     "nav.blog": "Blog",
     "home.card.guides": "Wie Sie einen Vierschicht-Aufbau auswählen, Materialien sicher festlegen und ein prüffähiges Prototyp-Paket vorbereiten.",
     "home.card.blog": "Praxisnotizen zu Vier- und Sechsschicht-Design, DFM und einer saubereren Übergabe vom Prototyp in die Serie.",
-    "home.card.shipping": "Verpackung, Sendungsverfolgung und Lieferoptionen – von Musterlieferungen bis zu Serienversänden.",
-    "home.card.resources": "Downloads, DFM-Checkliste, FAQ und Fachbegriffe an einem Ort."
+    "home.card.shipping": "Verpackung, Sendungsverfolgung und Lieferoptionen – von Musterlieferungen bis zu Serienversänden."
   }
 };

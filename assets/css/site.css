@@ -2201,3 +2201,18 @@ html[lang="de"] .cap-small h3 { font-size: 27px; letter-spacing: -.025em; }
   .journal-card:hover .journal-media img { transform: none; }
   .journal-card:hover .journal-read svg { transform: none; }
 }
+
+/* --------------------------------------------------------------------------
+   2026-12-30 · Primary navigation with 11 entries (Shipping 09, Guides 10, Blog 11)
+   The quote CTA remains available in the hero, footer and mobile menu.
+   -------------------------------------------------------------------------- */
+@media (min-width: 1121px) {
+  .header-quote { display: none; }
+  .header-inner { gap: 20px; }
+}
+
+@media (min-width: 1121px) and (max-width: 1300px) {
+  .primary-nav { gap: 8px; }
+  .primary-nav .nav-link { gap: 0; font-size: 12px; }
+  .primary-nav .nav-link .num { display: none; }
+}

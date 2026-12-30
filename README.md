@@ -25,7 +25,8 @@
 - **2026-12-29 Day-3 最终浏览器回归（六行业 v2）：** [previews/site-day3-qa.json](previews/site-day3-qa.json) 共 **132 项通过、0 失败、0 未捕获异常**。覆盖六卡片/六子页、6张1600×800无水印派生图、四语言、响应式、手机懒加载、hosted-shim 新6路由与旧3路由退休、19个单文件路由等。
 - **2026-12-30 Day-4 新增预览：** [Design Guides 桌面首屏](previews/design-guides-desktop-top.png)、[选型指南桌面整页](previews/design-guides-desktop-full.png)、[选型指南手机整页](previews/design-guides-mobile-full.png)、[Blog 桌面整页](previews/blog-desktop-full.png)、[Blog 手机整页](previews/blog-mobile-full.png)、[4层/6层文章桌面整页](previews/blog-four-layer-vs-six-layer-pcb-desktop-full.png)、[原型转量产文章桌面整页](previews/blog-prototype-to-production-handoff-desktop-full.png)、[原型转量产文章手机整页](previews/blog-prototype-to-production-handoff-mobile-full.png)。
 - **2026-12-30 Day-4 浏览器回归：** [previews/site-day4-qa.json](previews/site-day4-qa.json) 共 **89 项通过、0 失败、0 未捕获异常**。覆盖长文长度/章节、叠层选择器点击与方向键、8项清单勾选/完成/重置、TOC 点击与滚动进度、Blog 分类筛选、中文全文、23 页面 smoke、hosted-shim 新4路由、23 单文件路由等。
-- **2026-12-30 Day-4 首页最终入口预览与回归：** [首页 12 卡网格桌面截图](previews/home-editorial-links-desktop.png)、[手机截图](previews/home-editorial-links-mobile.png)、[previews/site-home-editorial-qa.json](previews/site-home-editorial-qa.json) 共 **18 项通过、0 失败、0 未捕获异常**。真实 Chrome 点击运输交期、选型指南、博客、资源中心进入正确页面；中文标题为“选型指南”，1024/768/390 宽均无横溢，离线中文路由通过。
+- **2026-12-30 Day-4 首页最终入口预览与回归：** [首页最终 11 卡桌面截图](previews/home-editorial-links-desktop.png)、[手机截图](previews/home-editorial-links-mobile.png)、[previews/site-home-editorial-qa.json](previews/site-home-editorial-qa.json) 共 **17 项通过、0 失败、0 未捕获异常**。首页 11 张卡按顶部导航顺序排列，运输交期 09、选型指南 10、博客 11；真实点击、四语、1024/768/390 宽和离线中文路由均通过。
+- **2026-12-30 顶部导航最终预览与回归：** [10 选型指南下拉菜单](previews/nav-guides-dropdown.png)、[手机菜单底部](previews/nav-editorial-mobile-menu.png)、[previews/site-nav-editorial-qa.json](previews/site-nav-editorial-qa.json) 共 **16 项通过、0 失败、0 未捕获异常**。全站 23 个真实页面顶部导航统一为 01–11；两种新下拉、当前页高亮、四语适配、手机菜单与离线选中状态均通过。
 - 当前线上同版源码压缩包：[Celine-Website.zip](Celine-Website.zip)
 - Claude SEO 初筛报告：[seo-audit/CLAUDE-SEO-AUDIT.md](seo-audit/CLAUDE-SEO-AUDIT.md)、[部署后修复记录](seo-audit/POST-FIX-NOTES.md)；豆包建议数据核对：[seo-audit/DOUBAO-DATA-REVIEW.md](seo-audit/DOUBAO-DATA-REVIEW.md)
 
@@ -73,7 +74,7 @@
 
 ## 离线单文件版（Celine.html；线上使用轻量多页）
 
-- 由 `source/build-single.py` 从当前 `site/` 的 23 个页面生成，当前 **8,642,038 字节**。它用于下载后离线打开；GitHub Pages 根 `index.html` 现在是 `site/index.html`（约 40 KB），不再上传这个大型单文件。构建会自动移除只给宿主用的 `hosted-route-shim`，所以离线版仍能在同一文件里切视图；六个行业子页路由会让主导航 Industries 保持高亮。
+- 由 `source/build-single.py` 从当前 `site/` 的 23 个页面生成，当前 **8,644,670 字节**。它用于下载后离线打开；GitHub Pages 根 `index.html` 现在是 `site/index.html`（约 40 KB），不再上传这个大型单文件。构建会自动移除只给宿主用的 `hosted-route-shim`，所以离线版仍能在同一文件里切视图；六个行业子页路由会让主导航 Industries 保持高亮，两篇博客文章会让顶部导航的 Blog 保持高亮。
 - 所有页面位于同一个 HTML 内：顶部导航、页脚按钮、首页入口和 CTA 使用 `?page=capabilities` / `?page=how-it-works` / `?page=faq` 等内部查询参数切换视图；只需要这一个文件，不需要旁边的资源文件夹。
 - 原页面里的 `#quality` 等旧锚点也会转发到对应的单文件视图；语言链接写成 `?page=process&lang=es` 这样的自包含地址。
 - CSS、JS、i18n 译文、4 个 WOFF2 字体、所有 WebP/PNG/SVG 图片、4 个 PDF/XLSX 下载文件均以 data URI 内嵌；离线打开时不会请求任何外部主机，线上也不需要旁边任何资源目录。
@@ -98,11 +99,11 @@
 - 每个 `.html` 页面保留自己的 canonical、`index, follow`、Open Graph（含 1200×630 分享图）与 Twitter Card；旧 `?page=` 链接跳到规范 `.html` 后使用对应页面的 metadata。
 - 首页有 Organization + WebSite JSON-LD，其余页面有各页 BreadcrumbList；Design Guides 加 TechArticle，Blog 加 Blog，两篇文章加 BlogPosting 结构化数据。`robots.txt` 指向 `sitemap.xml`，sitemap 列 23 个线上 URL。
 - 首页首屏板卡图已从 467KB PNG 换成 73.6KB WebP，并保留原 PNG 源文件。
-- 多语言仍是客户端切换，没有独立语言 URL/hreflang；23 个页面各有独立 URL/canonical。Day-4 新长文有完整中文版（zh-CN 共977条）；Español/Deutsch 的新长文正文采用 inline English fallback，但两包已补到各798条，首页 Explore Celine 新增的运输交期、选型指南、博客、资源中心卡片的标题与摘要均已翻译，原有页面的西/德翻译不变。
+- 多语言仍是客户端切换，没有独立语言 URL/hreflang；23 个页面各有独立 URL/canonical。Day-4 新长文有完整中文版（zh-CN 共976条）；Español/Deutsch 的新长文正文采用 inline English fallback，但两包已补到各797条，顶部导航的选型指南/博客及首页运输交期、选型指南、博客卡片标题与摘要均已翻译，原有页面的西/德翻译不变。
 
 ## 语言与交互
 
-- 英文为默认语言，右上角语言选择器支持 English / 简体中文 / Español / Deutsch；zh-CN **977条**，es/de 各 **798条**（Day-4 长文正文用英文原文回退；首页两张 Day-4 入口卡已四语）。六行业及此前所有页面四语完整。
+- 英文为默认语言，右上角语言选择器支持 English / 简体中文 / Español / Deutsch；zh-CN **976条**，es/de 各 **797条**（Day-4 长文正文用英文原文回退；顶部导航与首页新卡已四语）。六行业及此前所有页面四语完整。
 - 语言选择保存在 `localStorage` 并同步到 URL（如 `?lang=es`、`?lang=de`、`?lang=zh-CN`），站内页面链接自动携带语言参数。
 - 移动菜单、五阶段制程 Tabs、键盘方向键、案例筛选、灯箱、FAQ 展开、报价表单扩展字段、摘要生成/复制/重置均可用。
 - 响应式已在 1440、1120、900、700、420、390 宽度规则下适配；宽表在小屏内横向滚动，不产生整页横向溢出。
@@ -174,14 +175,16 @@
 - **设计感+互动**：指南/文章有左边粘性目录 `.article-toc`（≤1120变横向滚动）、顶部阅读进度条 `.reading-progress`、滚动时高亮当前章节、点击平滑滚到节标题；文章内部有 **Interactive · Stackup Starter** 三选项 tabs（Balanced digital / Impedance-controlled / Power & thermal），可用鼠标点击或 ←/→/Home/End，切换推荐文字面板；有4层示意图（L1 Signal/Components / L2 Continuous ground / L3 Power plane / L4 Signal/Components）。另有 **Interactive · Pre-flight Checklist**：8个可勾选项、0/8计数、勾满后显示完成提示、Reset 按钮；全部为本地原生 checkbox/JS，不上传不存储。文末还有 “More from the Journal” 和 DFM checklist 链接。
 - **页面2 `blog.html`（H1 Blog）**：两篇带真实站内配图的可筛选文章卡（整卡含标题、日期、阅读时间、一摘要、Read article）：`4-Layer or 6-Layer PCB? A Practical Decision Guide`（2026-12-23，Design strategy，约1015词），`From Prototype to Production: The PCB Handoff Checklist That Prevents Rework`（2026-12-30，Prototype & production，约986词）。页首有编辑式大标题与导语，下面 `All notes 2 / Design strategy 1 / Prototype & production 1` 分类按钮，实际过滤两卡并更新显示数量和 aria-pressed；随后是 Three questions behind every build 三个写作主题卡、Start with the Guide 导流卡、最后 Send inquiry CTA。全部用英文默认，关键按钮/标题/摘要与全文中文都有（见下）。
 - **两篇文章**：`blog-four-layer-vs-six-layer-pcb.html` / `blog-prototype-to-production-handoff.html` 各有独立 hero H1、语义 `<time datetime>` 日期、作者 Celine Engineering、约7/8分钟、站内板卡或 AOI 图。每篇5个带编号 H2 小标题的章节（正文≥2段/节），文末唯一 Send inquiry→quote.html，另有回 Blog 与下一篇/另一篇的文本链接。文章1 先约束→四层擅长→六层何时值得→成本风险→扇出前决定；文章2 原型→量产约定→冻结同一版本→BOM/采购→定义验收测试→每次变化可追溯。所有技术陈述为一般工程实践、不宣称保证成功；没有编造客户、业绩、固定节省、认证、价格。现有四张站内照片（work-interra、work-ti-black、factory-aoi）复用，无需用户再生成新图；新增纯 CSS/SVG 叠层图与所有界面图标。
-- **SEO/数据**：Guide 用 TechArticle、Blog 用 Blog、两文用 BlogPosting 加 Breadcrumb 的 `@graph` JSON-LD、各自 canonical/OG/Twitter/meta；所有页脚（23真实页）More 加 Design Guides 与 Blog；初版 homepage / top nav 不变（9集群），通过 footer、Resources邻域与文章 cross-link 发现；随后按用户反馈在首页 Explore Celine 增加可见入口（见下节“Day-4 返工”），top nav 仍保持 9 集群。hosted-route-shim新增4路由（`?page=design-guides`、`blog`、两篇slug，保留lang/hash），旧页不受影响；sitemap23 URL。`build-single.py` PAGES/ROUTES 19→**23**，DOCTYPE23 views；新页面无锚点伪装成单页，离线路由正常。
-- **翻译范围透明**：Day-4四页英文原文约3,600词；初版已完整人工翻译 **zh-CN 全177个新增/更新键**（当时中文合计973 keys）。首页加入口返工后中文增4键共 **977 keys**；本语所有标题/正文/摘要/按钮/清单/错误说明/ARIA可读文本均中文。Español/Deutsch 原有792条，返工后各增6键（`nav.designGuides`、`nav.blog` 与4个首页卡文案）至 **798 keys**；但 Day-4 四篇/页中正文相关 **175键仍在 es/de 暂用 inline English fallback**（`applyLanguage` 无译文时展示原文，不会露出键名），所以这两语的指南/博客正文目前是英文（首页两张新卡的标题、摘要和导语已翻译）。不是内容缺失/不显示，但不同于此前页面的四语覆盖；README/复盘如实记录，若后续要三语长文需补 es/de 这175条。
-- **返工后最终数据**：离线 `Celine.html` **8,642,038 bytes（约8.24MB）**；`Celine-Website.zip` **4,089,989 bytes**；`site/` **73 files ≈5,171,259 bytes**；`site/assets/css/site.css` 179,537 bytes；`i18n.js` 331,439 bytes。线上仍是轻量多页，新增长文页首屏只加载自己的 HTML/CSS/JS/i18n/图片，不增加其他页面首屏大包。
+- **SEO/数据**：Guide 用 TechArticle、Blog 用 Blog、两文用 BlogPosting 加 Breadcrumb 的 `@graph` JSON-LD、各自 canonical/OG/Twitter/meta；所有页脚（23真实页）More 加 Design Guides 与 Blog。初版 homepage / top nav 不变（当时9集群），后续按用户反馈完成最终返工：首页 Explore Celine 为11张卡，顶部导航在 09 运输交期后增加 10 选型指南 / 11 博客及各自下拉菜单，详见下节。hosted-route-shim新增4路由（`?page=design-guides`、`blog`、两篇slug，保留lang/hash），旧页不受影响；sitemap23 URL。`build-single.py` PAGES/ROUTES 19→**23**，DOCTYPE23 views；新页面无锚点伪装成单页，离线路由正常。
+- **翻译范围透明**：Day-4四页英文原文约3,600词；初版已完整人工翻译 **zh-CN 全177个新增/更新键**（当时中文合计973 keys）。最终返工时中文增3键（首页 guides / blog / shipping 卡文案）共 **976 keys**；本语所有标题/正文/摘要/按钮/清单/错误说明/ARIA可读文本均中文。Español/Deutsch 原有792条，最终返工时各增5键（`nav.designGuides`、`nav.blog` 与3个首页卡文案）至 **797 keys**；但 Day-4 四篇/页中正文相关 **172键仍在 es/de 暂用 inline English fallback**（`applyLanguage` 无译文时展示原文，不会露出键名），所以这两语的指南/博客正文与部分新下拉条目目前是英文。不是内容缺失/不显示，但不同于此前页面的四语覆盖；README/复盘如实记录，若后续要三语长文需补 es/de 这172条。
+- **返工后最终数据**：离线 `Celine.html` **8,644,670 bytes（约8.24MB）**；`Celine-Website.zip` **4,097,575 bytes**；`site/` **73 files ≈5,231,908 bytes**；`site/assets/css/site.css` 180,140 bytes；`i18n.js` 331,121 bytes。线上仍是轻量多页，新增长文页首屏只加载自己的 HTML/CSS/JS/i18n/图片，不增加其他页面首屏大包。
 - **最终验证**：[previews/site-day4-qa.json](previews/site-day4-qa.json) **89 passed /0 failed /0 uncaught JS**，真实Chrome，使用workspace-write升级后的Chrome临时profile启动（普通sandbox中Chrome crashpad被拒绝，申请一次更宽权限后QA正常运行；非站点问题）。测试：Design Guides H1 Design Guides、文章H2+5节各2段+>1200词+底部唯一Send inquiry→quote；叠层tabs点击与方向键切panel；清单0→3→8→Reset；TOC点击滚动到 guide-materials、当前项is-active、进度条scaleX非0；Blog H1 +2卡真实日期/摘要/href/图片；filter design/handoff/all显示数1/1/2；两篇H1/日期/5节>950词/单CTA/阅读进度；中文四页H1/正文/无缺失；es/de fallback页正常渲染长度>5000无空；6宽度(1920/1440/1120/900/700/390)×4页无横向溢出、desktop侧目录；390筛选按钮≥40px、文章卡上下堆叠；23真实源页smoke（一h1/页脚两链接/9 nav cluster/no overflow）；Day3六行业/Day2表单回归；4新hosted-shim中文H1/path；离线23路由全一view/id/title，single-file的guide tabs/checklist和blog筛选存在可操作；0 JS异常。截图：guide desktop top/full 1440×1000/6912、mobile full390×9756；blog desktop full1440×3478、mobile390×5167；post1 desktop1440×5375；post2 desktop1440×5528、mobile390×7502。旧的空白交互预览未采用/删除。
 
-### 2026-12-30 · Day-4 返工：首页 Explore Celine 最终 12 卡网格
+### 2026-12-30 · Day-4 返工历史版本：首页 Explore Celine 12 卡网格（已被下节最终版取代）
 
-- **反馈经过**：用户先要求把两个新页加进首页；初版在底部加了 2 张 `portal-feature` 大特色卡（09/10）。用户看截图后指出：为什么把 Design Guides 和 Blog 放在首页下面而不是上面一排；首页还漏了运输交期页面；而且中文不是“设计指南”，应是“**选型指南**”。最终按反馈重排并纠正中文命名；底部试验性的 `portal-feature` 两卡、专用 CSS（水印/渐变 chip）与 `home.card.guidesMeta`/`home.card.blogMeta` 已全部移除，`site.css` 回到 179,537 bytes。
+> 历史记录：本节是第二次返工时的12卡版本（曾加入 Resources 并让选型指南/博客在第二排）。随后用户明确要求把选型指南和博客放进顶部导航那一排，并让首页卡片严格按顶部导航顺序、选型指南和博客排在最后；最终实现见下一节。
+
+- **反馈经过**：用户先要求把两个新页加进首页；初版在底部加了 2 张 `portal-feature` 大特色卡（09/10）。用户看截图后指出：为什么把 Design Guides 和 Blog 放在首页下面而不是上面一排；首页还漏了运输交期页面；而且中文不是“设计指南”，应是“**选型指南**”。该轮按反馈重排并纠正中文命名；底部试验性的 `portal-feature` 两卡、专用 CSS（水印/渐变 chip）与 `home.card.guidesMeta`/`home.card.blogMeta` 已全部移除，`site.css` 回到 179,537 bytes。
 - **最终 12 张同款常规卡（桌面 4 列 × 3 行）**，全部在首页 `.home-portal .portal-grid` 内，不再有底部特殊大卡：
   - 第一行：`capabilities.html` / `process.html` / `quality.html` / `industries.html`（原四张核心卡保留原链接与文案）。
   - 第二行：`shipping.html`（**运输交期**）/ `design-guides.html`（**选型指南**）/ `blog.html`（**博客**）/ `gallery.html`（产品实拍）。两张新页与运输交期均在上方第二排，不在最底部。
@@ -192,6 +195,28 @@
 - **最终构建**：`Celine.html` **8,642,038 bytes / 23 views / 无 hosted-route-shim / 无 portal-feature 残留**；`site/index.html` 42,838 bytes；`site/` 73 files **5,171,259 bytes**；`site.css` 179,537 bytes；`i18n.js` 331,439 bytes；`Celine-Website.zip` **4,089,989 bytes**。
 - **最终验证**：[previews/site-home-editorial-qa.json](previews/site-home-editorial-qa.json) **18 passed / 0 failed / 0 uncaught JS**（真实 Chrome，临时 QA 脚本/Chrome profile 已清理）。检查：12张基础 portal 卡、0张 portal-feature/meta 残留；顺序与12个分类标签正确；1440视口 4+4+4 三行，第二行明确为 Shipping/Design Guides/Blog/Gallery，全部 reveal 完成、同宽约316、文案均在卡内、scrollWidth=1440；真实点击 shipping/design-guides/blog/resources 分别打开 H1 `Shipping & Delivery` / `Design Guides` / `Blog` / `Resources & Downloads`；中文首页标题依次含 制造能力/制程工艺/质量体系/行业方案/运输交期/**选型指南**/博客/产品实拍/关于我们/从询盘到出货/常见问题/资源中心，且无“设计指南”；中文点击指南后 H1/title/正文为“选型指南”、旧词0；es/de 新卡标题正确；1024(2列×6行宽453)/768(2列×6行宽338)/390(1列×12行宽350) 无横溢/无裁切；离线 `Celine.html?page=home&lang=zh-CN` 12卡、本地化 href（如 `?page=design-guides&lang=zh-CN`）、只激活 view-home，点击指南卡切到 `view-design-guides` 且 H1 为“选型指南”。
 - **预览**：[首页最终 12 卡桌面截图](previews/home-editorial-links-desktop.png)（1440×1000）、[手机截图](previews/home-editorial-links-mobile.png)（390×844，显示第二排的 Design Guides、Blog、Gallery）；旧截图/报告已由最终截图覆盖。
+
+### 2026-12-30 · Day-4 最终版：顶部导航加入 10 选型指南 / 11 博客，首页 11 卡严格跟随顶栏顺序
+
+- **用户最终确认**：用户贴出顶部导航截图并明确“也要把选型指南和博客放在这个地方”。此前把两张卡放在首页网格第二排仍不是用户要的位置；最终把 **10 选型指南**、**11 博客** 加入全站顶部主导航，接在 `09 运输交期` 后。首页 Explore Celine 卡片同时严格按顶部导航顺序排列，不再使用额外 Resources 卡，也不再把选型指南/博客提前到第二排。
+- **顶部导航（全站 23 个真实页面统一）**：
+  - 顺序为 `01 制造能力 → 02 制程工艺 → 03 质量体系 → 04 行业方案 → 05 产品实拍 → 06 关于我们 → 07 从询盘到出货 → 08 常见问题 → 09 运输交期 → 10 选型指南 → 11 博客`；英文为 `… 09 Shipping → 10 Design Guides → 11 Blog`。顶部 9 项原有顺序/链接/编号保持不变，只追加 10、11。
+  - 由 `tools/add_nav_guides_blog.py` 插入两个 `nav-cluster--right`（全部23页，均11个 cluster、11个下拉面板）；`design-guides.html` 激活 10，`blog.html` 与两篇博客文章激活 11，其他页面这两个新项不激活。
+  - 10 选型指南下拉（`10 / 05`）：指南五个章节 `#guide-why` / `#guide-stackup` / `#guide-return-paths` / `#guide-materials` / `#guide-prototype`；复用 `guide.s1.title … guide.s5.title` 译文，中文可读为“从板卡要完成的任务出发、从内到外搭好叠层、顺着回流电流来布线、把材料和表面处理当成一个系统、发布一套能被检查的原型资料”。
+  - 11 博客下拉（`11 / 03`）：全部文章 `blog.html`、文章1 `blog-four-layer-vs-six-layer-pcb.html`、文章2 `blog-prototype-to-production-handoff.html`；复用 `blog.backAll`、`blog.post1.shortTitle`、`blog.post2.shortTitle`。
+  - `source/build-single.py` 的离线路由 `parentRoutes` 增加两篇博客文章 → `blog`，离线时从文章页/标签仍高亮 11 博客；`design-guides` 路由直接高亮 10 选型指南。离线文件仍23 views，无 `hosted-route-shim`。
+  - **头部空间处理**：11 项导航在桌面需更紧凑，`site.css` 末尾新增规则：≥1121px 隐藏重复的 `.header-quote` 按钮（报价 CTA 仍在首页 hero、页脚、各页 CTA 与 ≤1120px 手机菜单的“获取报价”中）；header gap20；1121–1300px 时导航 gap8、字号12px并隐藏小号序号，>1300px 保留 01–11 小号序号。实测 1440 四语（zh/en/es/de）均不溢出，1920/1280/1121 中文与德语（最长标签）均不溢出；≤1120px 原汉堡菜单保留全部11项并可滚动到最后的博客。
+- **首页 Explore Celine 最终 11 卡**（4列网格）：
+  - 第一排：Capabilities 01 / Process 02 / Quality 03 / Industries 04。
+  - 第二排：Gallery 05 / About 06 / How It Works 07 / FAQ 08。
+  - 第三排：Shipping & Delivery 09 / Design Guides 10 / Blog 11（最后两张即选型指南与博客，位置在网格末尾，符合顶部导航顺序；不添加 Resources 卡）。
+  - 卡片恢复显示 `01–11` 小号序号（与顶部导航前9项编号完全一致，10/11 接续）；每张仍是同款基础 `.portal-card`，无特殊大卡/水印样式。桌面1440下 4+4+3 行、同卡宽约316px；≤1120px 两列（6行）、≤700px 单列（11行）。中文首页标题依次为制造能力、制程工艺、质量体系、行业方案、产品实拍、关于我们、从询盘到出货、常见问题、运输交期、选型指南、博客。`home.card.resources` 从 i18n 中删除，`home.card.shipping` 保留并继续四语。
+- **中文名称**：中文站内所有“设计指南”统一为“选型指南”（`nav.designGuides`、`page.designGuides.title`、meta title/desc、博客交叉链接等8处）；英文仍为 Design Guides（作业原名），西班牙语 `Guías de diseño`、德语 `Designleitfäden` 保留。i18n 当前计数：zh-CN **976 keys**、es/de 各 **797 keys**；es/de 的 Day-4 正文相关172键仍为 inline English fallback（与上节说明一致）。
+- **最终构建**：`Celine.html` **8,644,670 bytes / 23 views / 无 hosted-route-shim / 导航含 10/11 / 首页11卡**；`site/index.html` **45,090 bytes**；`site/assets/css/site.css` **180,140 bytes**；`site/assets/js/i18n.js` **331,121 bytes**；`site/` **73 files =5,231,908 bytes**；`Celine-Website.zip` **4,097,575 bytes**。
+- **最终验证**：
+  - 顶部导航 QA `previews/site-nav-editorial-qa.json`：**16 passed / 0 failed / 0 uncaught JS**。覆盖23页静态顺序/下拉面板数量/当前页激活；1440中文11项顺序和标签；1440 zh/en/es/de 适配；1920/1280/1121 zh/de 适配；10选型指南 focus 打开5章节下拉并实际点击到 `#guide-why`、H1 `选型指南`、导航项高亮；11博客 focus 打开3链接下拉并实际点击首篇文章、H1 中文标题、导航项高亮；390px 手机菜单打开、滚动到底部第11博客完整可见、实际点击第10选型指南进入指南页；离线 home 11项与本地化 href、离线指南路由高亮10、离线博客文章路由高亮11。
+  - 首页 QA `previews/site-home-editorial-qa.json`：**17 passed / 0 failed / 0 uncaught JS**。11张基础卡、无 Resources、顺序/编号/标签正确；1440为4+4+3，最后三张为 Shipping/Design Guides/Blog，最后两张为 Design Guides/Blog；真实点击运输交期/选型指南/博客；中文首页11卡标签顺序正确且“选型指南”替代旧词；es/de 标题本地化；1024/768 两列、390 单列无溢出；离线11卡与中文选型指南跳转。
+  - 截图：[顶部导航与选型指南下拉](previews/nav-guides-dropdown.png)（1440×560）、[手机菜单底部](previews/nav-editorial-mobile-menu.png)（390×844）、[首页最终11卡桌面](previews/home-editorial-links-desktop.png)（1440×1000，含新顶部导航）、[首页手机](previews/home-editorial-links-mobile.png)（390×844）。临时 `.qa-nav`/`.qa-home` 脚本与Chrome profile 已清理，报告与截图保留。
 
 ## 重要说明：哪些数据没有编造
 
