@@ -147,10 +147,10 @@
     <section class="page-hero price-hero" id="top" aria-labelledby="page-title">
       <span class="page-hero-index" aria-hidden="true">USD</span>
       <div class="container">
-        <nav aria-label="Breadcrumb"><ol class="breadcrumbs"><li><a href="/index.html">Home</a></li><li><span aria-current="page">Quick Price Calculator</span></li></ol></nav>
-        <p class="eyebrow">INSTANT ESTIMATE / PCB FABRICATION</p>
-        <h1 class="page-hero-title" id="page-title">Quick Price Calculator</h1>
-        <p class="page-hero-lead">Choose your board parameters to see an estimated reference price and production lead time update in real time. No Gerber upload or DFM review is performed here — send the specs to our team for a formal quotation.</p>
+        <nav aria-label="Breadcrumb"><ol class="breadcrumbs"><li><a href="/index.html" data-i18n="nav.home">Home</a></li><li><span aria-current="page" data-i18n="nav.quickPrice">Quick Price Calculator</span></li></ol></nav>
+        <p class="eyebrow" data-i18n="price.eyebrow">INSTANT ESTIMATE / PCB FABRICATION</p>
+        <h1 class="page-hero-title" id="page-title" data-i18n="price.title">Quick Price Calculator</h1>
+        <p class="page-hero-lead" data-i18n="price.lead">Choose your board parameters to see an estimated reference price and production lead time update in real time. No Gerber upload or DFM review is performed here — send the specs to our team for a formal quotation.</p>
       </div>
     </section>
 
@@ -159,50 +159,50 @@
         <div class="pz-layout" id="pz-calculator">
           <form class="pz-form" id="pz-form" novalidate aria-label="PCB specification">
             <div class="pz-form-head">
-              <p class="eyebrow">STEP 01 / SPECIFY</p>
-              <h2>Select your PCB parameters.</h2>
-              <p>Every change recalculates the estimate and production lead time immediately.</p>
+              <p class="eyebrow" data-i18n="price.step">STEP 01 / SPECIFY</p>
+              <h2 data-i18n="price.form.title">Select your PCB parameters.</h2>
+              <p data-i18n="price.form.lead">Every change recalculates the estimate and production lead time immediately.</p>
             </div>
 
             <fieldset class="pz-control pz-control--wide">
-              <legend>Layers</legend>
+              <legend data-i18n="price.layers">Layers</legend>
               <div class="pz-seg pz-seg--4">
-                <label><input type="radio" name="pz-layers" value="2" checked><span>2L</span></label>
-                <label><input type="radio" name="pz-layers" value="4"><span>4L</span></label>
-                <label><input type="radio" name="pz-layers" value="6"><span>6L</span></label>
-                <label><input type="radio" name="pz-layers" value="8"><span>8L</span></label>
+                <label><input type="radio" name="pz-layers" value="2" checked><span data-i18n="price.option.2l">2L</span></label>
+                <label><input type="radio" name="pz-layers" value="4"><span data-i18n="price.option.4l">4L</span></label>
+                <label><input type="radio" name="pz-layers" value="6"><span data-i18n="price.option.6l">6L</span></label>
+                <label><input type="radio" name="pz-layers" value="8"><span data-i18n="price.option.8l">8L</span></label>
               </div>
             </fieldset>
 
             <div class="pz-row">
               <div class="pz-control">
-                <label for="pz-length">Board length (mm)</label>
+                <label for="pz-length" data-i18n="price.length">Board length (mm)</label>
                 <input class="pz-input" id="pz-length" type="number" min="0.1" max="500" step="0.1" inputmode="decimal" value="100" autocomplete="off" aria-describedby="pz-dim-error">
               </div>
               <span class="pz-times" aria-hidden="true">×</span>
               <div class="pz-control">
-                <label for="pz-width">Board width (mm)</label>
+                <label for="pz-width" data-i18n="price.width">Board width (mm)</label>
                 <input class="pz-input" id="pz-width" type="number" min="0.1" max="500" step="0.1" inputmode="decimal" value="100" autocomplete="off" aria-describedby="pz-dim-error">
               </div>
             </div>
-            <p class="pz-field-error" id="pz-dim-error" role="alert" hidden>Enter a length and width greater than 0 and no more than 500 mm.</p>
+            <p class="pz-field-error" id="pz-dim-error" role="alert" hidden data-i18n="price.error">Enter a length and width greater than 0 and no more than 500 mm.</p>
 
             <fieldset class="pz-control pz-control--wide">
-              <legend>Quantity</legend>
+              <legend data-i18n="price.quantity">Quantity</legend>
               <div class="pz-seg pz-seg--7">
-                <label><input type="radio" name="pz-quantity" value="5" checked><span>5 pcs</span></label>
-                <label><input type="radio" name="pz-quantity" value="10"><span>10 pcs</span></label>
-                <label><input type="radio" name="pz-quantity" value="20"><span>20 pcs</span></label>
-                <label><input type="radio" name="pz-quantity" value="50"><span>50 pcs</span></label>
-                <label><input type="radio" name="pz-quantity" value="100"><span>100 pcs</span></label>
-                <label><input type="radio" name="pz-quantity" value="200"><span>200 pcs</span></label>
-                <label><input type="radio" name="pz-quantity" value="500"><span>500 pcs</span></label>
+                <label><input type="radio" name="pz-quantity" value="5" checked><span data-i18n="price.qty.5">5 pcs</span></label>
+                <label><input type="radio" name="pz-quantity" value="10"><span data-i18n="price.qty.10">10 pcs</span></label>
+                <label><input type="radio" name="pz-quantity" value="20"><span data-i18n="price.qty.20">20 pcs</span></label>
+                <label><input type="radio" name="pz-quantity" value="50"><span data-i18n="price.qty.50">50 pcs</span></label>
+                <label><input type="radio" name="pz-quantity" value="100"><span data-i18n="price.qty.100">100 pcs</span></label>
+                <label><input type="radio" name="pz-quantity" value="200"><span data-i18n="price.qty.200">200 pcs</span></label>
+                <label><input type="radio" name="pz-quantity" value="500"><span data-i18n="price.qty.500">500 pcs</span></label>
               </div>
             </fieldset>
 
             <div class="pz-two">
               <fieldset class="pz-control">
-                <legend>Board thickness</legend>
+                <legend data-i18n="price.thickness">Board thickness</legend>
                 <div class="pz-seg pz-seg--2 pz-seg--compact">
                   <label><input type="radio" name="pz-thickness" value="1.0"><span>1.0 mm</span></label>
                   <label><input type="radio" name="pz-thickness" value="1.2"><span>1.2 mm</span></label>
@@ -211,7 +211,7 @@
                 </div>
               </fieldset>
               <fieldset class="pz-control">
-                <legend>Outer copper weight</legend>
+                <legend data-i18n="price.copper">Outer copper weight</legend>
                 <div class="pz-seg pz-seg--2 pz-seg--compact">
                   <label><input type="radio" name="pz-copper" value="1" checked><span>1 oz</span></label>
                   <label><input type="radio" name="pz-copper" value="2"><span>2 oz</span></label>
@@ -220,63 +220,63 @@
             </div>
 
             <fieldset class="pz-control pz-control--wide">
-              <legend>Solder mask color</legend>
+              <legend data-i18n="price.mask">Solder mask color</legend>
               <div class="pz-seg pz-seg--5 pz-seg--masks">
-                <label><input type="radio" name="pz-mask" value="Green" checked><span><i class="pz-swatch pz-swatch--green"></i>Green</span></label>
-                <label><input type="radio" name="pz-mask" value="Red"><span><i class="pz-swatch pz-swatch--red"></i>Red</span></label>
-                <label><input type="radio" name="pz-mask" value="Blue"><span><i class="pz-swatch pz-swatch--blue"></i>Blue</span></label>
-                <label><input type="radio" name="pz-mask" value="Black"><span><i class="pz-swatch pz-swatch--black"></i>Black</span></label>
-                <label><input type="radio" name="pz-mask" value="White"><span><i class="pz-swatch pz-swatch--white"></i>White</span></label>
+                <label><input type="radio" name="pz-mask" value="Green" checked><span><i class="pz-swatch pz-swatch--green"></i><b data-i18n="price.color.green">Green</b></span></label>
+                <label><input type="radio" name="pz-mask" value="Red"><span><i class="pz-swatch pz-swatch--red"></i><b data-i18n="price.color.red">Red</b></span></label>
+                <label><input type="radio" name="pz-mask" value="Blue"><span><i class="pz-swatch pz-swatch--blue"></i><b data-i18n="price.color.blue">Blue</b></span></label>
+                <label><input type="radio" name="pz-mask" value="Black"><span><i class="pz-swatch pz-swatch--black"></i><b data-i18n="price.color.black">Black</b></span></label>
+                <label><input type="radio" name="pz-mask" value="White"><span><i class="pz-swatch pz-swatch--white"></i><b data-i18n="price.color.white">White</b></span></label>
               </div>
             </fieldset>
 
             <fieldset class="pz-control pz-control--wide">
-              <legend>Surface finish</legend>
+              <legend data-i18n="price.finish">Surface finish</legend>
               <div class="pz-seg pz-seg--2 pz-seg--finishes">
-                <label><input type="radio" name="pz-finish" value="HASL lead-free" checked><span>HASL lead-free</span></label>
-                <label><input type="radio" name="pz-finish" value="OSP"><span>OSP</span></label>
-                <label><input type="radio" name="pz-finish" value="ENIG"><span>ENIG</span></label>
-                <label><input type="radio" name="pz-finish" value="Hard Gold"><span>Hard Gold</span></label>
+                <label><input type="radio" name="pz-finish" value="HASL lead-free" checked><span data-i18n="price.finish.hasl">HASL lead-free</span></label>
+                <label><input type="radio" name="pz-finish" value="OSP"><span data-i18n="price.finish.osp">OSP</span></label>
+                <label><input type="radio" name="pz-finish" value="ENIG"><span data-i18n="price.finish.enig">ENIG</span></label>
+                <label><input type="radio" name="pz-finish" value="Hard Gold"><span data-i18n="price.finish.hard_gold">Hard Gold</span></label>
               </div>
             </fieldset>
 
             <fieldset class="pz-control pz-control--wide">
-              <legend>Silkscreen</legend>
+              <legend data-i18n="price.silkscreen">Silkscreen</legend>
               <div class="pz-seg pz-seg--2 pz-seg--narrow">
-                <label><input type="radio" name="pz-silkscreen" value="Yes" checked><span>Yes</span></label>
-                <label><input type="radio" name="pz-silkscreen" value="No"><span>No</span></label>
+                <label><input type="radio" name="pz-silkscreen" value="Yes" checked><span data-i18n="price.yes">Yes</span></label>
+                <label><input type="radio" name="pz-silkscreen" value="No"><span data-i18n="price.no">No</span></label>
               </div>
             </fieldset>
           </form>
 
           <aside class="pz-result" aria-label="Live estimate">
             <div class="pz-result-top">
-              <p class="eyebrow">YOUR ESTIMATE</p>
-              <span class="pz-live"><i></i>LIVE</span>
+              <p class="eyebrow" data-i18n="price.estimate.eyebrow">YOUR ESTIMATE</p>
+              <span class="pz-live"><i></i><span data-i18n="price.live">LIVE</span></span>
             </div>
-            <p class="pz-total-label">Reference total <span>(USD)</span></p>
+            <p class="pz-total-label" data-i18n="price.referenceTotal">Reference total (USD)</p>
             <p class="pz-total" id="pz-price">$XX.XX</p>
-            <p class="pz-error" id="pz-error" role="alert" hidden>Enter a board length and width greater than 0 and no more than 500 mm.</p>
+            <p class="pz-error" id="pz-error" role="alert" hidden data-i18n="price.error">Enter a board length and width greater than 0 and no more than 500 mm.</p>
             <p class="pz-summary" id="pz-summary">2L · 100 × 100 mm · 5 pcs · 1.6 mm · Green · HASL lead-free</p>
             <div class="pz-lead">
-              <span>Estimated lead time</span>
+              <span data-i18n="price.estimatedLeadTime">Estimated lead time</span>
               <strong id="pz-lead">3–4 working days</strong>
-              <small id="pz-lead-note">Production working days only, excluding shipping and customs.</small>
+              <small id="pz-lead-note" data-i18n="price.leadNote">Production working days only, excluding shipping and customs.</small>
             </div>
-            <p class="pz-disclaimer">This is an estimated price only. Final quotation is subject to formal review.</p>
-            <button type="button" class="btn btn-primary pz-send" id="pz-send">Send these specs to inquiry form <svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></button>
-            <p class="pz-fine">No Gerber upload or DFM review here. Add advanced processes such as gold fingers, castellations, controlled impedance or special materials in your inquiry notes.</p>
+            <p class="pz-disclaimer" data-i18n="price.disclaimer">This is an estimated price only. Final quotation is subject to formal review.</p>
+            <button type="button" class="btn btn-primary pz-send" id="pz-send"><span data-i18n="price.send">Send these specs to inquiry form</span> <svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></button>
+            <p class="pz-fine" data-i18n="price.fine">No Gerber upload or DFM review here. Add advanced processes such as gold fingers, castellations, controlled impedance or special materials in your inquiry notes.</p>
           </aside>
         </div>
 
         <div class="pz-basis">
           <div>
-            <p class="eyebrow">HOW THE ESTIMATE WORKS</p>
-            <h2>A transparent planning estimate.</h2>
+            <p class="eyebrow" data-i18n="price.basis.eyebrow">HOW THE ESTIMATE WORKS</p>
+            <h2 data-i18n="price.basis.title">A transparent planning estimate.</h2>
           </div>
           <div class="pz-basis-copy">
-            <p>The calculator multiplies board area in cm² by the published layer, thickness, copper, solder-mask, surface-finish and silkscreen factors. A base fabrication rate of <strong>$0.04 per cm²-equivalent</strong> is applied to each board, quantity discounts apply to fabrication, and a base engineering fee of <strong>$25.00 per order</strong> is added. The fee is fixed per order, so it weighs more on small batches.</p>
-            <p>Lead time is shown in production working days by layer count; Black or White solder mask adds one working day. These figures exclude shipping, customs and exceptional engineering. For a formal price and schedule, send your files and requirements through the <a href="/quote.html#project-form">inquiry form</a>.</p>
+            <p data-i18n="price.basis.p1">The calculator multiplies board area in cm² by the published layer, thickness, copper, solder-mask, surface-finish and silkscreen factors. A base fabrication rate of <strong>$0.04 per cm²-equivalent</strong> is applied to each board, quantity discounts apply to fabrication, and a base engineering fee of <strong>$25.00 per order</strong> is added. The fee is fixed per order, so it weighs more on small batches.</p>
+            <p data-i18n="price.basis.p2">Lead time is shown in production working days by layer count; Black or White solder mask adds one working day. These figures exclude shipping, customs and exceptional engineering. For a formal price and schedule, send your files and requirements through the <a href="/quote.html#project-form">inquiry form</a>.</p>
           </div>
         </div>
       </div>

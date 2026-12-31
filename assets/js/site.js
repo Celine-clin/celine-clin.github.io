@@ -788,6 +788,7 @@
     clearFormFeedback();
     updateGalleryLive();
     updateReaderUI();
+    if (typeof window.CELINE_REFRESH_PRICE === "function") window.CELINE_REFRESH_PRICE();
     if (lightbox && lightbox.open) renderLightbox();
   }
 
@@ -980,6 +981,11 @@
     lead: { "2": [3, 4], "4": [4, 5], "6": [5, 6], "8": [6, 7] }
   };
 
+  function priceText(key, english) {
+    var dictionary = I18N[currentLang];
+    return dictionary && Object.prototype.hasOwnProperty.call(dictionary, key) ? dictionary[key] : english;
+  }
+
   function priceDimensionsValid(value) {
     return typeof value === "number" && isFinite(value) && value > 0 && value <= 500;
   }
@@ -1049,11 +1055,19 @@
       };
     }
     function leadRangeText(result) {
-      return result.leadMin + "–" + result.leadMax + " working days";
+      return priceText("price.workingDays", "{range} working days").replace("{range}", result.leadMin + "–" + result.leadMax);
+    }
+    function optionLabel(name, fallback) {
+      var input = selected(name);
+      if (!input) return fallback;
+      var span = input.parentElement ? input.parentElement.querySelector("span") : null;
+      return span ? span.textContent.trim() : fallback;
     }
     function summaryText(state) {
-      return state.layers + "L · " + state.length + " × " + state.width + " mm · " + state.quantity + " pcs · " +
-        state.thickness + " mm · " + state.copper + " oz · " + state.mask + " · " + state.finish + " · Silkscreen " + state.silkscreen;
+      return optionLabel("pz-layers", state.layers + "L") + " · " + state.length + " × " + state.width + " mm · " +
+        optionLabel("pz-quantity", state.quantity + " pcs") + " · " + optionLabel("pz-thickness", state.thickness + " mm") + " · " +
+        optionLabel("pz-copper", state.copper + " oz") + " · " + optionLabel("pz-mask", state.mask) + " · " +
+        optionLabel("pz-finish", state.finish) + " · " + priceText("price.silkscreen", "Silkscreen") + " " + optionLabel("pz-silkscreen", state.silkscreen);
     }
     function syncUrl(state) {
       if (PAGE !== "price") return;
@@ -1082,7 +1096,7 @@
       if (!dimensionsOk) {
         priceEl.textContent = "—";
         leadEl.textContent = "—";
-        summaryEl.textContent = "Enter a valid board size to see your estimate.";
+        summaryEl.textContent = priceText("price.invalidSummary", "Enter a valid board size to see your estimate.");
         sendEl.disabled = true;
         return;
       }
@@ -1119,6 +1133,7 @@
     applyParams(new URLSearchParams(window.location.search));
     form.addEventListener("input", render);
     form.addEventListener("change", render);
+    window.CELINE_REFRESH_PRICE = render;
     render();
 
     sendEl.addEventListener("click", function () {
