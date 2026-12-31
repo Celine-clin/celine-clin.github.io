@@ -2466,3 +2466,17 @@ html[lang="de"] .cap-small h3 { font-size: 27px; letter-spacing: -.025em; }
 }
 
 .how-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+
+/* 2026-12-31 · Slightly larger, more breathable six-item desktop navigation. */
+@media (min-width: 1121px) {
+  .header-inner { gap: 26px; }
+  .primary-nav { gap: clamp(20px, 1.75vw, 32px); }
+  .nav-link { gap: 7px; padding: 15px 0; font-size: clamp(14.5px, 1.08vw, 16px); }
+  .nav-link .num { font-size: clamp(9px, .68vw, 10px); letter-spacing: .05em; }
+}
+
+@media (min-width: 1121px) and (max-width: 1300px) {
+  .header-inner { gap: 20px; }
+  .primary-nav { gap: 17px; }
+  .nav-link { font-size: 14px; }
+}
