@@ -1,17 +1,17 @@
 # Celine 官网（深空光刻 / Dark Fab）
 
-英文默认、可切换语言的 B2B 官网，基于选定风格卡 **B · 深空光刻** 实现。**线上是轻量的多页静态版**：GitHub Pages 根地址直接提供 `site/` 的二十三份 HTML，CSS、JS、字体和图片按需加载。`Celine.html` 保留为 23 视图单文件离线备份，不再作为线上入口，避免用户每次先下载整包才看到首页。
+英文默认、可切换语言的 B2B 官网，基于选定风格卡 **B · 深空光刻** 实现。**线上是轻量的多页静态版**：GitHub Pages 根地址直接提供 `site/` 的 28 个 HTML 文件（26 个可切换视图 + 404 错误页 + contact 兼容重定向；`/price` 使用 `price/index.html`），CSS、JS、字体和图片按需加载。`Celine.html` 保留为 26 视图单文件离线备份，不再作为线上入口，避免用户每次先下载整包才看到首页。
 
 ## 线上地址
 
 - **正式站点（GitHub Pages）：** https://celine-clin.github.io/
 - **GitHub 仓库：** https://github.com/Celine-clin/celine-clin.github.io
-- **部署方式：** `main` 分支根目录直接放 `site/` 的静态多页源码（23 个 HTML、`assets/`、`downloads/`、`robots.txt`、`sitemap.xml`），另有 `.nojekyll`、项目 `README.md`；GitHub Pages 自动构建，HTTPS 已启用。旧 `?page=` 分享链接由根 `index.html` 最前面的 `hosted-route-shim` 脚本转到对应的 `.html` 页面（保留 `lang` 与 `#hash`）；离线单文件在构建时会剥掉这个 shim。
+- **部署方式：** `main` 分支根目录直接放 `site/` 的静态多页源码（27 个根目录 HTML + `price/index.html`、`assets/`、`downloads/`、`robots.txt`、`sitemap.xml`），另有 `.nojekyll`、项目 `README.md`；GitHub Pages 自动构建，HTTPS 已启用。旧 `?page=` 分享链接由根 `index.html` 最前面的 `hosted-route-shim` 脚本转到对应页面（保留 `lang` 与 `#hash`）；离线单文件在构建时会剥掉这个 shim。
 
 ## 立即查看
 
 - 在线访问：https://celine-clin.github.io/ （轻量多页首页；例如 `/shipping.html`、`/quote.html` 或兼容的 `/?page=shipping`、`/?page=quote`）
-- **离线单文件备份：** [Celine.html](Celine.html)（约 8.24 MB，双击即可离线打开；23 个页面视图、4 种语言、CSS/JS/字体/图片/下载文件全部内嵌）
+- **离线单文件备份：** [Celine.html](Celine.html)（约 8.32 MB，双击即可离线打开；26 个页面视图、4 种语言、CSS/JS/字体/图片/下载文件全部内嵌）
 - 多页本地预览：在 `site/` 启动静态服务（例如 `python -m http.server 4173 --directory site`），然后访问 `http://127.0.0.1:4173/`；这就是当前线上的同款轻量结构。
 - 英文桌面预览：[previews/celine-desktop-hero.png](previews/celine-desktop-hero.png)、[previews/celine-desktop-full.png](previews/celine-desktop-full.png)
 - 英文移动端预览：[previews/celine-mobile-hero.png](previews/celine-mobile-hero.png)、[previews/celine-mobile-full.png](previews/celine-mobile-full.png)
@@ -27,14 +27,15 @@
 - **2026-12-30 Day-4 浏览器回归：** [previews/site-day4-qa.json](previews/site-day4-qa.json) 共 **89 项通过、0 失败、0 未捕获异常**。覆盖长文长度/章节、叠层选择器点击与方向键、8项清单勾选/完成/重置、TOC 点击与滚动进度、Blog 分类筛选、中文全文、23 页面 smoke、hosted-shim 新4路由、23 单文件路由等。
 - **2026-12-30 Day-4 首页最终入口预览与回归：** [首页最终 11 卡桌面截图](previews/home-editorial-links-desktop.png)、[手机截图](previews/home-editorial-links-mobile.png)、[previews/site-home-editorial-qa.json](previews/site-home-editorial-qa.json) 共 **17 项通过、0 失败、0 未捕获异常**。首页 11 张卡按顶部导航顺序排列，运输交期 09、选型指南 10、博客 11；真实点击、四语、1024/768/390 宽和离线中文路由均通过。
 - **2026-12-30 顶部导航最终预览与回归：** [10 选型指南下拉菜单](previews/nav-guides-dropdown.png)、[手机菜单底部](previews/nav-editorial-mobile-menu.png)、[previews/site-nav-editorial-qa.json](previews/site-nav-editorial-qa.json) 共 **16 项通过、0 失败、0 未捕获异常**。全站 23 个真实页面顶部导航统一为 01–11；两种新下拉、当前页高亮、四语适配、手机菜单与离线选中状态均通过。
+- **2026-12-31 最终发布预览与回归：** [首页询盘转化区](previews/home-conversion-desktop.png)、[首页转化区手机](previews/home-conversion-mobile.png)、[/price 报价器](previews/price-calculator-desktop.png)、[关于我们下拉](previews/nav-about-dropdown-final.png)、[AI 聊天](previews/ai-chat-desktop.png)、[隐私政策](previews/privacy-desktop.png)、[404 页](previews/404-desktop.png)、[previews/final-2026-12-31-qa.json](previews/final-2026-12-31-qa.json) 共 **39 项通过、0 失败、0 未捕获异常**。
 - 当前线上同版源码压缩包：[Celine-Website.zip](Celine-Website.zip)
 - Claude SEO 初筛报告：[seo-audit/CLAUDE-SEO-AUDIT.md](seo-audit/CLAUDE-SEO-AUDIT.md)、[部署后修复记录](seo-audit/POST-FIX-NOTES.md)；豆包建议数据核对：[seo-audit/DOUBAO-DATA-REVIEW.md](seo-audit/DOUBAO-DATA-REVIEW.md)
 
-## 23 个页面与多页源码
+## 26 个页面视图与多页源码
 
 | 页面视图 | `site/` 源码文件 | 内容 |
 |---|---|---|
-| 首页 | `index.html` | Hero、规模数据、八大页面入口、报价 3 步流程 + 六步旅程入口、6 块实拍板墙、CTA、规格速查与下载入口 |
+| 首页 | `index.html` | Hero、规模数据、新询盘转化区（Quick Price Calculator 主 CTA、六步交付链、单一 FAQ 弱链接）、报价 3 步流程、6 块实拍板墙、CTA、规格速查与下载入口 |
 | 01 制造能力 | `capabilities.html` | PCB/PCBA 能力与服务、PCB 制造能力表、SMT 能力表、设备平台表、四种表面处理对比 |
 | 02 制程工艺 | `process.html` | 五阶段可交互制程 Tabs、输入/输出/责任岗位表、送件前准备清单、三类被质量门拦截的问题 |
 | 03 质量体系 | `quality.html` | 质量指标、六道质量门、检测矩阵（平台/检测项/频率来源）、8D/CAPA 四步、报告数据适用范围 |
@@ -47,7 +48,7 @@
 | 04.6 Automotive Electronics PCB | `automotive-electronics-pcb.html` | EV 充电示意场景 + BMS、车载充电、电机控制、ADAS 与汽车电子；底部 Get a Quote |
 | 05 产品实拍 | `gallery.html` | 12 块真实板卡、分类筛选、灯箱、板卡工艺说明与参数确认提示 |
 | 06 关于我们 | `about.html` | 公司故事、工厂实拍、四个价值观、四段里程碑、客户验厂邀约 |
-| 07 从询盘到出货 | `how-it-works.html` | 六步客户旅程：询盘、报价、打样、确认、生产、出货；纵向时间线，每一步一张指引图片 + 标题 + 一句话；顶部保留不承诺固定交期的说明，底部 Get a Quote |
+| 从询盘到出货（关于我们下拉） | `how-it-works.html` | 六步客户旅程：询盘、报价、打样、确认、生产、出货；纵向时间线；首屏新增显眼的 Quick Price Calculator 按钮 → `/price/`；底部 Get a Quote |
 | 08 常见问题 | `faq.html` | 一行大标题 Frequently Asked Questions、四组共 8 条常显问答、Contact us 按钮、底部「继续探索」主题索引；移动端自动排成单列 |
 | 09 运输与交期 | `shipping.html` | Shipping & Delivery 大标题；Packaging、Lead time、Freight & trade terms（EXW/FOB）、How to track 四块；强调最终以报价单为准 |
 | Resources | `resources.html` | 4 个真实可下载资源、5 篇工程指南、5 条 FAQ、HDI / ENIG / AOI / ICT / DIP 术语表 |
@@ -57,24 +58,28 @@
 | Blog | `blog.html` | 大标题 Blog；两篇文章卡（标题+日期+一句摘要+配图）+ 分类筛选 + 三个写作主题 + Design Guides 导流 + Send inquiry |
 | Blog · 4层还是6层 | `blog-four-layer-vs-six-layer-pcb.html` | 日期 2026-12-23；5个带小标题章节，约1015词；目录、进度条、末尾 Send inquiry |
 | Blog · 原型转量产 | `blog-prototype-to-production-handoff.html` | 日期 2026-12-30；5个带小标题章节，约986词；目录、进度条、末尾 Send inquiry |
+| Privacy Policy | `privacy.html` | 独立隐私政策页：收集什么、用途、共享、保留与安全、权利、联系方式；页脚版权行互链 |
+| Terms of Service | `terms.html` | 独立服务条款页：网站使用、报价/订单、付款、交期、验收与售后、知识产权、责任、联系方式 |
+| Quick Price Calculator | `price/index.html` | 独立 `/price` 路由；左侧参数选择，右侧实时参考总价与预估交期；参数可回填原询盘表单；全部英文 UI |
+| 404 | `404.html` | 无导航入口的错误页；大标题 Page not found、一句说明、唯一 Back to Home 按钮；含全站页脚/合规链接 |
 
 补充：
 
-- 线上规范地址是独立页面：`/design-guides.html`、`/blog.html`、`/blog-four-layer-vs-six-layer-pcb.html`、`/blog-prototype-to-production-handoff.html` 以及先前的行业、报价、运输等，共 23 个；旧链接 `/?page=shipping` 等会在解析 CSS 前转到对应 `.html`。新页面也可用 `/?page=design-guides` 等兼容地址。离线 `Celine.html` 内仍用 `?page=` 切换视图。
+- 线上规范地址是独立页面：共 26 个主要视图（包含新增 `/privacy.html`、`/terms.html`、`/price/`），`/price` 由 `price/index.html` 提供；旧链接 `/?page=shipping` 等会在解析 CSS 前转到对应页面，新页面也可用 `/?page=privacy`、`/?page=terms`、`/?page=price` 兼容地址。离线 `Celine.html` 内仍用 `?page=` 切换视图（26 个）。
 - 主导航会高亮当前 `.html` 页面；多语言是客户端切换，语言参数由站内链接和 `localStorage` 携带，不另生成语言 URL。
-- `404.html` 随轻量线上版一起部署；`sitemap.xml` 列出 23 个页面，`robots.txt` 指向该 sitemap。
+- `404.html` 随轻量线上版一起部署，GitHub Pages 会在无效路径返回它；`sitemap.xml` 列出 26 个可索引页面，`robots.txt` 指向该 sitemap。
 
 ## 全站通用模块
 
 - **规格速查条**位于每页页脚前：2–32 层、HDI 3/3 mil、0.3 mm、80,000 CPH、6+ 种表面处理、SMT 线 100% AOI，并标注“以 DFM/报价确认为准”。
-- **导航页面索引（2026-12-25，2026-12-26 增至 9 项）**：桌面端 9 个主导航项（Capabilities、Process、Quality、Industries、Gallery、About、How It Works、FAQ、Shipping）悬停或用键盘聚焦时，下方展开「PAGE INDEX」深色玻璃索引面板，可直接跳到该页的主要章节；Shipping 索引为 Packaging / Lead time / Freight & trade terms / Tracking。内容随语言切换；≤1120 px 自动收起为移动菜单。
+- **导航页面索引（2026-12-31 最终版）**：桌面端主导航固定为 6 项（Capabilities、Process、Quality、Industries、Gallery、About）；其它内容并入 About 下拉：Our story、Milestones、Visit the factory、Quick Price Calculator、How It Works、FAQ、Shipping、Design Guides、Blog。前五项导航各有原页面章节索引，About 用 9 项综合索引；桌面悬停/键盘聚焦展开「PAGE INDEX」深色玻璃面板，≤1120px 手机菜单中 About 子项以缩进列表展开，可滚动访问全部 9 项。内容随语言切换。
 - **下载区入口**在每个页面都可到达：Capability Statement PDF、DFM Checklist PDF、BOM Template XLSX、Standards & Compliance Overview PDF，位于 `site/downloads/`。
 - **参考资料**在 `resources.html`：FAQ、术语、工程指南；没有为 SERP 富结果添加已过时的 FAQPage。
 - **报价流程**：首页展示“提交文件 → DFM 评审 → 报价”。询价表单提交后会同时通过 FormSubmit 发送到 **3435552427@qq.com**、并提交到班级统一询盘系统；附件的文件内容不会上传，只有文件名会作为文字随邮件发出。
 
 ## 离线单文件版（Celine.html；线上使用轻量多页）
 
-- 由 `source/build-single.py` 从当前 `site/` 的 23 个页面生成，当前 **8,644,670 字节**。它用于下载后离线打开；GitHub Pages 根 `index.html` 现在是 `site/index.html`（约 40 KB），不再上传这个大型单文件。构建会自动移除只给宿主用的 `hosted-route-shim`，所以离线版仍能在同一文件里切视图；六个行业子页路由会让主导航 Industries 保持高亮，两篇博客文章会让顶部导航的 Blog 保持高亮。
+- 由 `source/build-single.py` 从当前 `site/` 的 26 个页面生成（含 `/price`、Privacy、Terms），当前 **8,727,683 字节**。它用于下载后离线打开；GitHub Pages 根 `index.html` 现在是 `site/index.html`（约 38 KB），不再上传这个大型单文件。构建会自动移除只给宿主用的 `hosted-route-shim`，所以离线版仍能在同一文件里切视图；六个行业子页路由会让主导航 Industries 保持高亮，How It Works / FAQ / Shipping / Design Guides / Blog 与两篇文章通过 About 父级映射保持高亮，`/price` 也可在离线时由首页 CTA 与导航切入。
 - 所有页面位于同一个 HTML 内：顶部导航、页脚按钮、首页入口和 CTA 使用 `?page=capabilities` / `?page=how-it-works` / `?page=faq` 等内部查询参数切换视图；只需要这一个文件，不需要旁边的资源文件夹。
 - 原页面里的 `#quality` 等旧锚点也会转发到对应的单文件视图；语言链接写成 `?page=process&lang=es` 这样的自包含地址。
 - CSS、JS、i18n 译文、4 个 WOFF2 字体、所有 WebP/PNG/SVG 图片、4 个 PDF/XLSX 下载文件均以 data URI 内嵌；离线打开时不会请求任何外部主机，线上也不需要旁边任何资源目录。
@@ -97,13 +102,13 @@
 ## SEO / 分享（轻量多页线上结构）
 
 - 每个 `.html` 页面保留自己的 canonical、`index, follow`、Open Graph（含 1200×630 分享图）与 Twitter Card；旧 `?page=` 链接跳到规范 `.html` 后使用对应页面的 metadata。
-- 首页有 Organization + WebSite JSON-LD，其余页面有各页 BreadcrumbList；Design Guides 加 TechArticle，Blog 加 Blog，两篇文章加 BlogPosting 结构化数据。`robots.txt` 指向 `sitemap.xml`，sitemap 列 23 个线上 URL。
+- 首页有 Organization + WebSite JSON-LD，其余页面有各页 BreadcrumbList；Design Guides 加 TechArticle，Blog 加 Blog，两篇文章加 BlogPosting 结构化数据；Privacy、Terms、`/price` 各加 BreadcrumbList；404 为 `noindex, follow`。`robots.txt` 指向 `sitemap.xml`，sitemap 列 26 个线上 URL（不含 404）。
 - 首页首屏板卡图已从 467KB PNG 换成 73.6KB WebP，并保留原 PNG 源文件。
-- 多语言仍是客户端切换，没有独立语言 URL/hreflang；23 个页面各有独立 URL/canonical。Day-4 新长文有完整中文版（zh-CN 共976条）；Español/Deutsch 的新长文正文采用 inline English fallback，但两包已补到各797条，顶部导航的选型指南/博客及首页运输交期、选型指南、博客卡片标题与摘要均已翻译，原有页面的西/德翻译不变。
+- 多语言仍是客户端切换，没有独立语言 URL/hreflang；26 个视图各有独立 URL/canonical（离线单文件除外）。Day-4 新长文有完整中文版；最终版 zh-CN **991 keys**、es/de 各 **812 keys**（新增首页转化区 13 键、页脚法律链接 2 键，均四语补齐）。Español/Deutsch 的 Day-4 长文正文仍采用 inline English fallback；Privacy Policy、Terms of Service 与 `/price` 正文为英文。
 
 ## 语言与交互
 
-- 英文为默认语言，右上角语言选择器支持 English / 简体中文 / Español / Deutsch；zh-CN **976条**，es/de 各 **797条**（Day-4 长文正文用英文原文回退；顶部导航与首页新卡已四语）。六行业及此前所有页面四语完整。
+- 英文为默认语言，右上角语言选择器支持 English / 简体中文 / Español / Deutsch；zh-CN **991条**，es/de 各 **812条**（首页最终转化区、关于我们下拉标签、页脚法律链接均已四语；Day-4 长文正文在 es/de 回退英文）。六行业及此前所有页面四语完整。
 - 语言选择保存在 `localStorage` 并同步到 URL（如 `?lang=es`、`?lang=de`、`?lang=zh-CN`），站内页面链接自动携带语言参数。
 - 移动菜单、五阶段制程 Tabs、键盘方向键、案例筛选、灯箱、FAQ 展开、报价表单扩展字段、摘要生成/复制/重置均可用。
 - 响应式已在 1440、1120、900、700、420、390 宽度规则下适配；宽表在小屏内横向滚动，不产生整页横向溢出。
@@ -217,6 +222,34 @@
   - 顶部导航 QA `previews/site-nav-editorial-qa.json`：**16 passed / 0 failed / 0 uncaught JS**。覆盖23页静态顺序/下拉面板数量/当前页激活；1440中文11项顺序和标签；1440 zh/en/es/de 适配；1920/1280/1121 zh/de 适配；10选型指南 focus 打开5章节下拉并实际点击到 `#guide-why`、H1 `选型指南`、导航项高亮；11博客 focus 打开3链接下拉并实际点击首篇文章、H1 中文标题、导航项高亮；390px 手机菜单打开、滚动到底部第11博客完整可见、实际点击第10选型指南进入指南页；离线 home 11项与本地化 href、离线指南路由高亮10、离线博客文章路由高亮11。
   - 首页 QA `previews/site-home-editorial-qa.json`：**17 passed / 0 failed / 0 uncaught JS**。11张基础卡、无 Resources、顺序/编号/标签正确；1440为4+4+3，最后三张为 Shipping/Design Guides/Blog，最后两张为 Design Guides/Blog；真实点击运输交期/选型指南/博客；中文首页11卡标签顺序正确且“选型指南”替代旧词；es/de 标题本地化；1024/768 两列、390 单列无溢出；离线11卡与中文选型指南跳转。
   - 截图：[顶部导航与选型指南下拉](previews/nav-guides-dropdown.png)（1440×560）、[手机菜单底部](previews/nav-editorial-mobile-menu.png)（390×844）、[首页最终11卡桌面](previews/home-editorial-links-desktop.png)（1440×1000，含新顶部导航）、[首页手机](previews/home-editorial-links-mobile.png)（390×844）。临时 `.qa-nav`/`.qa-home` 脚本与Chrome profile 已清理，报告与截图保留。
+
+### 2026-12-31 · 最终信息架构：6 项主导航 + 关于我们下拉 + /price + 合规页 + AI 助手
+
+- **导航最终结构**：全站 27 个带导航的页面（26 个视图 + 404）统一为 6 个主项 `Capabilities / Process / Quality / Industries / Gallery / About`，编号 01–06；原顶部 How It Works、FAQ、Shipping、Design Guides、Blog 不再单独占顶栏，统一并入 About 下拉。About 保留原 3 项（Our story / Milestones / Visit the factory），追加 `Quick Price Calculator`、How It Works、FAQ、Shipping、Design Guides、Blog，共 9 项（`06 / 09`）；`Quick Price Calculator` 为固定英文产品名，其余标签复用四语翻译。桌面恢复原始 6 项间距和可见 Get a Quote 按钮；手机 ≤1120px 汉堡菜单内 About 下方展开 9 项缩进子菜单，可滚动。5 个原主导航的页面索引面板保留；About 综合面板在桌面可滚动。相关生成脚本：[reorg_site_navigation.py](tools/reorg_site_navigation.py)。
+- **激活与离线映射**：About 以及其子页 how-it-works/faq/shipping/design-guides/blog/两篇博客文章/price 的高亮父级为 About；六行业子页仍高亮 Industries。`source/build-single.py` 的 `parentRoutes` 同步为 about，并扩展 26 个视图（加入 privacy、terms、price），`localizedHref` 支持根绝对路径与 `price/` 特殊路由；离线首屏 CTA、About 下拉、语言切换和页脚隐私/条款均可切换视图。
+- **新页面**（生成脚本：[add_legal_price_404.py](tools/add_legal_price_404.py)）：
+  - `/privacy.html` — H1 Privacy Policy，7 节：范围、收集内容、使用、共享、保留与安全、权利、联系方式；英文原文，`Last updated: December 31, 2026`，与页脚互链。
+  - `/terms.html` — H1 Terms of Service，8 节：网站范围、报价/订单、价格付款、交期交付、检验售后、知识产权、责任与适用法律、联系方式；英文原文，强调网站估价不具约束力、以正式报价/订单确认及签署文件为准。
+  - `/price/index.html`（访问 `/price`）— 全英文 UI 的报价器；左参数、右实时结果，390px 手机上下堆叠。
+  - `/404.html` — 全新 Page not found 页面：大标题、说明句、唯一 Back to Home 按钮（`/index.html`），`noindex, follow`，保留统一 header/footer/AI 助手。404 与 /price 的 CSS/JS/链接均为根绝对路径，可从任意嵌套 404 URL 正常加载。
+- **全站页脚版权行**：所有 27 个带页脚页面在 `.footer-bottom-left` 追加 `Privacy Policy` 与 `Terms of Service` 两个链接（`footer.privacy` / `footer.terms`），中/西/德有译文；不加入顶部导航或 About 下拉。 
+- **首页 Explore Celine 等权重卡片网格已移除**（无 `portal-card`）：改为三层询盘转化区 `home-convert`：
+  1. 主 CTA：整宽高亮黄绿边卡片 `Quick Price Calculator` → `price/`，标题、即时估价文案、`Calculate my PCB price` 按钮与右下角 Live Estimate。
+  2. 中等权重横向流程条 `convert-chain`：一条合并 How It Works + Shipping & Delivery 的交付链路；6 步 Inquiry → Quote → Prototype → Confirmation → Production → Shipment，顶部 `See How It Works`、底部 `Shipping & Delivery` 两个内嵌文字链接，并说明生产交期不含物流、包装/运费/追踪随报价确认。
+  3. 低权重文字链接：仅保留 “Still have a question? FAQ”。首页转化区不再重复放置 Design Guides / Blog；原有 other home sections (flow, wall, CTA, stats, etc.) unchanged. 新增 13 个 `home.convert.*` 键四语补齐（zh-CN 991 / es 812 / de 812 keys）。生成脚本：[redesign_home_conversion.py](tools/redesign_home_conversion.py)。
+- **How It Works** 首屏新增显眼的 `Quick Price Calculator` 按钮 → `price/`，保留原正文与 Get a Quote / Read FAQ。原其他 22 个既有页面正文和视觉保持不变，仅共享 header/footer 结构更新。
+- **报价器**（`/price`）：控件与选项完整实现——Layers 2L/4L/6L/8L；Board length/width (mm，`>0` 且 `≤500`，输入0/501即阻断并提示)；Quantity 5/10/20/50/100/200/500；Thickness 1.0/1.2/1.6/2.0mm；Outer copper 1oz/2oz；Solder mask Green/Red/Blue/Black/White（色点）；Surface finish HASL lead-free/OSP/ENIG/Hard Gold；Silkscreen Yes/No。任意 input/change 即时重算；实际测算示例：默认 2L/100×100mm/5pcs/1.6mm/1oz/Green/HASL/Yes = **$47.00 / 3–4 working days**；4L/100×80mm/50pcs/1.6mm/2oz/Black/ENIG/No = **$743.64 / 5–6 working days**。
+  - **基准常数（用户给的系数表中未指定数值，因此明确采用并写在页面说明中）**：基础制造单价 **$0.04 / cm²-equivalent**，基础工程费 **$25.00 / 订单**。计算：`areaCm2=(length/10)*(width/10)`；`unit=area × layer × thickness × copper × mask × finish × silkscreen × 0.04`；`fab=unit × qty × quantityDiscount`；`total=fab + 25.00`。层/板厚/铜厚/阻焊/表面处理/丝印系数与折扣使用用户给定值；工程费固定每单，小批量分摊更高。四层以上交期按规则计算，Black/White mask +1 working day，仅生产工作日不含物流。
+  - 结果面板固定提示原文：`This is an estimated price only. Final quotation is subject to formal review.`；按钮 `Send these specs to inquiry form`；不提供 Gerber 上传/解析、DFM 审核，页面明确提示高级工艺在金手指/铸孔/阻抗/特殊板材在询盘备注填写。
+  - 询盘回填：按钮把全部参数通过 URL query 带到原 `/quote.html`（from=price, layers, thickness, length, width, quantity, copper, mask, finish, silkscreen, est, leadMin, leadMax），`site.js` 读取后回填 project type=PCB、layers、quantity、dimensions、thickness、surface-finish，并在原 message textarea 写入完整计算器快照（含铜厚、阻焊、丝印、参考总价、交期、高级工艺提示）；姓名/邮箱等仍由客户填写。实测通过。
+  - 响应式：≤1024px 表单与结果上下排列；≤700px 选项分组改为 2/3/4 列；默认移动端表单底与结果顶无重叠、无横向溢出。金额 `Intl.NumberFormat USD` 两位小数；无效尺寸时结果显示“—”、错误文字+`aria-invalid`、发送按钮禁用。URL query 参数可直接预填（AI 跳转使用的就是这一路径）。
+- **全站 AI 聊天助手**（`site.js` 动态注入 `.ai-chat`，CSS 追加样式）：
+  - 每个页面右下角 `Chat with us` 悬浮按钮；打开深色玻璃聊天窗，标题 Celine AI Assistant、在线状态、关闭按钮/Escape、欢迎语精确为 `Hello! Please let me know how I can help you today?`，下方 PCB / PCBA / Stencil 三个快捷按钮，消息区 aria-live、输入框、Send、估价/DFM 免责声明。手机端 390×844 下窗口 x10..380、y214..774 完全在视口内，launcher 也在视口内；桌面/手机截图已检查。
+  - **实现性质说明**：这是一个**本地规则 + 自然语言参数解析**的英文客服助手，不依赖外部 LLM/密钥，不上传客户输入到第三方 AI。覆盖 PCB/PCBA/Stencil 业务介绍、层数/交期、价格估算原则、付款、物流、质量与工艺常见问答，以及 Gerber/DFM 边界；复杂/无法确认需求引导到询盘。若以后要接大模型，可在此意图层前替换/扩展，但当前没有外部模型调用。
+  - PCB 快捷流程：点击 PCB → 助手英文引导提供层数/尺寸/数量（含示例）；输入 `4 layer, 100 x 80 mm, 50 pcs, 1.6 mm, 2 oz copper, black mask, ENIG, no silkscreen` → 解析出全部参数 → 自动跳转 `/price/?layers=4&thickness=1.6&...` 并回填（实测结果 $743.64 / 5–6 working days）。支持 “4 layer/4L/4-layer”、`100x80mm`/`100 × 80 mm`/`10x8cm`、`50 pcs`、铜厚 oz、颜色 mask、finish 同义词、silkscreen Yes/No；非法/不支持的 quantity、thickness、layer、尺寸会被解释并拒绝跳转，不会静默改值。也支持直接输入含多个规格的英文句子自动打开计算器。
+  - PCBA / Stencil 快捷按钮给出对应服务说明（PCBA：BOM/SMT/DIP/测试/box build；Stencil：尺寸、厚度/框、数量、aperture/paste 数据），并提供指向原 `/quote.html?need=pcba|stencil#project-form` 的按钮；打开后将 project type 设为 SMT（PCBA）或写入准备中的 inquiry 文本框（Stencil）。常规英文问答如 “lead time for 4 layer with black mask” 返回 5–6 working days；询问 Gerber/DFM 明确说明不能解析/审核并引导询盘；不会做 Gerber 解析、DFM 工程审核，报价均标注为估算、以正式报价单为准。
+- **构建与文件**：`site/` **76 files = 5,269,211 bytes**；根目录 27 个 HTML + `price/index.html`；`Celine.html` **8,727,683 bytes / 26 views / 无 hosted-route-shim**；`Celine-Website.zip` **4,121,812 bytes**；`site/index.html` 37,834 bytes；`site.css` 206,868 bytes；`site.js` 75,887 bytes；`i18n.js` 335,436 bytes。`sitemap.xml` 26 URL（新增 privacy/terms/price）；`robots.txt` 不变指向它。`source/build-single.py` PAGES/ROUTES 23→**26**，支持 `price/index.html`（按 ROUTES 索引取名）和根绝对链路的离线路由；index `hosted-route-shim` 新增 privacy/terms/price。
+- **最终验证**：[previews/final-2026-12-31-qa.json](previews/final-2026-12-31-qa.json) **39 passed / 0 failed / 0 uncaught JS**（真实 Chrome；本地站点以 `site/` 为根，因此真实访问 `/price/`、`/404.html`、`/privacy.html`、`/terms.html` 等路径；离线用根目录服务验证 Celine.html）。覆盖：6 项顶栏/About 9 项、桌面悬停面板、手机子菜单；首页转化区三层结构/不含 guides-blog 卡片/CTA→price/响应式；报价器默认与全参数场景、层数交期表、黑白 mask +1、尺寸0/501验证、合法后重新启用、发送回填 quote 全字段、直接 query 预填与手机堆叠；Privacy 7 节/Terms 8 节/页脚版权行两链接；404 一个 Back to Home 按钮；AI 欢迎语/quick 三键/PCBA与Stencil说明及询盘链接/PCBA 预填/PCB 自然语言→/price 参数回填/交期问答/Gerber-DFM边界/手机窗口；中文导航/新首页/页脚译文；离线 26 views、26项中的 home→price 与 privacy 视图；0 JS 异常。截图 11 张见 `previews/`：home-conversion-desktop/mobile、price-calculator-desktop/mobile、nav-about-dropdown-final、nav-about-mobile-final、ai-chat-desktop/mobile、privacy-desktop、terms-desktop、404-desktop。已人工查看关键桌面/手机截图；首页 reveal 动画需等 0.72s 结束，首张测试截图在半透明过渡中，重拍后正常（非页面问题）。
 
 ## 重要说明：哪些数据没有编造
 
